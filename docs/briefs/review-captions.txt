@@ -1,0 +1,457 @@
+## Animation captions (zh || en)
+
+### js/anim/processes.js
+- 去除光刻胶（O₂ 等离子灰化）  ||  Strip resist (O₂ plasma ash)
+- 化学机械抛光 (CMP)：研磨垫+研磨液去除凸起，停在阻挡层  ||  CMP: pad + slurry remove topography and stop on the stop layer
+- 稀 HF  ||  dilute HF
+- 热磷酸 160 °C  ||  hot H₃PO₄ 160 °C
+- 铝腐蚀液 (H₃PO₄/HNO₃/HAc)  ||  Al etch (H₃PO₄/HNO₃/HAc)
+- 反应离子刻蚀：离子垂直轰击+化学反应 → 各向异性  ||  RIE: vertical ions + chemistry → anisotropic
+- ICP 高密度等离子体：独立控制离子密度与能量，深而直  ||  ICP: independent ion density & energy → deep, vertical
+- 桶式等离子体：只有自由基、无定向离子 → 各向同性  ||  Barrel plasma: radicals only, no directed ions → isotropic
+
+[soi_smartcut]
+- ① 施主片热氧化，生长将来的埋氧层 (BOX)  ||  ① Oxidise the donor wafer (future buried oxide)
+- ② 注入 H⁺，在硅表层下形成富氢劈裂面  ||  ② Implant H⁺ to create a hydrogen-rich cleave plane
+- ③ 翻转，与支撑片在室温下键合  ||  ③ Flip and bond to a handle wafer at room temperature
+- ⟲ 翻转 180°  ||  ⟲ flip 180°
+- ④ 约 500 °C 退火：氢气泡沿注入面劈裂，施主片剥离（可回收再用）  ||  ④ ~500 °C anneal: H platelets split the wafer along the implant plane; donor is reused
+- 500 °C 劈裂  ||  500 °C split
+- ⑤ 表面轻抛光 / 退火修复 → SOI 晶圆：顶层硅 / 埋氧 / 支撑硅  ||  ⑤ Touch polish → SOI: top Si / BOX / handle Si
+
+[mesa]
+- ① 气相扩散：在整片 P 型晶片表面扩散出 N 型基区  ||  ① Gas-phase diffusion forms an n-type base over the whole p-type wafer
+- ② 通过金属掩模板蒸发发射极 (Al) 与基极 (Au) 条  ||  ② Evaporate emitter (Al) and base (Au) stripes through a metal shadow mask
+- 金属掩模+蒸发  ||  shadow mask + evaporation
+- ③ 合金化：Al 进入 N 型基区形成 P⁺ 发射结  ||  ③ Alloy: Al dissolves into the n base forming the p⁺ emitter
+- ④ 用黑蜡保护中心区域  ||  ④ Protect the centre with black wax
+- ⑤ 腐蚀周围硅，留下"台面"，限制集电结面积  ||  ⑤ Etch the surrounding Si leaving a "mesa" that limits the collector-junction area
+- ⑥ 去蜡 → 台面晶体管（结边缘裸露，易受沾污）  ||  ⑥ Remove wax → mesa transistor (junction edge exposed, unstable)
+
+[planar_process]
+- ① 湿氧氧化生长掩蔽氧化层  ||  ① Grow a masking oxide by wet oxidation
+- ② 光刻：开基区窗口  ||  ② Lithography: open the base window
+- ③ HF 腐蚀氧化层窗口  ||  ③ HF etches the oxide window
+- ④ 硼扩散：P 型基区（结在氧化层下横向延伸，被氧化层保护）  ||  ④ Boron diffusion: p base (junction tucks under the oxide → protected)
+- ⑤ 再氧化封闭窗口  ||  ⑤ Re-oxidise to close the window
+- ⑥ 光刻：开发射区窗口  ||  ⑥ Lithography: open the emitter window
+- ⑦ 腐蚀发射区窗口  ||  ⑦ Etch the emitter window
+- ⑧ 磷扩散：N⁺ 发射区  ||  ⑧ Phosphorus diffusion: n⁺ emitter
+- ⑨ 光刻：开接触孔  ||  ⑨ Lithography: contact windows
+- ⑩ 腐蚀接触孔  ||  ⑩ Etch contacts
+- ⑪ 蒸发铝  ||  ⑪ Evaporate aluminium
+- ⑫ 光刻：铝电极图形  ||  ⑫ Lithography: metal pattern
+- ⑬ 腐蚀铝 → 去胶 → 平面晶体管  ||  ⑬ Etch Al → strip → planar transistor
+- 铝腐蚀液  ||  Al etchant
+
+[rca_clean]
+- ① SC-1 (NH₄OH:H₂O₂:H₂O, 75 °C)：氧化并剥离有机物与颗粒  ||  ① SC-1 (NH₄OH:H₂O₂:H₂O, 75 °C) lifts off organics and particles
+- ② SC-2 (HCl:H₂O₂:H₂O, 75 °C)：络合去除金属离子  ||  ② SC-2 (HCl:H₂O₂:H₂O, 75 °C) removes metal ions
+- ③ 稀 HF 漂洗去除化学氧化层；去离子水冲洗、甩干  ||  ③ Dilute HF strips the chemical oxide; DI rinse and spin-dry
+
+[piranha_clean]
+- H₂SO₄:H₂O₂ (3:1, ~120 °C) 强氧化，碳化并溶解有机物、残胶  ||  H₂SO₄:H₂O₂ (3:1, ~120 °C) oxidises organics and resist residue
+- 表面留下一层薄化学氧化物（亲水）  ||  A thin chemical oxide remains (hydrophilic)
+
+[hf_dip]
+- 稀 HF (1–2%) 溶解自然氧化层：SiO₂ + 6HF → H₂SiF₆ + 2H₂O  ||  Dilute HF (1–2%) dissolves native oxide: SiO₂ + 6HF → H₂SiF₆ + 2H₂O
+- 硅表面被氢钝化 (Si–H)，疏水，适合外延与栅氧  ||  Si surface is H-terminated (Si–H), hydrophobic, ready for epi / gate oxide
+
+[megasonic_clean]
+- 单片旋转 + 兆声波 (~1 MHz) 产生声流，剥离亚微米颗粒而不损伤图形  ||  Spinning single wafer + ~1 MHz megasonics: acoustic streaming lifts sub-µm particles without damaging patterns
+- 去离子水冲洗、IPA/旋转干燥  ||  DI rinse, IPA / spin dry
+- 原始硅表面  ||  original Si surface
+
+[dry_oxidation]
+- 干 O₂ 900–1100 °C：Si + O₂ → SiO₂；速率慢、致密、界面态低（栅氧）。约 44% 的氧化层厚度来自消耗的硅  ||  Dry O₂ at 900–1100 °C: Si + O₂ → SiO₂; slow, dense, low interface traps (gate oxide). ~44% of the oxide thickness consumes Si
+- 干 O₂ 1000 °C  ||  dry O₂ 1000 °C
+
+[wet_oxidation]
+- 湿氧 H₂O 900–1100 °C：Si + 2H₂O → SiO₂ + 2H₂；速率比干氧快 5–10 倍，用于厚场氧/掩蔽层  ||  Wet (steam) 900–1100 °C: Si + 2H₂O → SiO₂ + 2H₂; 5–10× faster than dry, used for thick field/masking oxide
+
+[rto_issg]
+- 卤素灯秒级加热 + 原位 H₂/O₂ 生成原子氧：1–2 nm 高质量超薄氧化层  ||  Lamp heating in seconds + in-situ H₂/O₂ atomic oxygen: 1–2 nm high-quality ultrathin oxide
+- 卤素灯 1050 °C，~10 s  ||  lamps 1050 °C, ~10 s
+
+[thermal_diffusion]
+- ① 预淀积：高温下掺杂源气体在窗口内硅表面形成恒定表面浓度（氧化层作掩蔽）  ||  ① Pre-deposition: a constant surface concentration through the oxide window
+- ② 推进：关闭源，杂质按高斯分布向深处和侧向扩散（侧向约为纵向 0.8 倍）  ||  ② Drive-in: source off, dopants spread deeper and sideways (~0.8× lateral)
+- 1100 °C 推进  ||  1100 °C drive-in
+
+[ion_implant]
+- 离子源 → 质量分析 → 加速 → 扫描：离子按射程停在晶格中（光刻胶阻挡）  ||  Ion source → mass analysis → acceleration → scan: ions stop at a projected range (resist blocks)
+- 注入后：晶格损伤（暗点）+ 杂质未激活 → 必须退火  ||  After implant: lattice damage (dark specks) + inactive dopants → anneal required
+
+[plasma_doping]
+- 晶圆浸没在等离子体中，脉冲负偏压把离子拉向所有表面：超浅、保形、高剂量（适合鳍片、3D 结构）  ||  Wafer immersed in plasma; pulsed bias pulls ions to every surface: ultra-shallow, conformal, high dose (fins, 3D)
+
+[furnace_anneal]
+- 炉管 900–1100 °C、数十分钟：修复损伤并激活杂质，但杂质明显再扩散（结变深）  ||  Furnace 900–1100 °C for tens of minutes: repairs damage and activates dopants, but dopants diffuse a lot (deeper junctions)
+
+[rta]
+- 卤素灯 1000–1100 °C、1–10 s（尖峰退火 ~1 s）：激活充分、扩散很少  ||  Lamps 1000–1100 °C for 1–10 s (spike ~1 s): good activation, little diffusion
+
+[laser_anneal]
+- 激光/闪光灯：表面在微秒–毫秒内升至 1200–1400 °C，几乎无扩散、激活率最高，体内保持低温  ||  Laser / flash: surface reaches 1200–1400 °C for µs–ms; near-zero diffusion, highest activation, bulk stays cool
+- 激光扫描  ||  laser scan
+
+[thermal_evaporation]
+- 钨舟电阻加热，金属在高真空中蒸发，直线飞行 → 阶梯侧壁几乎无覆盖（阴影效应）  ||  Resistive boat heats metal in high vacuum; atoms fly straight → almost no sidewall coverage (shadowing)
+
+[ebeam_evaporation]
+- 电子束 (~10 kV) 轰击坩埚局部熔化：可蒸发难熔金属、纯度高，仍是直线性沉积（适合剥离 lift-off）  ||  A ~10 kV electron beam melts the source locally: refractory metals, high purity, still line-of-sight (ideal for lift-off)
+
+[sputtering]
+- Ar⁺ 轰击靶材溅射出原子，磁控提高等离子体密度；原子入射角分布宽 → 侧壁部分覆盖，开口处有悬垂 (overhang)  ||  Ar⁺ sputters target atoms; magnetron confines the plasma; broad arrival angles → partial sidewall coverage and overhangs
+
+[si_epitaxy]
+- H₂ 预烘去除自然氧化层后，SiH₂Cl₂/H₂ 在 1000–1100 °C 分解，原子沿衬底晶格排列（单晶）。加 HCl 时只在裸硅上生长（选择性外延）  ||  After an H₂ bake, SiH₂Cl₂/H₂ decomposes at 1000–1100 °C and atoms continue the substrate lattice; with HCl it grows only on bare Si (selective epi)
+
+[apcvd]
+- 常压 SiH₄ + O₂ (~400 °C)：质量输运控制，速率高、设备简单，但颗粒多、台阶覆盖一般  ||  Atmospheric SiH₄ + O₂ (~400 °C): mass-transport limited, fast and simple, but particulate and mediocre step coverage
+
+[lpcvd]
+- 低压 0.1–1 Torr、600–800 °C：反应速率控制，分子平均自由程长 → 极好的保形性与均匀性，可立放上百片  ||  0.1–1 Torr at 600–800 °C: reaction-rate limited, long mean free path → excellent conformality; 100+ wafers per load
+
+[pecvd]
+- 射频等离子体把前驱体分解成活性基团，200–400 °C 即可沉积 → 可在铝/铜之后使用；保形性中等  ||  RF plasma cracks precursors into radicals so films grow at 200–400 °C → usable after Al/Cu; moderate conformality
+
+[mbe]
+- 超高真空 (10⁻¹⁰ Torr) 中，Ga、As、Al 等束源炉喷出分子束，逐原子层生长；快门控制组分与掺杂 → 原子级陡峭界面（量子阱、HEMT）  ||  In UHV (10⁻¹⁰ Torr) effusion cells emit Ga, As, Al beams; growth is monolayer-by-monolayer with shutters → atomically abrupt interfaces (QWs, HEMTs)
+
+[mocvd]
+- ① 低温缓冲层 + n-GaN：三甲基镓 (TMGa) + NH₃ 在 ~1050 °C 热分解  ||  ① Buffer + n-GaN: TMGa + NH₃ decompose at ~1050 °C
+- ② InGaN/GaN 多量子阱（发光层）  ||  ② InGaN/GaN multiple quantum wells (light-emitting region)
+- ③ p-GaN (Mg 掺杂) → 蓝光 LED 外延片  ||  ③ p-GaN (Mg doped) → blue LED epi-wafer
+
+[spin_on_glass]
+- 旋涂液态硅氧烷/硅酸盐，填充沟槽、平滑台阶；随后 400 °C 固化  ||  Spin on liquid siloxane / silicate: fills gaps and smooths steps; then cure at ~400 °C
+- 固化：溶剂挥发、薄膜收缩致密化  ||  Cure: solvent out-gasses, film shrinks and densifies
+- 400 °C 固化  ||  400 °C cure
+
+[hdp_cvd]
+- 高密度等离子体中"边沉积边溅射"：拐角处被 Ar⁺ 削掉，底部优先生长 → 自下而上无空洞填充窄沟槽  ||  Simultaneous deposition and Ar⁺ sputtering: corners are clipped, bottoms grow first → void-free bottom-up gap fill
+
+[ald]
+- 循环：前驱体 A 脉冲 → 吹扫 → 反应物 B 脉冲 → 吹扫。表面反应自限制，每周期约 0.1 nm → 深孔中也完全保形、厚度精确到原子层  ||  Cycle: precursor A pulse → purge → co-reactant B → purge. Self-limiting surface reactions, ~0.1 nm/cycle → perfectly conformal even in deep holes
+- 前驱体 A: HfCl₄ / TMA  ||  Precursor A: HfCl₄ / TMA
+- N₂ 吹扫  ||  N₂ purge
+- 反应物 B: H₂O / O₃  ||  Co-reactant B: H₂O / O₃
+- N₂ 吹扫  ||  N₂ purge
+- 周期  ||  cycle
+
+[cvd_tungsten]
+- WF₆ + SiH₄ 成核 → WF₆ + 3H₂ → W + 6HF 体沉积（~400 °C）：保形填充接触孔（中心可能留下缝隙）；Ti/TiN 衬垫防止 WF₆ 侵蚀硅并增强附着  ||  WF₆ + SiH₄ nucleation then WF₆ + 3H₂ → W + 6HF (~400 °C): conformal plug fill (a centre seam may remain); Ti/TiN liner protects Si from WF₆ and gives adhesion
+- 电镀铜：添加剂（加速剂/抑制剂/整平剂）使沟槽底部优先生长 → "超填充"无空洞  ||  Cu electroplating: additives (accelerator / suppressor / leveller) make trench bottoms grow fastest → void-free "superfill"
+- 晶圆作阴极 (−)  ||  wafer = cathode (−)
+
+[electroplating]
+- 之后需要 CMP 去除表面多余铜（覆盖层）  ||  CMP is needed next to remove the copper overburden
+
+[hmds_prime]
+- ① 脱水烘：去除表面吸附水  ||  ① Dehydration bake removes adsorbed water
+- ② HMDS 蒸气与表面 –OH 反应，生成疏水的三甲基硅基表面，光刻胶附着更好，显影时不易"钻蚀脱胶"  ||  ② HMDS vapour converts –OH groups to hydrophobic trimethylsilyl groups so resist adheres and does not lift during develop
+- 水滴接触角   ||  water contact angle 
+
+[spin_coat]
+- 滴胶 → 加速到 1000–5000 rpm：离心力甩出多余胶液，溶剂挥发，膜厚 ∝ 1/√转速  ||  Dispense → ramp to 1000–5000 rpm: centrifugal thinning + solvent evaporation; thickness ∝ 1/√(spin speed)
+- 边缘去胶 (EBR) 后得到均匀胶膜（尚含溶剂，需前烘）  ||  Edge-bead removal → uniform film (still contains solvent: soft bake next)
+
+[soft_bake]
+- 热板 90–110 °C、60–90 s：驱除溶剂、增强附着、膜层致密（不足会粘版、显影失控）  ||  Hot plate 90–110 °C for 60–90 s: drives out solvent, densifies, improves adhesion
+- 热板 100 °C，溶剂挥发  ||  hot plate 100 °C, solvent out
+- 掩模版与胶面接触（或留 10–50 µm 间隙），1:1 阴影曝光；简单便宜，但掩模磨损、颗粒缺陷多；接近式分辨率差  ||  Mask touches the resist (or a 10–50 µm gap), 1:1 shadow printing; cheap but masks wear and defects abound; proximity loses resolution
+- Perkin-Elmer Micralign：反射式 1:1 投影，弧形视场扫描整片；掩模不接触 → 良率大增  ||  Perkin-Elmer Micralign: reflective 1:1 projection scanning an arc field over the whole wafer; no contact → big yield gain
+- 5×/10× 缩小投影，一次曝光一个视场再步进 (step-and-repeat)；分辨率 R = k₁·λ/NA  ||  5×/10× reduction, expose one field then step (step-and-repeat); resolution R = k₁·λ/NA
+- 汞灯 i 线 + 酚醛树脂/DNQ 胶，4× 缩小步进；至今仍用于非关键层  ||  Mercury i-line + novolak/DNQ resist, 4× stepper; still used for non-critical layers
+- KrF 准分子激光 + 化学放大胶 (CAR)；步进扫描：掩模与晶圆反向同步移动，狭缝扫过视场  ||  KrF excimer laser + chemically amplified resist; step-and-scan: reticle and wafer move in opposite directions under a slit
+- ArF 准分子激光，熔石英/CaF₂ 透镜，需丙烯酸类 193 nm 胶  ||  ArF excimer, fused-silica/CaF₂ optics, acrylate-based 193 nm resists
+- 物镜与晶圆间充满超纯水，NA 提升到 1.35；配合多重图形可到 7 nm 节点  ||  Ultrapure water fills the lens–wafer gap raising NA to 1.35; with multi-patterning reaches the 7 nm node
+- 锡液滴被 CO₂ 激光打成等离子体发出 13.5 nm 光；全反射式 Mo/Si 多层膜镜、反射式掩模、真空环境  ||  Tin droplets hit by a CO₂ laser emit 13.5 nm light; all-reflective Mo/Si multilayer mirrors, reflective mask, vacuum
+- 变形 (anamorphic) 光学：一个方向 4×、另一方向 8× 缩小，视场减半；单次曝光取代多重图形  ||  Anamorphic optics (4× / 8×), half-field; single exposure replaces multi-patterning
+- 对准：对准标记套刻到上一层  ||  Align: overlay the reticle to the previous layer marks
+- 扫描狭缝 →  ||  scan slit →
+- 真空 · 反射光学  ||  vacuum · reflective optics
+- 曝光区形成潜像（浅色）：正胶曝光区之后会被显影液溶解  ||  A latent image forms (light): exposed positive resist will dissolve in developer
+
+[ebeam_litho]
+- 聚焦电子束 (~2–10 nm 束斑, 30–100 kV) 按版图逐点扫描直写，无需掩模；分辨率极高但产率极低 → 用于制作掩模版与科研  ||  A focused electron beam (~2–10 nm spot, 30–100 kV) writes the layout point by point without a mask; superb resolution, very low throughput → mask making & research
+
+[nanoimprint]
+- ① 石英模板（带纳米凸起）下压到液态 UV 胶中  ||  ① A quartz template with nano-features presses into liquid UV resist
+- ② 胶液被挤入模板空腔，凸起处只留薄残胶层；UV 照射固化  ||  ② Resist flows into cavities, a thin residual layer stays under the teeth; UV cures it
+- ③ 脱模；O₂ 等离子体去除残胶层 (descum)，图形可直接用于刻蚀  ||  ③ Demould; an O₂ descum removes the residual layer → ready for etch
+
+[peb]
+- 曝光后烘 90–130 °C：化学放大胶中光生酸催化脱保护反应（一个 H⁺ 可反应上百次）；同时抹平驻波  ||  PEB 90–130 °C: in chemically amplified resists the photo-acid catalyses deprotection (one H⁺ → hundreds of reactions); also smooths standing waves
+- 热板 110 °C  ||  hot plate 110 °C
+- H⁺ 光酸扩散催化  ||  H⁺ photo-acid catalysis
+
+[develop]
+- 碱性显影液 (TMAH 2.38%) 溶解正胶曝光区；去离子水冲洗、甩干  ||  Alkaline developer (2.38% TMAH) dissolves exposed positive resist; DI rinse and spin dry
+- 得到光刻胶图形（随后检测 CD 与套刻）  ||  Resist pattern ready (CD & overlay inspection next)
+
+[hard_bake]
+- 坚膜 110–150 °C：进一步交联、提高抗刻蚀/抗注入能力与附着；温度过高会使胶回流、线条变圆  ||  Hard bake 110–150 °C: cross-links resist for etch/implant resistance and adhesion; too hot and lines reflow and round
+- 热板 130 °C  ||  hot plate 130 °C
+
+[sadp]
+- ① 在光刻胶/芯轴 (mandrel) 上 ALD 保形沉积侧墙材料  ||  ① ALD conformal spacer film over the mandrels
+- ② 各向异性回刻：去掉水平部分，只留芯轴两侧的侧墙  ||  ② Anisotropic etch-back removes horizontal film, leaving sidewall spacers
+- ③ 去除芯轴 → 侧墙成为硬掩模，图形密度翻倍（间距减半）；重复一次即 SAQP  ||  ③ Pull the mandrels → spacers become the hard mask with doubled density (half pitch); repeat for SAQP
+
+[resist_strip]
+- 常配合 SPM/有机溶剂湿法去除残留  ||  Often followed by SPM / solvent wet clean for residues
+
+[wet_etch]
+- 湿法腐蚀：各方向速率相同 → 掩模下方横向钻蚀 (undercut)，图形变宽；选择比高、无损伤  ||  Wet etch etches equally in all directions → undercut beneath the mask; high selectivity, damage-free
+- 腐蚀液  ||  etchant
+
+[koh_etch]
+- KOH 30%、80 °C：(100) 面腐蚀快、(111) 面极慢 → 形成 54.7° 斜面的 V 形槽/金字塔坑（MEMS 体硅加工）；需 Si₃N₄ 掩模  ||  KOH 30% at 80 °C: (100) fast, (111) almost stops → V-grooves with 54.7° walls (MEMS bulk micromachining); needs a Si₃N₄ mask
+
+[barrel_plasma]
+
+[rie]
+- 离子轰击使垂直方向刻蚀远快于侧向 → 陡直侧壁；光刻胶也被少量消耗  ||  Ion bombardment makes vertical etch far faster than lateral → steep walls; some resist is consumed
+
+[icp_etch]
+
+[drie_bosch]
+- Bosch 工艺：SF₆ 各向同性刻蚀 ↔ C₄F₈ 钝化 交替（每循环数秒）；底部钝化被离子打掉，侧壁受保护 → 深宽比 >20:1，侧壁有扇贝纹  ||  Bosch: alternate SF₆ isotropic etch ↔ C₄F₈ passivation (seconds each); ions clear the floor, sidewalls stay protected → >20:1 aspect ratio with scalloped walls
+- C₄F₈ 钝化  ||  C₄F₈ passivation
+- SF₆ 刻蚀  ||  SF₆ etch
+
+[ale]
+- 自限制循环：① Cl₂ 吸附只改性最表层原子 → 吹扫 → ② 低能 Ar⁺ 只去除改性层 → 每循环恰好一层，原子级精度、无损伤  ||  Self-limiting cycles: ① Cl₂ modifies only the top monolayer → purge → ② low-energy Ar⁺ removes only that layer → exactly one layer per cycle
+- ① Cl₂ 吸附改性  ||  ① Cl₂ adsorption
+- ② Ar⁺ 去除 (~20 eV)  ||  ② Ar⁺ removal (~20 eV)
+- 循环  ||  cycle
+
+[bpsg_reflow]
+- BPSG（含 4–5% B、P）软化点低，850–950 °C 下像糖浆一样流动，使台阶变得平缓（局部平坦化）  ||  BPSG (4–5% B and P) softens at 850–950 °C and flows like syrup, smoothing steps (local planarization)
+- N₂ 900 °C 回流  ||  N₂ 900 °C reflow
+
+[sog_etchback]
+- ① 旋涂 SOG 填平低处  ||  ① Spin-on glass fills the low areas
+- ② 等离子体以相同速率回刻 SOG 与氧化层，把平坦的表面"平移"下来  ||  ② Plasma etches SOG and oxide at equal rates, transferring the flat surface down
+
+[cmp]
+- 全局平坦化：为下一层光刻提供平整焦面（景深要求 <100 nm）  ||  Global planarization: a flat focal plane for the next lithography (depth of focus <100 nm)
+
+[salicide]
+- ① 溅射金属 (Ti/Co/Ni) 覆盖整片  ||  ① Sputter metal (Ti/Co/Ni) over everything
+- ② 快速退火：金属只与裸露的 Si/多晶硅反应生成硅化物，在 SiO₂/Si₃N₄ 侧墙上不反应 → 自对准  ||  ② RTA: metal reacts only where it touches Si/poly; no reaction on oxide/nitride spacers → self-aligned
+- ③ 选择性湿法去除未反应金属 → 源、漏、栅上留下低阻硅化物  ||  ③ Selective wet strip of unreacted metal → low-resistance silicide on source, drain and gate
+
+[sintering]
+- 合金化：H₂/N₂ 混合气 (forming gas) 400–450 °C、约 30 min：Al/Si 形成欧姆接触，氢钝化 Si/SiO₂ 界面悬挂键；温度过高会产生铝尖刺  ||  Forming gas (H₂/N₂) 400–450 °C, ~30 min: Al/Si ohmic contact and H passivates interface dangling bonds; too hot → Al spiking
+- H 钝化界面  ||  H passivates interface
+
+[locos]
+- ① 垫氧化层（缓冲氮化硅应力）  ||  ① Pad oxide (buffers nitride stress)
+- ② LPCVD 氮化硅（阻挡氧化）  ||  ② LPCVD nitride (oxidation barrier)
+- ③ 光刻：有源区保留氮化硅  ||  ③ Lithography: nitride stays on active areas
+- ④ 刻蚀场区氮化硅  ||  ④ Etch nitride in field areas
+- ⑤ 场氧化：氧化剂沿垫氧横向钻入氮化硅下方 → "鸟嘴"，并把氮化硅边缘抬起  ||  ⑤ Field oxidation: oxidant creeps under the nitride edge → "bird\
+- 湿氧 1000 °C  ||  steam 1000 °C
+- ⑥ 热磷酸去氮化硅 → LOCOS 隔离（鸟嘴侵占有源区，限制了 0.35 µm 以下的应用）  ||  ⑥ Hot H₃PO₄ strips nitride → LOCOS isolation (the beak eats active area; limits it below ~0.35 µm)
+
+[sti]
+- ① 垫氧化  ||  ① Pad oxide
+- ② 氮化硅硬掩模/CMP 停止层  ||  ② Nitride hard mask / CMP stop
+- ③ 光刻：定义有源区  ||  ③ Lithography: define active areas
+- ④ 刻蚀氮化硅、氧化层并在硅中刻出浅沟槽 (~300 nm)  ||  ④ Etch nitride, oxide and a shallow Si trench (~300 nm)
+- ⑤ 衬垫氧化：修复刻蚀损伤、圆化沟槽角  ||  ⑤ Liner oxidation repairs damage and rounds corners
+- ⑥ HDP-CVD 氧化物自下而上填满沟槽  ||  ⑥ HDP-CVD oxide fills the trenches bottom-up
+- ⑦ 去氮化硅 → 平坦、无鸟嘴的浅沟槽隔离  ||  ⑦ Strip nitride → flat isolation without bird\
+
+[poly_gate]
+- ① 生长薄栅氧化层  ||  ① Grow a thin gate oxide
+- 干氧 900 °C  ||  dry O₂ 900 °C
+- ② LPCVD 多晶硅（可掺磷降低电阻）  ||  ② LPCVD poly-Si (P-doped for low resistance)
+- ③ 光刻：栅图形  ||  ③ Lithography: gate pattern
+- ④ 刻蚀多晶硅，停在栅氧上  ||  ④ Etch poly, stop on gate oxide
+- ⑤ 源漏注入：多晶硅栅本身就是掩模 → 源漏与栅自动对准（1968 年硅栅技术的关键）  ||  ⑤ S/D implant: the poly gate itself is the mask → source/drain self-aligned to the gate (the 1968 silicon-gate key idea)
+
+[ldd_spacer]
+- ① 轻掺杂漏 (LDD) 浅注入，降低漏端电场、抑制热载流子  ||  ① Light, shallow LDD implant lowers the drain field and hot-carrier damage
+- ② 保形沉积氮化硅/氧化硅  ||  ② Conformal nitride / oxide deposition
+- ③ 各向异性回刻：平面上的膜被去掉，栅两侧留下侧墙 (spacer)  ||  ③ Anisotropic etch-back leaves sidewall spacers beside the gate
+- ④ 重掺杂源漏注入：被侧墙挡开，形成 LDD 阶梯结构  ||  ④ Heavy S/D implant, offset by the spacers → stepped LDD profile
+
+[strained_sige]
+- ① 源漏区硅凹槽刻蚀（栅与侧墙保护沟道）  ||  ① Recess-etch the S/D silicon (gate and spacers protect the channel)
+- ② 选择性外延 SiGe (Ge 20–40%) 填回：晶格常数更大 → 对沟道施加单轴压应力，空穴迁移率提升 ~50%  ||  ② Selective SiGe epi (20–40% Ge) refill: larger lattice → uniaxial compressive strain, hole mobility +~50%
+- 压应力  ||  compressive strain
+
+[hkmg_rmg]
+- ① 已有：假多晶硅栅 + 侧墙 + 层间介质 CMP 露出栅顶。选择性去除假栅多晶硅  ||  ① Given: dummy poly gate + spacers + ILD polished to open the gate. Selectively remove the dummy poly
+- ② 去除假栅氧化层  ||  ② Remove the dummy oxide
+- ③ ALD 高 k (HfO₂，~2 nm)：同样电容下物理厚度更大 → 栅漏电降低几个数量级  ||  ③ ALD high-k HfO₂ (~2 nm): thicker for the same capacitance → gate leakage down by orders of magnitude
+- ④ ALD 功函数金属 (TiN/TiAl)：设定阈值电压，消除多晶硅耗尽  ||  ④ ALD work-function metal (TiN/TiAl) sets Vt, no poly depletion
+- ⑤ 填充低阻金属 (W/Al)  ||  ⑤ Fill with low-resistance metal (W/Al)
+
+[finfet]
+- ① 氮化硅硬掩模  ||  ① Nitride hard mask
+- ② 光刻/SAQP 定义鳍片  ||  ② Lithography / SAQP defines the fins
+- ③ 刻蚀出高而窄的硅鳍  ||  ③ Etch tall, narrow Si fins
+- ④ 氧化物填充鳍间隙  ||  ④ Oxide fills between fins
+- ⑤ 回刻氧化物，露出鳍片上部（有效沟道高度）  ||  ⑤ Recess the oxide to reveal the upper fin (effective channel height)
+- ⑥ 去氮化硅帽 → 鳍片就绪  ||  ⑥ Remove the nitride cap → fins ready
+- ⑦（示意）高k + 金属栅从三面包住鳍片 → 栅控能力强，短沟道效应小  ||  ⑦ (preview) high-k + metal gate wraps three sides of the fin → strong gate control
+
+[gaa_nanosheet]
+- ① 外延生长 SiGe/Si 交替超晶格（3 对）  ||  ① Epitaxial SiGe/Si superlattice (3 pairs)
+- ② 硬掩模  ||  ② Hard mask
+- ③ 光刻：纳米片堆叠宽度  ||  ③ Lithography: nanosheet stack width
+- ④ 刻蚀出纳米片堆叠鳍  ||  ④ Etch the stacked fins
+- ⑤ 浅槽隔离氧化物  ||  ⑤ STI oxide
+- ⑥ 去硬掩模（假栅、侧墙、内侧墙、源漏外延在此视图中省略）  ||  ⑥ Remove hard mask (dummy gate, spacers, inner spacers, S/D epi omitted in this view)
+- ⑦ 沟道释放：高选择比刻蚀去掉 SiGe 牺牲层，硅纳米片悬空（两端由源漏支撑）  ||  ⑦ Channel release: highly selective etch removes the SiGe, leaving suspended Si sheets (anchored by S/D)
+- ⑧ ALD 高k 包裹每一片  ||  ⑧ ALD high-k wraps every sheet
+- ⑨ 功函数金属 + 栅金属填满片间 → 栅极四面环绕 (Gate-All-Around)  ||  ⑨ Work-function + fill metal between sheets → gate all around
+
+[damascene]
+- ① 沉积低 k 介质（若顶层还不是介质）  ||  ① Deposit low-k dielectric (if the top is not dielectric yet)
+- ② 光刻：通孔 (via)  ||  ② Lithography: vias
+- ③ 刻蚀通孔  ||  ③ Etch vias
+- ④ 光刻：沟槽 (trench)  ||  ④ Lithography: trenches
+- ⑤ 刻蚀沟槽，同时把通孔打通到下层  ||  ⑤ Etch trenches while the vias punch through to the level below
+- ⑥ PVD TaN/Ta 阻挡层：阻止铜扩散进介质与硅  ||  ⑥ PVD TaN/Ta barrier stops Cu diffusing into dielectric and Si
+- ⑦ PVD 铜籽晶层（电镀导电层）  ||  ⑦ PVD Cu seed (conductive layer for plating)
+- ⑧ SiCN 盖层（防铜扩散/电迁移）→ 一层互连完成，重复 10–15 次  ||  ⑧ SiCN cap (diffusion barrier) → one level done; repeat 10–15×
+
+[backside_power]
+- ① 正面完成后键合载片  ||  ① Bond a carrier wafer onto the finished front side
+- ② 翻转晶圆：背面朝上  ||  ② Flip: backside up
+- ③ 研磨 + CMP + 选择性刻蚀把衬底减薄到只剩几百纳米  ||  ③ Grind + CMP + selective etch thin the substrate to a few hundred nm
+- ④ 腾出空间  ||  ④ Make room
+- ⑤ 背面光刻：纳米硅通孔 (nTSV) 对准埋入电源轨  ||  ⑤ Backside litho: nano-TSVs aligned to buried power rails
+- ⑥ 刻穿薄硅到达电源轨  ||  ⑥ Etch through the thin Si to the power rails
+- ⑦ 金属填充 + 背面粗电源网络：电源线不再与信号线争抢正面布线资源，IR 压降更小  ||  ⑦ Metal fill + thick backside power grid: power no longer competes with signals for front-side tracks; lower IR drop
+
+[tsv]
+- ① Bosch 深硅刻蚀出 5–10 µm 宽、50–100 µm 深的孔  ||  ① Bosch deep etch of 5–10 µm wide, 50–100 µm deep holes
+- ② 绝缘衬里 (SiO₂)  ||  ② Insulating liner (SiO₂)
+- ③ 阻挡层 + 籽晶层  ||  ③ Barrier + seed
+- 之后背面减薄露出铜柱 → 实现芯片垂直堆叠 (HBM、3D IC)  ||  Later backside thinning reveals the Cu pillars → vertical die stacking (HBM, 3D IC)
+
+### js/anim/scenes.js
+
+[cz_growth]
+- 电子级多晶硅 (9N–11N) 在石英坩埚中熔化（1414 °C 以上），Ar 保护  ||  Electronic-grade poly-Si (9N–11N) melts in a quartz crucible (>1414 °C) under argon
+- 籽晶浸入熔体后快速提拉"缩颈"(Dash 颈)，排除位错  ||  Seed dips into the melt, then a thin "Dash neck" is pulled to eliminate dislocations
+- 放肩：降低拉速/温度，直径扩大到 300 mm  ||  Shoulder: slow the pull so the diameter grows to 300 mm
+- 等径生长：籽晶与坩埚反向旋转，拉速 ~1 mm/min；掺杂剂 (B/P) 预先溶入熔体  ||  Body: seed and crucible counter-rotate, ~1 mm/min; dopant (B/P) is dissolved in the melt
+- 收尾成锥，冷却 → 单晶硅锭（含氧 ~10¹⁸ cm⁻³，来自石英坩埚）  ||  Tail cone, cool down → single-crystal ingot (~10¹⁸ cm⁻³ oxygen from the quartz)
+- ↻ 籽晶  ↺ 坩埚  ||  ↻ seed  ↺ crucible
+- Ar 气氛  ||  Ar ambient
+
+[fz_growth]
+- 多晶硅棒竖直夹持，无坩埚  ||  A poly-Si rod is held vertically — no crucible
+- 射频线圈感应加热出一段熔区，熔区由表面张力托住  ||  An RF coil melts a short zone, held up by surface tension
+- 线圈自下而上移动：熔区后方结晶为单晶；杂质偏析到熔区被带走 → 极高纯度、低氧  ||  Coil moves upward: single crystal freezes behind the zone; impurities segregate into the zone → ultra-pure, low oxygen
+- FZ 硅：电阻率高、氧含量低，用于功率器件与探测器；但直径受限 (≤200 mm)  ||  FZ silicon: high resistivity, low O — power devices & detectors; diameter limited (≤200 mm)
+- RF 线圈  ||  RF coil
+- 多晶硅  ||  poly-Si
+- 单晶硅  ||  single crystal
+
+[wafer_prep]
+- 整形：磨外圆、磨出定位槽 (notch)  ||  Shape: grind the diameter and a notch
+- 多线切割：钢线携带金刚石磨料往复运动，一次切出数百片 ~0.9 mm 厚的晶片  ||  Multi-wire saw: diamond wires cut hundreds of ~0.9 mm slices at once
+- 研磨 + 腐蚀：去除切割损伤层，改善平整度  ||  Lapping + etching remove saw damage and improve flatness
+- 双面抛光 + 最终 CMP：镜面，表面粗糙度 <0.2 nm，300 mm 片厚 775 µm  ||  Double-side polish + final CMP: mirror finish, roughness <0.2 nm; 300 mm wafers are 775 µm thick
+- 金刚石线 ↔  ||  diamond wire ↔
+- 研磨/腐蚀  ||  lapping / etch
+
+[point_contact]
+- 一块 N 型锗晶体放在金属底座（基极）上  ||  An n-type germanium crystal sits on a metal base
+- 三角塑料楔的边缘包金箔，在尖端用刀片划开 → 两个相距 ~50 µm 的金点接触（发射极与集电极）  ||  A plastic wedge wrapped in gold foil, slit at the tip → two gold contacts ~50 µm apart (emitter & collector)
+- 发射极注入空穴，调制集电极电流 → 首次实现固体放大（Bardeen & Brattain，贝尔实验室，1947.12.16）  ||  The emitter injects holes that modulate collector current → first solid-state amplification (Bardeen & Brattain, Bell Labs, 16 Dec 1947)
+- 机械脆弱、噪声大、难以复现，很快被结型晶体管取代  ||  Fragile, noisy and irreproducible — soon replaced by junction transistors
+- 发射极 E  ||  Emitter E
+- 集电极 C  ||  Collector C
+- N 型锗  ||  n-Ge
+- 基极 B  ||  Base B
+- 输入  ||  in
+- 输出 ×18  ||  out ×18
+
+[grown_junction]
+- 用直拉法生长 N 型锗/硅单晶  ||  Pull an n-type Ge/Si crystal by Czochralski growth
+- 生长中途向熔体投入受主杂质（镓/硼）→ 薄 P 层；随后投入更多施主 → 再变 N  ||  Mid-growth, drop acceptor (Ga/B) into the melt → thin p layer; then more donor → n again
+- 切成小条，每条含 N-P-N 两个结，P 层即基区（Teal & Shockley 团队，1950–51）  ||  Dice into bars, each with an n-p-n structure; the thin p layer is the base (Teal, Shockley et al., 1950–51)
+- 基区宽度难以控制（~10 µm）、频率低，很快被合金结/扩散工艺取代  ||  Base width hard to control (~10 µm), low frequency → replaced by alloy and diffused junctions
+- 镓/硼  ||  Ga/B
+- 锑/磷  ||  Sb/P
+
+[alloy_junction]
+- 薄 N 型锗片两面各放一粒铟球  ||  Place an indium pellet on each side of a thin n-type Ge wafer
+- 加热到 ~550 °C：铟熔化并溶解下方的锗  ||  Heat to ~550 °C: indium melts and dissolves the germanium beneath
+- 冷却：锗从铟中再结晶，含铟 → P 型区，形成 P-N-P 两个结（GE/RCA，1952）  ||  Cool: Ge recrystallises with In → p-regions, forming p-n-p (GE/RCA, 1952)
+- 焊上引线即晶体管；基区宽度取决于合金深度，难以做薄（频率受限）  ||  Attach leads → transistor; base width depends on alloy depth, hard to make thin (limited frequency)
+- P 发射区  ||  p emitter
+- N 基区  ||  n base
+- P 集电区  ||  p collector
+
+[wafer_probe]
+- 探针卡上的数百–数万根探针同时接触芯片焊盘  ||  A probe card with hundreds to tens of thousands of needles touches the die pads
+- 测试机施加电信号：直流参数、功能、速度分档；探针台逐颗步进  ||  The tester applies DC, functional and speed tests; the prober steps die by die
+- 失效芯片打墨点/记录晶圆图 (wafer map)，只封装良品 → 节省封装成本  ||  Failing dies are inked / mapped so only good dies are packaged
+- 良率  ||  Yield
+
+[backgrinding]
+- 正面贴保护胶带，晶圆正面朝下吸附在多孔陶瓷吸盘上  ||  Front side taped, wafer face-down on a porous ceramic chuck
+- 金刚石砂轮高速旋转，粗磨 → 精磨，把 775 µm 减薄到 50–100 µm（堆叠芯片可到 <30 µm）  ||  A diamond wheel spins: coarse then fine grind from 775 µm down to 50–100 µm (<30 µm for stacked dies)
+- 应力消除（干抛/湿刻蚀）去除损伤层，防止碎片与翘曲  ||  Stress relief (dry polish / wet etch) removes the damaged layer to prevent cracks and warpage
+- 砂轮 ~5000 rpm + 冷却水  ||  wheel ~5000 rpm + coolant
+
+[blade_dicing]
+- 晶圆贴在带框架的 UV 膜上  ||  The wafer is mounted on UV tape in a frame
+- 金刚石刀片 (~20–30 µm 厚、30000–60000 rpm) 沿切割道切开，去离子水冷却冲洗  ||  A diamond blade (~20–30 µm thick, 30–60 krpm) cuts along the streets with DI-water cooling
+- 缺点：崩边、机械应力、切割道宽 (~60 µm)；对低 k 与薄片不友好  ||  Drawbacks: chipping, mechanical stress, wide streets (~60 µm); hard on low-k and thin wafers
+- 刀片 40000 rpm  ||  blade 40000 rpm
+
+[stealth_dicing]
+- 红外激光（硅可透过）聚焦在晶圆内部  ||  An infrared laser (Si is transparent) is focused inside the wafer
+- 焦点处多光子吸收形成改质层与微裂纹，表面完好、无碎屑、无需冷却水（浜松光子，2002）  ||  Multiphoton absorption forms a modified layer with micro-cracks inside; surface intact, no debris, no water (Hamamatsu, 2002)
+- 扩张胶膜：沿改质层裂开分离 → 切割道几乎为零，适合超薄片与 MEMS  ||  Expand the tape: dies split along the modified layers → near-zero kerf, ideal for thin wafers & MEMS
+- 1064 nm 脉冲激光  ||  1064 nm pulsed laser
+
+[die_attach]
+- 顶针从膜下顶起芯片，吸嘴拾取 (pick)  ||  Ejector pins push the die up; a vacuum collet picks it
+- 在引线框架/基板的焊盘上点导电银胶或焊料/烧结银  ||  Dispense silver epoxy, solder or sintered silver on the lead-frame paddle
+- 放置 (place) 并加压，随后固化 (~150–175 °C)：提供机械固定、导热与（背面）导电  ||  Place with force, then cure (~150–175 °C): mechanical, thermal and (backside) electrical connection
+- 固化 150 °C  ||  cure 150 °C
+
+[wire_bonding]
+- 电火花 (EFO) 在劈刀尖端把金/铜线熔成小球  ||  An electric flame-off melts the Au/Cu wire tip into a ball
+- 第一焊点：球压在芯片铝焊盘上，超声 + 热 + 压力形成金属间键合（球焊）  ||  1st bond: the ball is pressed onto the Al pad with ultrasound + heat + force (ball bond)
+- 劈刀拉出弧线到引线框架引脚，第二焊点为楔形焊 (stitch)，扯断尾丝  ||  The capillary loops to the lead; 2nd bond is a stitch (wedge), then the tail breaks
+- 每秒可焊 20+ 根线；成本低、灵活，但电感大、焊盘只能在芯片四周  ||  20+ wires per second; cheap and flexible, but high inductance and pads only at the periphery
+- 超声 120 kHz  ||  ultrasonic 120 kHz
+
+[flip_chip]
+- 晶圆级在焊盘上做凸点下金属化 (UBM) 与焊料凸点（C4，IBM 1964）  ||  Wafer-level UBM and solder bumps on the pads (C4, IBM 1964)
+- 芯片翻转，正面朝下对准基板焊盘  ||  The die is flipped face-down and aligned to the substrate pads
+- 回流焊：焊料熔化，表面张力使芯片自对准  ||  Reflow: solder melts; surface tension self-aligns the die
+- 底部填充胶 (underfill) 毛细流入并固化，分散热应力；面阵列 I/O、短互连、低电感  ||  Underfill wicks in and cures to spread thermal stress; area-array I/O, short low-inductance paths
+- 回流 ~240 °C  ||  reflow ~240 °C
+- 底部填充  ||  underfill
+
+[hybrid_bonding]
+- 两片表面经 CMP 达到原子级平整：铜焊盘略微凹陷于 SiO₂ 中  ||  Both surfaces are CMP-polished to atomic flatness; Cu pads are slightly recessed in SiO₂
+- 等离子活化 → 对准贴合：室温下 SiO₂–SiO₂ 先形成范德华/共价键  ||  Plasma activation → align and contact: SiO₂–SiO₂ bonds form at room temperature
+- 退火 (~200–400 °C)：铜受热膨胀填满间隙并互扩散 → 铜-铜直接键合，无凸点  ||  Anneal (~200–400 °C): Cu expands, closes the gap and inter-diffuses → bumpless Cu–Cu bonds
+- 互连间距可 <1–10 µm，密度比微凸点高 100×（3D NAND、堆叠 CIS、SoIC/3D V-Cache）  ||  Pitch <1–10 µm, ~100× the density of micro-bumps (3D NAND, stacked CIS, SoIC / 3D V-Cache)
+- 上晶圆/芯片（翻转）  ||  top wafer / die (flipped)
+
+[molding]
+- 完成键合的引线框架放入模具型腔  ||  The bonded lead frame is loaded into the mould cavity
+- 传递模塑：环氧模塑料 (EMC) 加热到 ~175 °C 变为流体，被压入型腔包住芯片与引线  ||  Transfer moulding: epoxy moulding compound melts at ~175 °C and is pushed into the cavity
+- 固化后开模、去溢料、电镀引脚、激光打标；保护芯片免受湿气、冲击与光  ||  Cure, open, deflash, plate leads, laser-mark; protects against moisture, shock and light
+
+[final_test]
+- 分选机 (handler) 把封装好的芯片送入测试插座  ||  The handler inserts the packaged chip into a test socket
+- ATE 测试：功能、时序、功耗、IDDQ，常在 −40 / 25 / 125 °C 多温度下进行  ||  ATE runs functional, timing, power and IDDQ tests, often at −40 / 25 / 125 °C
+- 按结果分档 (binning)：合格品按速度分级，不良品剔除 → 老化 (burn-in)、包装出货  ||  Binning: good parts graded by speed, rejects scrapped → burn-in, pack and ship

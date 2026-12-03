@@ -1,0 +1,592 @@
+{
+  "proc": {
+    "wafer_probe": {
+      "zh": {
+        "summary": "晶圆针测（CP，Circuit Probing）是在晶圆划片与封装前，利用微探针与自动测试设备对整片晶圆上每颗裸片进行电学筛选的检测工序。",
+        "principle": "测试时，装有钨（W）、钨铼合金（W-Re）悬臂探针或 MEMS 垂直弹簧探针的探针卡与晶圆表面铝/铜焊盘或微凸点精确对准。探针台施加可控过驱动量（overdrive，通常 30–80 µm），使针尖轻微划破铝焊盘表面 2–5 nm 厚的自然氧化铝（Al₂O₃）膜，形成低阻欧姆接触。自动测试机（ATE）随即施加直流参数扫描（开短路连续性、静态漏电 I_DDQ）、数字扫描链（Scan/BIST）及模拟/射频激励，并在 -40 °C 至 +150 °C 温控吸盘上评估芯片工作裕度。测试结果不再采用早期墨点标记，而是生成符合 SEMI E142 标准的电子晶圆图（Wafer Map），将合格裸片（KGD）与失效模式实时反馈给前道工艺与后道装片机。",
+        "steps": [
+          "晶圆上片与光学基准点（Fiducial）对准",
+          "温控吸盘稳定至目标温度并执行探针卡针尖对准",
+          "以设定过驱动量压接焊盘，执行 ATE 直流与功能向量测试",
+          "对存储器芯片执行冗余修复熔丝（eFuse/激光熔丝）编程",
+          "生成电子晶圆图（Wafer Map）与分档数据并下片"
+        ],
+        "pros": [
+          "在昂贵封装前剔除失效裸片，大幅降低不良品封装成本",
+          "空间分布晶圆图为前道工艺良率爬坡提供直观缺陷诊断",
+          "支持高并行多工位同测（存储器可达 256–512 颗同步测试）",
+          "可在晶圆级执行冗余行列替换，显著提升 DRAM/SRAM 良率"
+        ],
+        "cons": [
+          "定制化高密度探针卡造价高昂且交付周期长",
+          "探针扎痕（Probe Mark）过深可能影响后续引线键合或焊接可靠性",
+          "探针卡与长走线寄生电感/电容限制了全速 GHz 交流测试能力",
+          "针尖氧化磨损导致接触电阻漂移，需频繁离线清针维护"
+        ],
+        "history": "20 世纪 60 年代初早期集成电路依靠人工在显微镜下手动点测，直到 1965 年前后 Electroglas、Teledyne TAC 与东京电子（TEL）推出自动探针台，并配合泰瑞达（Teradyne）和仙童（Fairchild）的早期自动测试机，晶圆针测才走向规模量产。随着 90 年代倒装焊面阵列凸点取代周边焊盘，FormFactor 等公司开发出垂直 MEMS 探针卡，突破了悬臂针的密度极限。在如今的芯粒（Chiplet）与 3D 堆叠时代，CP 提供的已知合格裸片（KGD）筛选已成为决定多芯片封装总良率的生命线。",
+        "applications": "广泛用于逻辑 SoC、DRAM/NAND 闪存、CMOS 图像传感器、功率器件以及先进封装芯粒在减薄划片前的晶圆级电学分选。",
+        "params": "焊盘间距 35–100 µm；过驱动量 30–80 µm；单针接触力 1–5 gf；测试温度 -40 至 +150 °C；多工位并行数 4–512 颗",
+        "tip": "CP 必须安排在前道钝化层开窗（以及倒装焊植球）之后、背面减薄和划片之前；若先划片再测裸片，既丧失整片并行效率，又会让坏片白白消耗封装成本。"
+      },
+      "en": {
+        "summary": "Wafer Probe Test (CP, Circuit Probing) electrically tests every die on a fabricated wafer before dicing and packaging to screen out defects and identify Known Good Dies (KGD).",
+        "principle": "A custom probe card carrying tungsten (W), tungsten-rhenium (W-Re) cantilever needles, or vertical MEMS spring probes aligns to the wafer's Al/Cu bond pads or solder micro-bumps. The prober applies a controlled vertical overdrive (typically 30–80 µm) so the probe tips scrub through the 2–5 nm native Al₂O₃ surface oxide and establish low-resistance ohmic contact. Automated Test Equipment (ATE) then executes DC parametric checks (open/short continuity, quiescent leakage I_DDQ), digital scan/BIST vectors, and analog/RF tests on a temperature-controlled chuck spanning -40 °C to +150 °C. Rather than stamping physical ink dots as in legacy fabs, the tester records pass/fail grades and defect coordinates in an electronic wafer map (SEMI E142) that drives both front-end yield analysis and downstream die-attach pickers.",
+        "steps": [
+          "Load wafer and optically align to wafer fiducials",
+          "Stabilize thermal chuck and align probe-card tips to bond pads",
+          "Apply controlled overdrive and run ATE DC parametric and functional tests",
+          "Program redundancy repair fuses (eFuse or laser) on memory dies if needed",
+          "Generate electronic wafer map (SEMI E142) and bin classifications"
+        ],
+        "pros": [
+          "Screens out dead dies before costly substrates and assembly steps",
+          "Spatial wafer maps provide rapid defect feedback for front-end yield ramp",
+          "High multi-site parallelism (up to 256–512 sites for memory wafers)",
+          "Enables on-wafer redundancy repair to boost DRAM and SRAM yield"
+        ],
+        "cons": [
+          "Product-specific high-pin-count probe cards are costly with long lead times",
+          "Excessive probe scrub marks can degrade subsequent wire-bond or solder integrity",
+          "Probe-card parasitic inductance and capacitance limit full-speed GHz AC testing",
+          "Tip wear and aluminum debris raise contact resistance, requiring periodic cleaning"
+        ],
+        "history": "In the early 1960s engineers prodded early ICs manually under microscopes until Electroglas, Teledyne TAC, and Tokyo Electron (TEL) introduced automated wafer probers around 1965 alongside early ATE systems from Teradyne and Fairchild. When area-array flip-chip bumps replaced peripheral pads in the 1990s, FormFactor and peers pioneered vertical MEMS probe cards to contact tens of thousands of fine-pitch bumps simultaneously. In modern 2.5D/3D chiplet packaging, CP is indispensable because a single unscreened bad die can scrap an entire multi-die module.",
+        "applications": "Mandatory wafer-level sort for logic SoCs, DRAM/NAND flash, CMOS image sensors, power semiconductors, and KGD chiplets prior to assembly.",
+        "params": "Pad pitch 35–100 µm; overdrive 30–80 µm; contact force 1–5 gf/pin; chuck temp -40 to +150 °C; parallelism 4–512 sites",
+        "tip": "Wafer probing takes place after front-end pad opening (and bumping for flip-chip) and strictly before backgrinding and dicing—testing after singulation sacrifices wafer-level parallelism and wastes packaging cost on defective silicon."
+      }
+    },
+    "backgrinding": {
+      "zh": {
+        "summary": "背面减薄通过精密金刚石磨削将前道厚晶圆从 725–775 µm 磨薄至目标封装厚度（常见 25–300 µm），以满足薄型化、多芯片堆叠及高效散热需求。",
+        "principle": "8 英寸（725 µm）与 12 英寸（775 µm）晶圆在前道制造中保持较厚尺寸以维持机械刚性，但封装前必须大幅减薄。工艺开始前，先在晶圆正面贴附 100–200 µm 厚的背面减薄保护膜（BG Tape）以保护电路并缓冲应力。晶圆吸附于多孔陶瓷真空吸盘上以 100–300 rpm 旋转，树脂结合剂金刚石杯形砂轮以 3000–5000 rpm 高速旋转并喷淋去离子水冷却，先用粗磨轮（#320–#600 目）快速去除大部分硅基体，再用精磨轮（#2000–#4000 目）精确修整至目标厚度。由于机械磨削会在硅背面残留 2–10 µm 厚的微裂纹损伤层并显著削弱芯片抗弯强度，减薄后通常配合干式抛光、CMP 或 HF/HNO₃ 湿法旋喷腐蚀来去除损伤层并释放残余应力。",
+        "steps": [
+          "在晶圆有源正面贴附 UV 或压敏型减薄保护膜（BG Tape）",
+          "使用 #320–#600 目金刚石粗磨轮高速去除大余量背面硅",
+          "切换 #2000–#4000 目精磨轮磨至目标厚度与总厚度偏差（TTV）",
+          "执行干式抛光、CMP 或湿法化学腐蚀以消除背面亚表面微裂纹",
+          "贴装蓝膜划片环框架并经 UV 照射撕除正面 BG 保护膜"
+        ],
+        "pros": [
+          "支撑超薄移动封装及 8–16 层 HBM/3D NAND 高密度芯片堆叠",
+          "显著降低硅衬底纵向热阻与功率器件（IGBT/MOSFET）导通电阻",
+          "单片加工节拍快、总厚度偏差（TTV）控制精确且单位成本低"
+        ],
+        "cons": [
+          "50 µm 以下超薄晶圆极易翘曲、碎裂，自动化搬运难度骤增",
+          "若缺少背面去应力步骤，亚表面微裂纹会导致芯片抗弯强度剧降",
+          "晶圆边缘崩边易在磨削时诱发整片碎裂，需采用 TAIKO 外环保留等特殊工艺"
+        ],
+        "history": "20 世纪 60–70 年代早期晶圆减薄依赖游离磨料研磨（Lapping），效率低且污染重；1975 年前后日本迪思科（DISCO）推出进给式精密金刚石杯形砂轮背面减薄机，实现了高精度自动化减薄。进入 2000 年代后，智能手机轻薄化与多片堆叠存储将晶圆厚度从约 300 µm 推向 25–50 µm，催生了保留外缘厚环支撑的 TAIKO 减薄工艺以及面向 TSV 露孔的玻璃/硅载片临时键合减薄流程。",
+        "applications": "广泛用于智能手机 SoC、多层堆叠 NAND 闪存与 HBM 内存、TSV 背面露铜以及垂直导电型功率器件（IGBT、SiC MOSFET）。",
+        "params": "初始厚度 725/775 µm；目标厚度 25–300 µm；TTV < 1–3 µm；主轴转速 3000–5000 rpm；精磨粒度 #2000–#4000（抛光后 Ra < 5 nm）",
+        "tip": "背面减薄通常位于晶圆针测之后、划片之前（先划后磨 DBG 工艺除外）；切勿将其与前道 CMP 混淆——背面减薄从晶圆背面去除数百微米体硅，而 CMP 仅平坦化正面纳米级薄膜。"
+      },
+      "en": {
+        "summary": "Backgrinding mechanically thins fabricated silicon wafers from their standard 725–775 µm handling thickness down to 25–300 µm to enable slim packages, multi-die stacking, and lower thermal resistance.",
+        "principle": "Standard 200 mm (725 µm) and 300 mm (775 µm) wafers stay thick throughout front-end processing to prevent breakage, but must be thinned before assembly. A 100–200 µm protective backgrind tape (BG tape) is first laminated onto the active front side to shield circuits and cushion mechanical load. Held on a porous ceramic vacuum chuck rotating at 100–300 rpm under deionized (DI) water cooling, the wafer backside is abraded by resin-bonded diamond cup wheels spinning at 3000–5000 rpm—first a coarse wheel (#320–#600 grit) for fast bulk removal, then a fine wheel (#2000–#4000 grit) for tight thickness uniformity. Because mechanical abrasion leaves a 2–10 µm subsurface damage layer of microcracks that severely lowers die fracture strength, a stress-relief step (dry polish, CMP, or wet HF/HNO₃ spin-etching) removes the damaged silicon.",
+        "steps": [
+          "Laminate UV or pressure-sensitive backgrind tape onto the active front side",
+          "Coarse-grind bulk backside silicon with a #320–#600 diamond cup wheel",
+          "Fine-grind with a #2000–#4000 wheel to final thickness and TTV spec",
+          "Perform stress relief via dry polishing, CMP, or wet HF/HNO₃ spin-etch",
+          "Mount wafer on a dicing frame and UV-release/peel the front-side BG tape"
+        ],
+        "pros": [
+          "Enables ultra-thin mobile packages and 8-to-16-high stacked NAND and HBM dies",
+          "Reduces vertical thermal resistance and substrate electrical resistance in vertical power devices",
+          "High wafer throughput, tight Total Thickness Variation (TTV), and low cost per wafer"
+        ],
+        "cons": [
+          "Ultra-thin wafers (<50 µm) warp severely and crack easily during automated handling",
+          "Skipping backside stress relief leaves microcracks that sharply cut die flexural strength",
+          "Wafer edge chipping can trigger catastrophic breakage unless mitigated by TAIKO ring grinding"
+        ],
+        "history": "Early semiconductor fabs in the 1960s thinned wafers with messy loose-abrasive lapping until DISCO Corporation pioneered automated in-feed diamond cup-wheel backgrinders in the mid-1970s. During the 2000s, smartphones and stacked memory drove target thicknesses from ~300 µm down to 25–50 µm, spurring DISCO's TAIKO process (leaving a thick perimeter support ring) and temporary glass/silicon carrier bonding for ultra-thin TSV wafers.",
+        "applications": "Used for smartphone processors, multi-die stacked NAND flash and HBM DRAM, TSV backside reveal, and vertical power devices (IGBTs and SiC MOSFETs).",
+        "params": "Starting thickness 725/775 µm; target thickness 25–300 µm; TTV < 1–3 µm; spindle 3000–5000 rpm; final grit #2000–#4000 (Ra < 5 nm after polish)",
+        "tip": "Backgrinding normally sits after wafer probe (CP) and before dicing (except in Dicing-Before-Grinding flows); do not confuse it with front-end CMP—backgrinding removes hundreds of micrometers of bulk backside silicon, whereas CMP planarizes nanometer-scale front-side films."
+      }
+    },
+    "blade_dicing": {
+      "zh": {
+        "summary": "砂轮划片利用高速旋转的超薄金刚石刀片沿晶圆切割道机械锯切，将整片晶圆分离为独立单颗裸片。",
+        "principle": "划片前，晶圆背面贴附在绷紧于不锈钢环框架的粘性划片膜（蓝膜/UV 膜）上，以确保切断后的芯片保持阵列位置不散落。厚度仅 15–50 µm 的电铸镍基或树脂结合剂金刚石刀片（磨粒 2–6 µm）装在空气静压主轴上，以 30,000–60,000 rpm 高速旋转并以 30–100 mm/s 进给，沿宽度 40–100 µm 的专用切割道（Scribe Lane）执行 X/Y 双向全切。切割全程喷射高速去离子水（常溶入 CO₂ 将电阻率降至约 0.1–1 MΩ·cm 以防静电击穿），用于冷却切缝并冲走硅屑。针对 28 nm 以下多孔超低介电常数（Ultra-Low-k）介质易分层崩边的问题，现代工艺常先用脉冲激光开槽（Laser Grooving）烧蚀正面介质与测试金属层，再由机械刀片切穿硅基底。",
+        "steps": [
+          "将晶圆背面贴装至绷有划片蓝膜/UV 膜的金属框架上",
+          "光学识别切割道对准标记并校直 X/Y 轴向",
+          "（先进低 k 晶圆可选）脉冲激光沿切割道预先开槽去除正面介质与金属",
+          "高速金刚石刀片配合 CO₂ 去离子水喷淋完成 X/Y 双向机械锯切",
+          "去离子水冲洗甩干并对 UV 膜紫外照射降粘，准备装片拾取"
+        ],
+        "pros": [
+          "工艺高度成熟、设备与耗材成本低、产能高",
+          "可直接切穿含厚金属测试图形的切割道与 775 µm 以上厚晶圆",
+          "切缝宽度与刀片磨损监控体系完善，适用于绝大多数常规芯片"
+        ],
+        "cons": [
+          "机械切削应力易引起芯片正背面崩边（5–20 µm）与边缘微裂纹",
+          "切割道需预留 40–100 µm 宽度，牺牲有效晶圆面积与每片产出数",
+          "高压水雾与硅屑易污染悬空 MEMS 结构、图像传感器或裸露微凸点",
+          "切割多孔低 k 介质时易发生金属/介质层剥离分层"
+        ],
+        "history": "20 世纪 60 年代初晶圆分离采用金刚石划针刻痕再滚压裂片（Scribe-and-Break）的粗放方式，芯片边缘参差不齐且大晶圆破片率极高。1960 年代末至 70 年代初，迪思科（DISCO）与库力索法（K&S）先后推出气浮主轴精密砂轮划片机与电铸超薄金刚石刀片，确立了此后五十余年的行业标准。如今在先进低 k 节点与超薄 3D 堆叠芯片上，纯砂轮划片正逐步搭配激光开槽，或被激光隐形切割与等离子体干法划片替代。",
+        "applications": "广泛适用于常规逻辑、模拟、MCU、分立功率器件以及厚度在 100 µm 以上的标准硅晶圆量产划片。",
+        "params": "刀片厚度 15–50 µm；切缝宽度 25–65 µm；主轴转速 30,000–60,000 rpm；进给速度 30–100 mm/s；CO₂ 去离子水电阻率 0.1–1 MΩ·cm",
+        "tip": "砂轮划片位于减薄之后、装片之前，且晶圆必须先贴膜上环；一个常见误区是认为刀片会把划片膜一起切断——实际上刀片仅切入膜层约 15–30 µm，以保证整张膜框架完整承托所有裸片。"
+      },
+      "en": {
+        "summary": "Blade dicing singulates a processed wafer into individual dies by mechanically sawing along dedicated scribe lanes with an ultra-thin, high-speed diamond blade.",
+        "principle": "Before sawing, the wafer is laminated backside-down onto adhesive dicing tape stretched across a stainless-steel film frame so separated dies stay accurately positioned. An ultra-thin (15–50 µm) electroformed-nickel or resin-bonded diamond blade (2–6 µm grit) mounted on an air-bearing spindle spins at 30,000–60,000 rpm and feeds at 30–100 mm/s along 40–100 µm wide scribe streets in orthogonal X and Y passes. High-pressure deionized water—typically bubbled with CO₂ to lower resistivity to ~0.1–1 MΩ·cm and prevent electrostatic discharge—cools the kerf and flushes away silicon swarf. On sub-28 nm wafers with fragile porous ultra-low-k dielectrics, a pulsed laser grooving pass often ablates the front-side BEOL dielectric and metal test structures along the street before the mechanical blade cuts the silicon substrate.",
+        "steps": [
+          "Mount wafer backside onto UV or non-UV dicing tape on a film frame",
+          "Optically align the saw to X/Y scribe-lane targets",
+          "Optional laser grooving to ablate brittle low-k dielectrics and street metal",
+          "Execute X and Y diamond-blade sawing with CO₂-treated DI water cooling",
+          "Rinse, spin-dry, and UV-cure the dicing tape to lower adhesion for die pick-up"
+        ],
+        "pros": [
+          "Mature, high-throughput process with low capital and consumable cost",
+          "Easily cuts thick wafers (>775 µm) and metal-filled scribe lanes",
+          "Well-established inline kerf inspection and blade-wear control"
+        ],
+        "cons": [
+          "Mechanical shear creates 5–20 µm top/backside chipping and microcracks",
+          "Wide scribe streets (40–100 µm) waste valuable silicon real estate",
+          "Water spray and silicon slurry can contaminate MEMS, optical sensors, or micro-bumps",
+          "High risk of BEOL delamination in porous ultra-low-k dielectric stacks"
+        ],
+        "history": "Early 1960s fabs separated dies by scribing lines with a diamond stylus and breaking the wafer over a roller, leaving jagged edges and high breakage. Around the late 1960s and early 1970s, DISCO and Kulicke & Soffa (K&S) introduced air-bearing dicing saws with ultra-thin electroformed diamond blades, establishing full-cut mechanical sawing as the five-decade industry workhorse. For fragile ultra-low-k nodes and ultra-thin stacked dies, blade dicing is now frequently paired with laser grooving or displaced by stealth and plasma dicing.",
+        "applications": "Standard singulation method for general-purpose logic, analog, power ICs, discretes, and medium-to-thick silicon wafers (>100 µm).",
+        "params": "Blade thickness 15–50 µm; kerf width 25–65 µm; spindle 30,000–60,000 rpm; feed rate 30–100 mm/s; CO₂-DI water resistivity 0.1–1 MΩ·cm",
+        "tip": "Blade dicing follows backgrinding and precedes die attach, requiring frame tape mounting first; a common misconception is that the blade slices all the way through the tape—it actually cuts only 15–30 µm into the tape to keep the frame intact."
+      }
+    },
+    "stealth_dicing": {
+      "zh": {
+        "summary": "激光隐形切割（SD）通过将近红外脉冲激光聚焦于硅片内部形成改质层，再借扩膜拉裂实现完全干法、零切屑、近零切缝损耗的芯片分离。",
+        "principle": "单晶硅禁带宽度为 1.12 eV（对应吸收边约 1107 nm），对波长 1064–1342 nm 的近红外脉冲激光基本透明。工艺将脉宽 50–300 ns 的红外激光透过抛光表面精确聚焦到硅片内部预定深度，表面因功率密度低而无烧蚀，焦点处则因超过 10⁹–10¹⁰ W/cm² 的极高峰值光强诱发非线性多光子吸收与局部热冲击，在硅内部形成窄带多晶/非晶改质层（SD 层）及纵向微裂纹；较厚晶圆需在不同深度执行多层扫描。激光扫描结束后晶圆表面看似完好无损，随后在低温（常为 -10 至 0 °C）下径向拉伸聚烯烃扩膜，均匀张应力使裂纹沿内部 SD 层垂直贯通上下表面，无粉尘、无水洗地将每颗芯片干净劈裂分离。",
+        "steps": [
+          "将晶圆贴装于高延展性聚烯烃（PO）扩膜划片环框架上",
+          "光学对准切割道并在硅内部设定深度执行高速 X/Y 多层近红外激光扫描",
+          "在硅片内部沿切割道形成连续改质层（SD 层）与初始微裂纹",
+          "在低温可控张力下径向扩张蓝膜，使裂纹贯通上下表面实现完全分离",
+          "加热收缩外环蓝膜以锁定芯片间距，送往装片机拾取"
+        ],
+        "pros": [
+          "全程干法无水洗、无硅屑粉尘，完美适配 MEMS、图像传感器与混合键合芯片",
+          "近零切缝损耗可将切割道缩窄至 15–35 µm，显著增加单片晶圆产出",
+          "扫描速度高达 300–600 mm/s，崩边极小且芯片抗弯强度高于砂轮划片"
+        ],
+        "cons": [
+          "切割道激光入射侧不能有不透光金属测试图形，且重掺杂低阻硅会强烈吸收红外光",
+          "入射表面粗糙度要求高，否则散射会破坏内部焦点能量密度",
+          "厚度超过 100 µm 的晶圆需多层重复扫描，节拍下降且设备购置成本高于砂轮机"
+        ],
+        "history": "激光隐形切割由日本滨松光子学（Hamamatsu Photonics）于 20 世纪 90 年代末发明，并在 2002 年与迪思科（DISCO）合作实现量产商用（后由 DISCO 收购该核心引擎业务）。它一举克服了传统水冷砂轮划片对脆弱悬空 MEMS 腔体、光学芯片及 50 µm 以下超薄存储芯片的污染与崩边难题。如今隐形切割常与减薄结合形成先隐切后减薄（SDBG）工艺，已成为 3D NAND、HBM 及高端传感器量产的主流方案。",
+        "applications": "广泛用于超薄多层堆叠存储（3D NAND、HBM）、MEMS 传感器、CMOS 图像传感器（CIS）以及对颗粒零容忍的混合键合芯粒。",
+        "params": "激光波长 1064–1342 nm；脉宽 50–300 ns；扫描速度 300–600 mm/s；切割道宽 15–35 µm；典型晶圆厚度 20–200 µm（多层扫描可达约 400 µm）",
+        "tip": "隐形切割激光扫完后芯片并未立刻分开，必须经过后续的机械扩膜（或在 SDBG 流程中借背面减薄应力）才会真正劈裂；同时务必确保激光入射面的切割道内不含遮光金属焊盘。"
+      },
+      "en": {
+        "summary": "Stealth Laser Dicing (SD) focuses a pulsed near-infrared laser inside the silicon bulk to create an internal modified layer, then expands the dicing tape to cleave dies apart completely dry with zero debris.",
+        "principle": "Because silicon (bandgap 1.12 eV, ~1107 nm absorption edge) is largely transparent to sub-bandgap near-infrared light (λ = 1064–1342 nm, 50–300 ns pulses), the beam passes through the polished wafer surface without melting or ablating it. At the tight internal focal spot, peak irradiance exceeds 10⁹–10¹⁰ W/cm², triggering nonlinear multiphoton absorption and localized thermal shock that form a narrow internal modified layer (SD layer) of disordered silicon and vertical micro-cracks; multiple depth passes are stacked for thicker wafers. Immediately after scanning, the wafer remains outwardly intact. Mechanically expanding the polyolefin dicing tape radially (often chilled to -10 to 0 °C to stiffen the film) applies uniform tensile stress that propagates clean vertical fractures from the SD layer to both faces, singulating every die with zero kerf loss.",
+        "steps": [
+          "Mount wafer on expandable polyolefin dicing tape on a film frame",
+          "Align scribe streets and execute single- or multi-pass internal IR laser scans",
+          "Form continuous internal modified (SD) layers along X and Y streets",
+          "Radially expand the chilled dicing tape to cleave dies cleanly apart",
+          "Heat-shrink the outer tape ring to lock die spacing for pick-and-place"
+        ],
+        "pros": [
+          "Completely dry and particle-free, ideal for MEMS, optical sensors, and hybrid-bond pads",
+          "Virtually zero kerf loss shrinks scribe lanes to 15–35 µm, increasing dies per wafer",
+          "High scan speeds (300–600 mm/s), minimal chipping, and higher die strength than blade sawing"
+        ],
+        "cons": [
+          "Cannot traverse opaque metal test structures on the entry side or heavily doped low-resistivity Si",
+          "Requires low entry-surface roughness to avoid beam scattering",
+          "Wafers thicker than ~100 µm need multiple depth passes, and tool CapEx exceeds blade saws"
+        ],
+        "history": "Invented by Hamamatsu Photonics in the late 1990s and commercialized in 2002 with DISCO Corporation (which later acquired the SD engine business), stealth dicing eliminated water-jet contamination and edge chipping from mechanical sawing. It rapidly became essential for delicate MEMS cavities, CMOS image sensors, and ultra-thin (<50 µm) stacked 3D NAND and HBM dies, and is widely integrated with backgrinding in SDBG (Stealth Dicing Before Grinding) flows.",
+        "applications": "Used for ultra-thin stacked memory (3D NAND and HBM), MEMS devices, CMOS image sensors, and particle-sensitive hybrid-bonding chiplets.",
+        "params": "Wavelength 1064–1342 nm; pulse width 50–300 ns; scan speed 300–600 mm/s; street width 15–35 µm; wafer thickness 20–200 µm (multi-pass up to ~400 µm)",
+        "tip": "Stealth dicing leaves no surface trench after laser scanning—physical separation occurs only during subsequent tape expansion (or during grinding in SDBG); keep the laser-entry side of the scribe lane completely free of opaque metal pads."
+      }
+    },
+    "die_attach": {
+      "zh": {
+        "summary": "装片（芯片粘接）依据晶圆图从蓝膜上拾取合格裸片，并将其高精度固定到引线框架、封装基板或陶瓷功率模块载板上，同时构建机械、导热与必要的背面电学通道。",
+        "principle": "装片机依据 CP 电子晶圆图定位合格裸片，由蓝膜下方的顶针（Ejector Pin）将单颗芯片轻顶剥离，再由真空吸嘴拾取并以 ±5–15 µm 精度贴放到载板芯片座（Die Pad）上。主流粘接材料分为三类：第一类为掺银热固性环氧导电胶（150–175 °C 固化 30–60 min），兼顾低成本与导热导电；第二类为芯片粘接膜（DAF），即在划片前预先贴合于晶圆背面的半固化（B-stage）环氧胶膜，划片后随芯片一并拾取贴装，可消除液态点胶溢胶并保证 5–25 µm 均匀胶层厚度，是多层堆叠存储的标配；第三类为冶金键合，包括金硅共晶（Au-Si 共晶点 363 °C，工艺温度 400–420 °C）、焊片回流及 200–250 °C 加压纳米银烧结，专为高功率、高温器件提供超过 100–200 W/m·K 的超高热导率。",
+        "steps": [
+          "在载板芯片座点涂导电/绝缘环氧胶（或在划片前预贴晶圆背面 DAF 胶膜）",
+          "读取电子晶圆图定位已知合格裸片（KGD）",
+          "顶针从蓝膜背面顶起芯片并由真空吸嘴精准拾取",
+          "视觉对准后以受控压力将芯片贴装至载板目标位置",
+          "进入烘箱固化环氧胶（或经回流炉/烧结炉形成无空洞冶金连接）"
+        ],
+        "pros": [
+          "工艺体系灵活，覆盖铜引线框架、有机基板与陶瓷功率模块等多种载体",
+          "DAF 胶膜彻底杜绝液态溢胶污染，支撑 16 层以上超薄阶梯芯片堆叠",
+          "纳米银烧结与共晶焊接可实现极低界面热阻与优异的高温服役可靠性"
+        ],
+        "cons": [
+          "粘接层空洞（Void）会形成局部热点，并在回流焊时诱发“爆米花”分层失效",
+          "液态银胶树脂渗出（Resin Bleed）可能污染相邻引线键合焊盘",
+          "硅（~2.6 ppm/°C）与铜载板（~17 ppm/°C）热膨胀失配易引发芯片翘曲或开裂"
+        ],
+        "history": "20 世纪 60 年代早期陶瓷与金属壳封装普遍采用 400 °C 以上金硅（Au-Si）共晶装片以保证气密可靠性。60 年代末至 70 年代，价格低廉、固化温度低于 200 °C 的银浆环氧胶迅速取代昂贵金共晶，推动了塑料 DIP/QFP 封装的大规模普及。2000 年代晶圆级预贴 DAF 胶膜使多层堆叠闪存走向成熟，而 2010 年代起纳米银烧结逐步成为车规 SiC 功率逆变器的关键装片技术。",
+        "applications": "应用于几乎所有引线键合封装（QFN、QFP、BGA、堆叠 NAND）、射频/光电子器件以及采用焊料或银烧结的高功率 IGBT/SiC 模块。",
+        "params": "胶层厚度（BLT）5–30 µm；贴装精度 ±5–15 µm；环氧固化 150–175 °C（30–60 min）；Au-Si 共晶 400–420 °C；纳米银烧结 200–250 °C（5–20 MPa）；空洞率 < 2–5%",
+        "tip": "装片紧接在划片之后、引线键合之前；注意倒装焊芯片并不经过传统的背面装片工序，因为其正面的焊料凸点本身就同时承担了电学互连与机械固定功能。"
+      },
+      "en": {
+        "summary": "Die attach picks Known Good Dies from the dicing tape and bonds them onto a leadframe, organic substrate, or power module carrier to provide mechanical support, heat dissipation, and optional backside electrical contact.",
+        "principle": "Guided by the CP electronic wafer map, an ejector pin pushes each good die up from beneath the dicing tape while a vacuum collet picks and places it onto the carrier pad with ±5–15 µm accuracy. Three bonding chemistries dominate production: silver-filled thermosetting epoxies (cured at 150–175 °C for 30–60 min) for low-cost thermal and electrical conduction; Die Attach Film (DAF), a B-staged epoxy sheet pre-laminated to the wafer backside prior to dicing that delivers uniform 5–25 µm bondlines with zero resin bleed for multi-die memory stacks; and metallurgical joints—Au-Si eutectic (363 °C eutectic, processed at 400–420 °C), solder preforms, or pressure-assisted nano-silver sintering (200–250 °C)—yielding >100–200 W/m·K thermal conductivity for high-power devices.",
+        "steps": [
+          "Dispense conductive/non-conductive epoxy on carrier (or pre-laminate DAF before dicing)",
+          "Read the electronic wafer map to locate Known Good Dies",
+          "Release die with an ejector pin and pick via vacuum collet",
+          "Optically align and place die onto carrier with controlled bond force",
+          "Thermally cure epoxy (or reflow/sinter metallurgical layer) to form a low-void bondline"
+        ],
+        "pros": [
+          "Adaptable across copper leadframes, organic BGA substrates, and ceramic power carriers",
+          "DAF eliminates epoxy bleed and enables tight-tolerance 16-high stacked memory packages",
+          "Ag sintering and eutectic bonding achieve ultra-low thermal resistance for high-power dies"
+        ],
+        "cons": [
+          "Bondline voids create thermal hot spots and trigger popcorn delamination during PCB reflow",
+          "Liquid epoxy resin bleed can contaminate adjacent wire-bond pads",
+          "CTE mismatch between Si (~2.6 ppm/°C) and Cu (~17 ppm/°C) induces die warpage and cracking"
+        ],
+        "history": "Early 1960s metal-can and ceramic packages depended on gold-silicon eutectic die bonding above 400 °C for hermetic reliability. In the late 1960s and 1970s, silver-filled epoxy adhesives replaced expensive gold eutectics across plastic DIP and QFP packages, cutting cost and lowering process temperatures below 200 °C. During the 2000s, wafer-backside DAF transformed stacked flash memory manufacturing, followed in the 2010s by sintered nano-silver for high-temperature SiC EV power modules.",
+        "applications": "Used in all wire-bonded IC packages (QFN, QFP, BGA, stacked NAND), optoelectronic/RF packages, and solder- or Ag-sintered IGBT/SiC power modules.",
+        "params": "Bondline thickness 5–30 µm; placement ±5–15 µm; epoxy cure 150–175 °C (30–60 min); Au-Si eutectic 400–420 °C; Ag sintering 200–250 °C (5–20 MPa); voids < 2–5%",
+        "tip": "Die attach comes right after dicing and before wire bonding—flip-chip packages skip conventional backside die attach because their front-side solder bumps simultaneously provide electrical interconnection and mechanical attachment."
+      }
+    },
+    "wire_bonding": {
+      "zh": {
+        "summary": "引线键合利用微米级金属丝在芯片正面周边焊盘与引线框架或基板引脚之间逐根建立金属冶金互连，是出货量最大的芯片一级互连技术。",
+        "principle": "主流集成电路采用热超声球焊（Thermosonic Ball Bonding），线材多为直径 15–50 µm 的金丝、镀钯铜丝（PCC）或银合金丝（功率器件则采用 125–500 µm 粗铝丝/铝带超声楔焊）。焊接时，高压电火花（EFO）先将穿出陶瓷劈刀（Capillary）的金属丝端头熔成直径约 1.8–2.2 倍线径的空气自由球（FAB），随后劈刀将其压向加热至 150–220 °C 的芯片铝焊盘并施加 60–140 kHz 超声振动。在压力、温度与超声微滑移联合作用下，焊盘表面 Al₂O₃ 氧化膜被破碎，两种金属发生固态互扩散形成薄层金属间化合物（Au-Al 或 Cu-Al IMC），完成第一焊点（球焊）；紧接着劈刀按预设弧高轨迹拉线至基板引脚，压出月牙形第二焊点（楔焊/鱼尾焊）并拉断线尾。",
+        "steps": [
+          "执行 Ar/O₂ 或 Ar/H₂ 等离子体清洗，去除焊盘与引脚表面有机污染物",
+          "高压电火花（EFO）在陶瓷劈刀尖端将金属丝熔融成自由球（FAB）",
+          "第一焊点：通过热超声能量将金属球焊接至芯片铝焊盘",
+          "劈刀沿程控三维轨迹拉线，精确成型线弧高度与跨距",
+          "第二焊点：在引线框架或基板引脚上完成楔焊并扯断线尾"
+        ],
+        "pros": [
+          "单根互连成本最低，且无需光刻掩模，换型仅需修改程序轨迹",
+          "工艺跨度极宽，覆盖 15 µm 超细间距 IC 到 500 µm 大电流功率模块",
+          "灵活线弧可轻松连接错层堆叠的 16 层以上 3D NAND 芯片"
+        ],
+        "cons": [
+          "受限于芯片周边焊盘排布，I/O 引脚上限通常仅约 500–1000 根",
+          "1–5 mm 长金属丝寄生电感高达 1–5 nH，限制数 GHz 以上高速信号传输",
+          "后续塑封熔体流动易引发冲丝（Wire Sweep）短路，铜丝硬度高还需严控焊盘下硅裂纹（Cratering）"
+        ],
+        "history": "1957 年贝尔实验室的 Orville Anderson、Howard Christensen 与 Peter Andreatch 发明热压键合（约 300 °C），随后超声楔焊问世，库力索法（K&S）于 50 年代末推出商用键合机并在 70 年代普及低温热超声球焊。2000 年代末因金价飙升，全行业大规模从金丝转向镀钯铜丝（PCC），在大幅降本的同时还提升了电导率并抑制了柯肯达尔（Kirkendall）空洞失效。尽管高端 CPU/GPU 已改用倒装焊，但按芯片颗数计，引线键合至今仍占全球封装总量的绝大多数。",
+        "applications": "广泛用于成本敏感型 MCU、模拟/电源管理芯片（PMIC）、射频前端模块、多层堆叠 NAND 闪存（eMMC/UFS）以及粗铝丝楔焊的 IGBT/SiC 功率模块。",
+        "params": "线径 15–50 µm（IC）/ 125–500 µm（功率铝丝）；焊盘间距 ≥ 35–45 µm；台温 150–220 °C；超声频率 60–140 kHz；焊速 15–25 线/秒；弧高 50–250 µm",
+        "tip": "引线键合位于装片（及等离子体清洗）之后、塑封之前；记住第一焊点在芯片上叫“球焊”，第二焊点在基板上叫“楔焊”，且使用铜丝时必须在 EFO 烧球区通入 95% N₂/5% H₂ 还原保护气以防止铜球氧化。"
+      },
+      "en": {
+        "summary": "Wire bonding forms individual metallurgical interconnects between peripheral die bond pads and package leads using fine metal wires, remaining the highest-volume first-level interconnect technology worldwide.",
+        "principle": "Dominant IC assembly uses thermosonic ball bonding with 15–50 µm Au, Pd-coated Cu (PCC), or Ag-alloy wire (while power modules use 125–500 µm heavy Al wire/ribbon ultrasonic wedge bonding). An Electronic Flame-Off (EFO) spark melts the wire tip protruding from a ceramic capillary into a Free Air Ball (FAB, ~1.8–2.2× wire diameter), which is pressed onto a heated Al die pad (150–220 °C) under 60–140 kHz ultrasonic vibration. Heat, normal load, and ultrasonic scrub shatter the native Al₂O₃ film and drive solid-state interdiffusion—forming thin Au-Al or Cu-Al intermetallic compounds (IMCs)—to complete the first ball bond. The capillary then executes a programmable 3D loop trajectory to the substrate lead and forms a crescent stitch (wedge) second bond before tearing the tail.",
+        "steps": [
+          "Plasma clean (Ar/O₂ or Ar/H₂) to strip organic residues from bond pads and leads",
+          "Fire an EFO spark to melt the wire tip into a uniform Free Air Ball (FAB)",
+          "Form the first thermosonic ball bond on the heated die bond pad",
+          "Traverse the capillary along a programmed 3D trajectory to shape the wire loop",
+          "Form the second stitch/wedge bond on the leadframe or substrate finger and break the tail"
+        ],
+        "pros": [
+          "Lowest cost per interconnect with software-programmable retooling and zero mask cost",
+          "Spans 15 µm ultra-fine-pitch logic up to 500 µm high-current power modules",
+          "Flexible loop profiles effortlessly wire staggered 16-high stacked NAND flash dies"
+        ],
+        "cons": [
+          "Confined to peripheral pads, capping practical I/O count around 500–1000 pins",
+          "Long 1–5 mm wire loops introduce 1–5 nH inductance, limiting multi-GHz signaling",
+          "Vulnerable to wire sweep during molding; harder Cu wire requires tight stress control to avoid pad cratering"
+        ],
+        "history": "Orville Anderson, Howard Christensen, and Peter Andreatch at Bell Labs invented thermocompression bonding (~300 °C) in 1957, followed closely by ultrasonic wedge bonding, with Kulicke & Soffa (K&S) commercializing production bonders in the late 1950s and thermosonic ball bonders in the 1970s. Surging gold prices in the late 2000s drove a massive shift to palladium-coated copper (PCC) wire, which also lowered resistance and slowed Kirkendall voiding. Although flip-chip leads in high-end CPUs and GPUs, wire bonding still accounts for the majority of all packaged ICs by unit volume.",
+        "applications": "Used in cost-sensitive MCUs, analog/PMICs, RF modules, stacked 3D NAND flash (eMMC/UFS), and Al-wedge-bonded IGBT/SiC power modules.",
+        "params": "Wire Ø 15–50 µm (IC) / 125–500 µm (power Al); pad pitch ≥ 35–45 µm; stage 150–220 °C; ultrasonic 60–140 kHz; speed 15–25 wires/s; loop height 50–250 µm",
+        "tip": "Wire bonding follows die attach (and plasma clean) and precedes molding; remember that the first bond on the chip is the ball bond, the second bond on the carrier is the stitch bond, and Cu wire requires N₂/H₂ forming gas during EFO ball formation to prevent oxidation."
+      }
+    },
+    "flip_chip": {
+      "zh": {
+        "summary": "倒装焊（C4 凸点）是在晶圆有源面直接制作面阵列焊料凸点或铜柱微凸点，将切割后的芯片面朝下翻转并与基板回流焊接的高密度互连工艺。",
+        "principle": "工艺先在晶圆级完成植球（Wafer Bumping）：在焊盘上溅射多层凸点下金属化层（UBM，如 Ti/Cu 或 TiW/Cu 阻挡、粘附与润湿层），经光刻开窗电镀无铅焊料（Sn-Ag-Cu 或 Sn-Ag；小于 100 µm 细间距则采用铜柱加焊帽结构）并回流成球。划片后，单颗芯片面朝下蘸取助焊剂并与多层有机基板（ABF/BT）或硅中介层对准，在氮气回流炉（峰值 245–260 °C）中熔融焊接；液态焊料的表面张力会自动将芯片微米级拉正，即“可控塌陷芯片连接（C4）”。焊接清洗后，必须在芯片与基板狭缝边缘点涂含二氧化硅填料的液态底部填充胶（Capillary Underfill），依靠毛细作用填满缝隙并固化，将硅（~2.6 ppm/°C）与有机基板（~15–17 ppm/°C）机械耦合，防止热循环剪切剪断焊点。",
+        "steps": [
+          "晶圆级溅射 UBM 阻挡润湿层，光刻电镀焊料或铜柱微凸点并回流成型",
+          "划片后芯片面朝下蘸助焊剂，高精度贴装至基板焊盘",
+          "氮气回流焊（245–260 °C）借表面张力自对准成型（细间距可改用热压键合 TCB）",
+          "清洗去除助焊剂残留物",
+          "点涂毛细底部填充胶（Underfill）并在 150–165 °C 加热固化"
+        ],
+        "pros": [
+          "整个芯片有源面均可布置二维面阵列 I/O，轻松支持数千至数万个互连点",
+          "互连路径短于 100 µm，寄生电感比引线键合低一个数量级以上，适配高速信号与大电流供电",
+          "裸露的硅背面可直接通过导热界面材料（TIM）贴合金属均热盖（IHS），支撑 300–1000 W 级散热",
+          "液态焊料表面张力自对准特性放宽了贴装对准容差"
+        ],
+        "cons": [
+          "晶圆植球、多层 ABF 基板与底部填充显著抬高了封装总成本",
+          "40 µm 以下细间距焊料易发生桥接短路、电迁移及脆性 Cu-Sn 金属间化合物过度生长",
+          "底部填充空洞或分层会导致焊点在热循环下早期疲劳开裂",
+          "焊点隐藏在芯片下方无法目检，必须依赖 X 射线或扫描声学显微镜（SAM）检测"
+        ],
+        "history": "IBM 于 1964 年在 System/360 大型机中首创固态逻辑技术（SLT）铜球倒装焊，并由 Lewis Miller 等人在 1969 年发展为采用高铅焊料与陶瓷基板的 C4 工艺。20 世纪 90 年代随着有机 BGA 基板与毛细底部填充技术成熟（日立、IBM 与英特尔大力推进），倒装焊走出大型机并全面统治 PC 处理器（如奔腾 III/4 以后）与 GPU。2010 年代当间距缩至 100 µm 以下时，传统焊球演进为铜柱微凸点（µbump）结合热压键合（TCB），支撑起 2.5D CoWoS 与 HBM 堆叠。",
+        "applications": "广泛用于高性能 CPU、GPU、AI 加速器、智能手机应用处理器、高速网络交换芯片以及 2.5D 硅中介层芯粒封装。",
+        "params": "C4 凸点间距 130–250 µm（球径 70–120 µm）；铜柱微凸点间距 25–55 µm；回流峰值 245–260 °C（SAC/Sn-Ag）；底填固化 150–165 °C；自对准精度 ±1–3 µm",
+        "tip": "植球（UBM 与电镀凸点）属于晶圆级工艺，在划片之前完成；而翻转贴装、回流焊与底部填充在划片之后进行。使用有机基板时切记不可省略底部填充，否则冷热循环下边角焊点会迅速疲劳断裂。"
+      },
+      "en": {
+        "summary": "Flip-chip (C4) interconnection forms a 2D area array of solder bumps or Cu-pillar micro-bumps across the active wafer face, flips singulated dies face-down, and reflows them directly onto a package substrate or interposer.",
+        "principle": "Wafer bumping first sputters a multilayer Under-Bump Metallurgy (UBM, such as Ti/Cu or TiW/Cu for adhesion, diffusion barrier, and wetting), electroplates Pb-free solder (Sn-Ag-Cu or Sn-Ag, or Cu pillars with Sn-Ag solder caps below 100 µm pitch) through a photoresist mask, and reflows spherical bumps. After dicing, each fluxed die is placed face-down onto matching organic substrate (ABF/BT) or silicon interposer pads and heated in a N₂ reflow oven (peak 245–260 °C); molten solder surface tension self-aligns the die within microns—IBM's Controlled Collapse Chip Connection (C4). After defluxing, silica-filled liquid capillary underfill is dispensed along the die edge to wick across the narrow standoff gap and cure at 150–165 °C, mechanically coupling Si (~2.6 ppm/°C) to the organic substrate (~15–17 ppm/°C) so thermal cycling does not shear the corner joints.",
+        "steps": [
+          "Sputter wafer-level UBM and electroplate/reflow solder bumps or Cu-pillar micro-bumps",
+          "Singulate wafer, apply flux, and place dies face-down onto substrate pads",
+          "Reflow solder at 245–260 °C with self-alignment (or use thermocompression bonding, TCB, for fine pitch)",
+          "Clean flux residues beneath the die",
+          "Dispense capillary epoxy underfill and cure at 150–165 °C"
+        ],
+        "pros": [
+          "Full area-array I/O supports thousands to tens of thousands of connections per die",
+          "Sub-100 µm vertical paths cut inductance >10× versus wire bonds for multi-GHz signaling and power delivery",
+          "Exposed silicon backside allows direct heat spreader (TIM + IHS) cooling for 300–1000 W TDP",
+          "Molten solder surface tension provides self-alignment during reflow"
+        ],
+        "cons": [
+          "Higher cost from wafer bumping, multilayer ABF substrates, and underfill processing",
+          "Fine-pitch (<40 µm) bumps face solder bridging, electromigration, and brittle Cu-Sn IMC growth",
+          "Underfill voids or delamination cause rapid thermal-fatigue joint failure",
+          "Hidden joints preclude optical inspection, requiring X-ray or acoustic SAM screening"
+        ],
+        "history": "IBM introduced flip-chip copper-ball Solid Logic Technology (SLT) in 1964 for System/360 mainframes and refined it into C4 solder-bump interconnects on ceramic carriers by 1969 (led by Lewis Miller and colleagues). Once organic BGA substrates and capillary underfill matured in the 1990s (championed by Hitachi, IBM, and Intel), flip-chip expanded into mainstream PC CPUs (Pentium III/4 onward) and GPUs. Below 100 µm pitch in the 2010s, pure solder C4 evolved into Cu-pillar micro-bumps assembled with TCB for 2.5D CoWoS and HBM stacks.",
+        "applications": "Standard interconnect for CPUs, GPUs, AI accelerators, smartphone SoCs, network switch ASICs, and 2.5D chiplet interposer packages.",
+        "params": "C4 pitch 130–250 µm (bump Ø 70–120 µm); Cu-pillar µbump pitch 25–55 µm; reflow peak 245–260 °C; underfill cure 150–165 °C; self-alignment ±1–3 µm",
+        "tip": "Wafer bumping happens at the wafer level BEFORE dicing, whereas flip-chip placement, reflow, and underfill occur AFTER dicing; never omit underfill on organic substrates, or CTE mismatch will rapidly fracture the corner solder bumps."
+      }
+    },
+    "tsv": {
+      "zh": {
+        "summary": "硅通孔（TSV）是在硅晶圆中刻蚀并填充铜的高深宽比垂直导电通道，用于在 3D 堆叠芯片或 2.5D 硅中介层上下表面之间建立极短距离、超高密度互连。",
+        "principle": "主流“中道通孔（Via-Middle）”工艺在完成前道晶体管（FEOL）之后、后道金属互连（BEOL）之前实施：首先采用博世深度反应离子刻蚀（Bosch DRIE），交替通入 SF₆ 等离子体刻蚀硅与 C₄F₈ 氟碳聚合物侧壁钝化，在晶圆中各向异性刻出深宽比 5:1–15:1、深 50–100 µm 的盲孔。接着沉积保形 SiO₂ 绝缘隔离层（PECVD/SACVD/ALD）防止铜向硅扩散及漏电，再溅射 Ta/TaN 阻挡层与 Cu 种子层，利用含加速剂、抑制剂与整平剂的电镀液执行自底向上“超保形”无空洞电镀铜，并经 CMP 去除表面多余铜。待正面 BEOL 完工后，将晶圆正面临时键合到玻璃或硅载片上，经背面减薄与选择性干/湿法硅凹蚀露出铜柱尖端（Via Reveal），随后沉积背面钝化层、CMP 露铜并制作背面重布线（RDL）与微凸点。",
+        "steps": [
+          "Bosch DRIE（SF₆/C₄F₈ 交替）刻蚀高深宽比硅盲孔",
+          "沉积 SiO₂ 绝缘隔离层及 PVD TaN/Cu 阻挡层与种子层",
+          "自底向上无空洞电镀铜填充，经高温退火与正面 CMP 平坦化",
+          "正面临时键合至载片，执行背面减薄与硅选择性凹蚀露出 TSV 铜端（Via Reveal）",
+          "背面沉积 SiO₂/SiN 钝化层、CMP 露铜并制作背面 RDL/微凸点"
+        ],
+        "pros": [
+          "仅 50–100 µm 的最短垂直路径带来极低 RC 延迟、寄生电感与传输功耗",
+          "支持 HBM 1024-bit 级超宽并行总线与超高密度 2.5D/3D 异构集成",
+          "无需绕行芯片边缘，大幅释放芯片周边面积并缩小封装尺寸"
+        ],
+        "cons": [
+          "工艺复杂且成本高昂（涵盖 DRIE、深孔电镀、临时载片键合/解键合与背面光刻）",
+          "铜（16.5 ppm/°C）与硅（2.6 ppm/°C）热膨胀失配会挤压周边晶体管（需设禁布区 KOZ）并在退火时诱发铜柱凸起（Cu Pumping）",
+          "3D 垂直堆叠多层逻辑芯片时，底层热点散热难度极大"
+        ],
+        "history": "尽管肖克利早在 1958 年就申请了穿硅互连专利，但高密度 TSV 直到 1994 年博世（Bosch）发明 DRIE 深硅刻蚀及 90 年代末大马士革电镀铜成熟后才具备工程可行性。2008–2010 年前后东芝与索尼率先在 CMOS 图像传感器中实现 TSV 量产，2011 年赛灵思与台积电推出基于 TSV 硅中介层的 2.5D CoWoS FPGA，2013–2015 年 SK 海力士与 AMD 又将其推入高带宽内存（HBM）量产。如今 TSV 已成为 HBM3/HBM3E、2.5D AI GPU 中介层及 3D 堆叠缓存的核心骨架。",
+        "applications": "主要用于 8–16 层堆叠 HBM 内存、2.5D 硅中介层（如 TSMC CoWoS）、背照式堆叠 CMOS 图像传感器以及 3D 逻辑/SRAM 堆叠和背面供电网络（BSPDN）。",
+        "params": "孔径 3–10 µm；孔深 50–100 µm（深宽比 5:1–15:1）；间距 10–40 µm；SiO₂ 隔离层 100–500 nm；铜退火 200–400 °C；晶体管禁布区（KOZ）约 1–3 µm",
+        "tip": "TSV 通常并不是在 775 µm 整片厚晶圆上直接打穿的，而是先在 FEOL 与 BEOL 之间（Via-Middle）刻成 50–100 µm 深的盲孔，直到后道将晶圆背面磨薄露铜时才真正变成“通孔”。"
+      },
+      "en": {
+        "summary": "Through-Silicon Vias (TSVs) are vertical copper-filled conduits traversing a thinned silicon wafer (50–100 µm) to deliver ultra-short, high-density interconnects between 3D-stacked dies or across a 2.5D silicon interposer.",
+        "principle": "In the mainstream via-middle flow (executed after FEOL transistors and before BEOL metallization), Bosch Deep Reactive Ion Etching (DRIE)—alternating SF₆ silicon etching with C₄F₈ fluorocarbon sidewall passivation—etches high-aspect-ratio (5:1–15:1) blind vias 50–100 µm deep. A conformal SiO₂ dielectric liner (PECVD/SACVD/ALD) electrically isolates the via from the silicon substrate, followed by a PVD Ta/TaN barrier and Cu seed layer, bottom-up super-conformal Cu electroplating for void-free fill, thermal anneal, and front-side CMP. Once front-side BEOL is completed, the wafer is temporarily bonded to a glass or silicon carrier, back-ground, and selectively etched to expose the Cu TSV tips (via reveal), then passivated with backside SiO₂/SiN, CMP-planarized, and finished with backside RDL and micro-bumps.",
+        "steps": [
+          "Etch high-aspect-ratio blind vias into silicon via Bosch DRIE (SF₆/C₄F₈)",
+          "Deposit conformal SiO₂ isolation liner and PVD TaN/Cu barrier and seed layers",
+          "Perform bottom-up void-free Cu electroplating, anneal, and front-side CMP",
+          "Temporarily bond wafer to carrier, backgrind, and recess Si to reveal TSV tips",
+          "Deposit backside passivation, CMP reveal Cu tips, and form backside RDL/µbumps"
+        ],
+        "pros": [
+          "Shortest possible vertical path (50–100 µm) slashes RC delay, inductance, and energy per bit",
+          "Supports massive parallel buses (1024-bit+ HBM) and ultra-dense 2.5D/3D integration",
+          "Frees die perimeter space compared to stacked wire-bond assemblies"
+        ],
+        "cons": [
+          "High added wafer cost from DRIE, deep-via plating, temporary carrier handling, and backside lithography",
+          "Cu (16.5 ppm/°C) vs. Si (2.6 ppm/°C) CTE mismatch stresses nearby transistors (requiring a Keep-Out Zone, KOZ) and causes Cu pumping during anneals",
+          "Severe thermal dissipation bottleneck when stacking high-power logic dies in 3D"
+        ],
+        "history": "Although William Shockley patented vertical through-wafer vias in 1958, practical high-density TSVs awaited Robert Bosch GmbH's DRIE process (1994) and damascene Cu electroplating in the late 1990s. TSVs entered volume production around 2008–2010 in CMOS image sensors (Toshiba/Sony), expanded into Xilinx and TSMC's 2.5D CoWoS silicon interposer (2011), and enabled SK Hynix and AMD's first High Bandwidth Memory (HBM) stacks in 2013–2015. Today TSVs anchor HBM3/HBM3E, 2.5D AI GPU interposers, and 3D-stacked caches.",
+        "applications": "Essential for 8–16-high HBM DRAM stacks, 2.5D silicon interposers (TSMC CoWoS), stacked CMOS image sensors, 3D logic-on-SRAM, and backside power delivery (BSPDN).",
+        "params": "Via Ø 3–10 µm; depth 50–100 µm (aspect ratio 5:1–15:1); pitch 10–40 µm; SiO₂ liner 100–500 nm; Cu anneal 200–400 °C; KOZ ~1–3 µm",
+        "tip": "TSVs are typically fabricated as blind vias halfway through the fab flow (via-middle, between FEOL and BEOL), not drilled through a 775 µm wafer—they only become through-silicon later when backside grinding reveals the copper tips."
+      }
+    },
+    "hybrid_bonding": {
+      "zh": {
+        "summary": "混合键合是一种无焊料直接铜-铜（Cu-Cu）与介质-介质共面键合技术，可将芯片间垂直互连间距微缩至 10 µm 以下甚至亚微米级。",
+        "principle": "混合键合彻底摒弃了焊料微凸点与底部填充胶，要求两片待键合晶圆或芯片表面经超精密 CMP 抛光至亚纳米级粗糙度（Ra < 0.3–0.5 nm），并使镶嵌在 SiO₂ 或 SiCN 介质中的铜焊盘呈 2–10 nm 的受控微凹陷（Dishing）。经兆声波超洁净清洗及 N₂/O₂/Ar 等离子体表面活化与去离子水润湿后，介质表面生成高密度硅羟基（-Si-OH）；两表面在 ±50–200 nm 精度下对准接触，室温下瞬间通过范德华力与氢键实现介质预键合并锁死对准位置。随后进入 200–350 °C 批量退火 1–2 小时：介质界面脱水缩合为牢固的 Si-O-Si 共价键，同时热膨胀系数远高于 SiO₂ 的铜焊盘（16.5 vs. 0.5 ppm/°C）膨胀填满纳米凹槽间隙，发生跨界面原子互扩散与再结晶，形成无缝全铜冶金互连。",
+        "steps": [
+          "制备大马士革 Cu/SiO₂（或 SiCN）表层并经精密 CMP 控制 2–10 nm 铜微凹陷",
+          "超洁净颗粒清洗、等离子体表面活化及去离子水羟基化处理",
+          "亚微米光学对准并在室温下完成晶圆对晶圆（W2W）或芯片对晶圆（D2W）介质预键合",
+          "在 200–350 °C 炉管批量退火 1–2 小时，促使介质共价键合与铜热膨胀无缝融合",
+          "（堆叠晶圆）执行背面减薄/TSV 露孔，并采用扫描声学显微镜（SAM）检测键合空洞"
+        ],
+        "pros": [
+          "消除焊料桥接与脆性 IMC 瓶颈，互连间距可缩至 0.4–10 µm，密度较微凸点提升 10–100 倍",
+          "寄生电阻与电容极低，单比特互连能耗低至 < 0.05 pJ/bit，逼近片内金属连线性能",
+          "无有机底部填充胶且介质界面极薄，显著改善 3D 堆叠的纵向导热能力与 Z 轴高度"
+        ],
+        "cons": [
+          "对微粒污染极其敏感——一颗 1 µm 颗粒即可引发毫米级未键合空洞，需 ISO Class 1–3 前道级洁净室",
+          "CMP 铜凹陷量与全局平坦度工艺窗口极窄，设备与良率控制成本高昂",
+          "芯片对晶圆（D2W）工艺面临无碎屑划片（需隐切或等离子体划片）与低吞吐量瓶颈"
+        ],
+        "history": "介质与金属直接混合键合（DBI）概念由 Ziptronix（后被 Xperi 收购）与法国 CEA-Leti 于 2000 年代初开创。2016 年索尼率先在堆叠式 CMOS 图像传感器中实现晶圆对晶圆（W2W）铜-铜混合键合大规模量产，2018 年长江存储将其引入 Xtacking 3D NAND 闪存。2021–2022 年台积电（SoIC）与 AMD（3D V-Cache）攻克芯片对晶圆（D2W）混合键合良率难关并导入高性能处理器，如今正加速向 HBM4/HBM4E 与逻辑-逻辑 3D 集成演进。",
+        "applications": "应用于高端堆叠 CMOS 图像传感器（索尼）、外围电路键合型 3D NAND（长江存储 Xtacking）、3D 堆叠 L3 缓存（AMD 3D V-Cache / 台积电 SoIC）及下一代 HBM 与 AI 芯粒。",
+        "params": "互连间距 0.4–10 µm；介质粗糙度 Ra < 0.3–0.5 nm；铜微凹陷 2–10 nm；对准精度 ±50–200 nm（W2W）/ ±0.2–0.5 µm（D2W）；退火 200–350 °C（1–2 h）",
+        "tip": "混合键合分为“先室温介质键合、后升温铜膨胀融合”两步——键合前铜焊盘必须比介质表面略微凹陷 2–10 nm；若铜焊盘凸出表面，两片介质将无法贴合，整个键合就会彻底失败。"
+      },
+      "en": {
+        "summary": "Cu-Cu hybrid bonding directly fuses two dies or wafers face-to-face without solder micro-bumps, scaling vertical interconnect pitch below 10 µm down to sub-micron dimensions.",
+        "principle": "Hybrid bonding eliminates solder bumps and epoxy underfill altogether by using ultra-precision CMP to planarize both mating surfaces to sub-nanometer roughness (Ra < 0.3–0.5 nm), leaving inlaid Cu pads recessed by 2–10 nm inside a flat SiO₂ or SiCN dielectric field. Following megasonic particle cleaning, plasma activation (N₂/O₂/Ar), and DI water hydration that terminate the dielectric in dense silanol (-Si-OH) groups, the surfaces are aligned within ±50–200 nm and contacted at room temperature, instantly locking alignment via van der Waals and hydrogen bonds. During a subsequent batch anneal at 200–350 °C for 1–2 hours, the dielectric converts into strong covalent Si-O-Si bonds while the higher-CTE Cu pads (16.5 ppm/°C vs. 0.5 ppm/°C for SiO₂) expand across the nanometer gap, interdiffuse, and recrystallize into seamless all-copper metallic joints.",
+        "steps": [
+          "Fabricate damascene Cu/SiO₂ (or SiCN) bonding layer and CMP to 2–10 nm controlled Cu recess",
+          "Perform ultra-clean particle removal, plasma surface activation, and DI water hydration",
+          "Sub-micron align and room-temperature dielectric pre-bond (W2W or D2W)",
+          "Batch anneal at 200–350 °C (1–2 h) for covalent Si-O-Si bonding and Cu thermal-expansion fusion",
+          "Thin top wafer/reveal TSVs (if stacked) and inspect for voids via acoustic SAM"
+        ],
+        "pros": [
+          "Eliminates solder bridging and brittle IMCs, scaling pitch to 0.4–10 µm (10–100× higher density than µbumps)",
+          "Ultra-low parasitics deliver <0.05 pJ/bit interconnect energy approaching on-die wiring",
+          "Thin solderless dielectric interface improves vertical heat conduction and reduces stack height"
+        ],
+        "cons": [
+          "Extreme particle sensitivity—a single 1 µm particle creates a millimeter-scale void, demanding ISO Class 1–3 cleanrooms",
+          "Tight nanometer-level CMP recess and planarity windows drive high tool and yield costs",
+          "Die-to-Wafer (D2W) KGD assembly faces throughput limits and demands debris-free stealth or plasma dicing"
+        ],
+        "history": "Direct dielectric-and-metal hybrid bonding (DBI) was pioneered in the early 2000s by Ziptronix (later acquired by Xperi) and CEA-Leti. Sony achieved the landmark high-volume breakthrough in 2016 with wafer-to-wafer (W2W) Cu-Cu hybrid bonding in stacked CMOS image sensors, followed by YMTC's Xtacking 3D NAND in 2018. In 2021–2022, TSMC (SoIC) and AMD (3D V-Cache) brought Die-to-Wafer (D2W) hybrid bonding into high-performance CPUs, paving the way for next-generation HBM and 3D logic-on-logic integration.",
+        "applications": "Deployed in stacked CMOS image sensors (Sony), periphery-bonded 3D NAND (YMTC Xtacking), 3D-stacked SRAM caches (AMD 3D V-Cache / TSMC SoIC), and upcoming HBM4+/AI chiplets.",
+        "params": "Pitch 0.4–10 µm; dielectric Ra < 0.3–0.5 nm; Cu recess 2–10 nm; alignment ±50–200 nm (W2W) / ±0.2–0.5 µm (D2W); anneal 200–350 °C (1–2 h)",
+        "tip": "Hybrid bonding is a two-stage process—room-temperature dielectric sealing first, followed by thermally driven Cu expansion during anneal; if the copper pads protruded instead of sitting slightly recessed, the dielectric surfaces could never touch and bond."
+      }
+    },
+    "molding": {
+      "zh": {
+        "summary": "塑封利用高硅粉填充的热固性环氧模塑料（EMC）包覆芯片与内部互连结构，提供防潮、防机械冲击、绝缘保护以及标准化的表面贴装外形。",
+        "principle": "集成电路封装最广泛采用传递模塑（Transfer Molding）：将固态环氧模塑料饼（EMC，通常含 75–90 wt% 熔融二氧化硅填料，配以酚醛环氧树脂、固化剂、阻燃剂及炭黑）预热后置入 170–185 °C 模具料筒，在 5–10 MPa 柱塞压力下熔融并经流道与浇口高速注入多腔钢模，完全包裹芯片与引线。树脂在模腔内 60–120 秒发生交联固化后脱模，再送入 175 °C 烘箱执行 2–6 小时后固化（PMC），使交联度趋于完全以稳定玻璃化转变温度（Tg）与热膨胀系数（CTE，约 7–14 ppm/°C）。针对大尺寸扇出型晶圆级封装（FOWLP）或高密细丝器件，行业广泛改用低剪切力的压缩模塑（Compression Molding）抑制冲丝与翘曲；部分倒装焊则采用模塑底部填充（MUF）一次完成缝隙填充与外包封。",
+        "steps": [
+          "将完成键合的引线框架或基板条装入预热至 170–185 °C 的钢制模具中",
+          "投入 EMC 料饼（或压缩模塑撒布颗粒/液态树脂）并加压熔融注塑充模",
+          "在模腔内保压固化 60–120 秒使环氧树脂初步交联成型后开模顶出",
+          "送入烘箱在约 175 °C 下进行 2–6 小时后固化（PMC）以稳定热机械性能",
+          "执行去溢料（Deflash）、激光打标、外引脚电镀/植锡球及成品切割分离"
+        ],
+        "pros": [
+          "单位封装成本极低，矩阵式大板塑封（MAP）单模可同步成型数百颗芯片",
+          "高比例二氧化硅填料可灵活调节 CTE 逼近硅与铜，并提升导热率与机械强度",
+          "形成高精度标准化外轮廓，完美适配高速 SMT 贴片机与 MSL 1–3 级防潮要求"
+        ],
+        "cons": [
+          "环氧树脂并非绝对气密，吸湿后若未烘烤直接过 260 °C 回流焊易发生“爆米花”开裂",
+          "高粘度熔体流动剪切力可能导致键合丝偏移短路（冲丝）、载片移位或内部气泡空洞",
+          "固化收缩与热膨胀失配易使薄型大尺寸 BGA 和扇出型晶圆产生显著翘曲"
+        ],
+        "history": "20 世纪 50 至 60 年代初晶体管与早期 IC 多采用昂贵的金属气密壳（TO Can）或钎焊陶瓷双列直插封装，严重制约了民用普及。1965 年前后德州仪器（TI）、仙童（Fairchild）与住友电木（Sumitomo Bakelite）等率先将低应力高填充环氧传递模塑引入塑料 DIP 封装，将封装成本骤降一个数量级，引爆了消费电子与个人电脑浪潮。2000 年代以来，无卤环保 EMC、矩阵阵列塑封（MAP）及面向扇出封装与芯粒模组的压缩模塑持续迭代至今。",
+        "applications": "涵盖几乎全部塑料封装集成电路（QFN、SOIC、QFP、BGA、FBGA、SiP、FOWLP）以及车规级传递模塑智能功率模块（IPM）。",
+        "params": "模具温度 170–185 °C；注塑压力 5–10 MPa；模内固化 60–120 s；后固化 175 °C（2–6 h）；硅微粉含量 75–90 wt%；CTE(α1) 7–14 ppm/°C；Tg 125–175 °C",
+        "tip": "塑封位于引线键合（或倒装底填）之后、成品测试（FT）之前；切记 EMC 是热固性材料，固化后在 260 °C 回流焊时不会重新熔化，但若暴露潮湿空气超过 MSL 车间寿命，内部水汽汽化仍会撑裂封装体。"
+      },
+      "en": {
+        "summary": "Molding encapsulates the die and its internal interconnects in a silica-filled thermosetting Epoxy Molding Compound (EMC) to provide moisture, mechanical, and environmental protection alongside a standardized SMT package outline.",
+        "principle": "Transfer molding—the IC packaging workhorse—loads solid pellets of Epoxy Molding Compound (75–90 wt% fused silica filler blended with thermosetting epoxy resin, phenolic hardener, catalyst, flame retardant, and carbon black) into a heated pot at 170–185 °C and injects the liquefied melt at 5–10 MPa through runners and gates into multi-cavity steel molds. Cross-linking polymerizes the resin into an infusible thermoset in 60–120 seconds, followed by a Post-Mold Cure (PMC) oven bake at ~175 °C for 2–6 hours to complete cross-linking and stabilize glass transition temperature (Tg) and CTE (~7–14 ppm/°C). For large Fan-Out Wafer-Level Packaging (FOWLP) panels and fine-pitch wire-bonded stacks, compression molding replaces high-shear transfer flow to suppress wire sweep and warpage, while Molded Underfill (MUF) fills flip-chip gaps and encapsulates the die in a single shot.",
+        "steps": [
+          "Load wire-bonded leadframes or substrate strips into a preheated steel mold (170–185 °C)",
+          "Load EMC pellets and inject pressurized melt through runners (or spread granules for compression molding)",
+          "Cure under pressure in-mold for 60–120 seconds and eject the molded strip",
+          "Perform Post-Mold Cure (PMC) in a convection oven at ~175 °C for 2–6 hours",
+          "Deflash, laser mark, plate leads or attach solder balls, and singulate individual packages"
+        ],
+        "pros": [
+          "Very low unit cost and massive throughput (hundreds of packages per Molded Array strip)",
+          "High fused-silica loading tailors CTE near Si/Cu while improving stiffness and thermal conductivity",
+          "Produces tight-tolerance standard outlines for automated SMT assembly and MSL 1–3 moisture resistance"
+        ],
+        "cons": [
+          "Not truly hermetic—absorbed moisture can flash to steam and cause popcorn cracking during 260 °C PCB reflow",
+          "High-viscosity melt shear can induce wire sweep, die-paddle shift, or entrapped air voids",
+          "Cure shrinkage and CTE mismatch drive warpage in thin large-body BGAs and FOWLP panels"
+        ],
+        "history": "Early 1950s and 1960s semiconductors relied on costly hermetic metal TO cans or ceramic DIPs that restricted commercial adoption. Around 1965, Texas Instruments, Fairchild, and Sumitomo Bakelite pioneered low-stress silica-filled epoxy transfer molding for plastic DIPs, slashing packaging costs by over an order of magnitude and fueling the consumer electronics and PC boom. Since the 2000s, halogen-free green EMCs, Molded Array Packaging (MAP), and compression molding for FOWLP and chiplet modules have replaced legacy leaded transfer lines.",
+        "applications": "Used for virtually all plastic IC packages (QFN, SOIC, QFP, BGA, FBGA, SiP, FOWLP) as well as transfer-molded automotive intelligent power modules (IPMs).",
+        "params": "Mold temp 170–185 °C; transfer pressure 5–10 MPa; in-mold cure 60–120 s; PMC 175 °C (2–6 h); silica filler 75–90 wt%; CTE (α1) 7–14 ppm/°C; Tg 125–175 °C",
+        "tip": "Molding follows wire bonding (or flip-chip underfill) and precedes final test (FT); remember that EMC is a thermoset—unlike thermoplastics it will not remelt at 260 °C reflow, yet moisture absorbed beyond its MSL floor life can still crack the package."
+      }
+    },
+    "final_test": {
+      "zh": {
+        "summary": "成品测试（FT）是在芯片完成全部封装与分离后、出厂前的最终全速电学与可靠性把关工序，用于验证整颗成品芯片的功能、时序与品质分档。",
+        "principle": "自动分选机（重力式、平移式或转塔式 Handler）先将成品芯片在温箱中恒温至目标测试温度（-40 °C 至 +125/+150 °C），再将其精准压入安装在测试负载板（Load Board）上的弹簧探针（Pogo Pin）或导电橡胶测试座（Socket）中。相比晶圆针测探针卡，成品测试座路径极短且阻抗匹配优良，使自动测试机（ATE）得以执行开短路连续性、直流参数、全速交流时序、高速 SerDes/射频环回以及模拟线性度等全项检验；复杂 SoC 还会增加系统级测试（SLT），在近似真实主板的测试治具上启动操作系统运行实际负载以捕获深层逻辑漏洞。针对车规、服务器及高可靠存储芯片，FT 常搭配高温高电压老炼筛选（Burn-In，125–150 °C 持续数小时）提前剔除浴盆曲线早期的“婴儿死亡”隐患。",
+        "steps": [
+          "（高可靠器件可选）高温高偏压老炼测试（Burn-In）加速筛选早期潜在缺陷",
+          "分选机完成成品芯片高低温浸泡（-40 至 +150 °C）并压入测试座",
+          "ATE 执行开短路（OS）、直流参数、全速交流功能及模拟/射频测试",
+          "（复杂 SoC/芯粒可选）执行系统级测试（SLT）验证真实系统启动与业务负载",
+          "按频率/功耗/良率自动分档（Binning），经引脚共面度外观全检后编带包装出货"
+        ],
+        "pros": [
+          "在最终封装状态下全速、全温域验证整颗芯片性能，拦截全部封装装配引入缺陷",
+          "支撑 CPU/GPU 等产品的商业频率与功耗分档（Binning），最大化单晶圆营收",
+          "结合 Burn-In 与 SLT 可将车规级出厂失效率压缩至 1–10 DPPM 以下"
+        ],
+        "cons": [
+          "高端混合信号与 SoC 的 ATE 机时及治具成本极高，测试费用可占芯片总成本 10–30%",
+          "测试座高频弹簧针在数万次压接后磨损积碳，导致接触电阻上升与良率误杀",
+          "在此阶段才检出的不良品已耗尽晶圆、基板与封装全部沉没成本"
+        ],
+        "history": "20 世纪 60 年代中期，随着泰瑞达（Teradyne，1966 年推出 J259 测试机）与仙童（Sentry 系列）推出商用自动测试设备，成品测试摆脱了早期低效的示波器人工搭台检验。80 至 90 年代，可测性设计（DFT）——包括扫描链、IEEE 1149.1 JTAG 边界扫描与内建自测试（BIST）——配合爱德万（Advantest）与泰瑞达平台，将成品测试推向高故障覆盖率的结构化时代。近十年来，面对百亿晶体管手机 SoC 与多芯粒 AI 封装，系统级测试（SLT）已成为 ATE 之外不可或缺的终极防线。",
+        "applications": "作为 100% 商用、工业及车规级集成电路（从分立功率管、MCU 到手机 SoC、HBM 与 AI 加速器）出厂交付前的强制品质闸口。",
+        "params": "测试温度 -40 至 +150 °C；测试座间距 0.3–1.0 mm；ATE 数字速率 1.6–10+ Gbps（射频至毫米波）；单片测时 0.5–60 s；车规出厂缺陷目标 < 1–50 DPPM",
+        "tip": "成品测试位于塑封、打标与切筋成型之后，是出货前最后一道工序；切勿混淆 CP 与 FT——CP 在晶圆阶段拦截坏裸片以节省封装费，而 FT 在成品阶段做全速验证并捕获所有后道封装缺陷。"
+      },
+      "en": {
+        "summary": "Final Test (FT) is the outgoing full-speed electrical, timing, and reliability verification gate performed on fully packaged ICs prior to shipment to catch both latent silicon faults and assembly-induced defects.",
+        "principle": "Automated handlers (gravity-feed, pick-and-place, or turret) thermally soak packaged devices from -40 °C to +125/+150 °C and press them into precision spring-pin (pogo-pin) or elastomeric test sockets mounted on an ATE load board. Because the short, impedance-matched socket exhibits far lower parasitics than a wafer probe card, Automated Test Equipment (ATE) executes full-speed AC timing, high-speed SerDes/RF loopback, analog linearity, and power-rail checks; complex SoCs often add System-Level Test (SLT) that boots real operating systems on application-like boards to catch subtle functional escapes. For automotive, aerospace, and enterprise memory/server parts, FT is paired with Burn-In (elevated 125–150 °C temperature and over-voltage stress for hours) to weed out infant-mortality failures before speed-grade binning and tape-and-reel packing.",
+        "steps": [
+          "Optional Burn-In thermal/voltage stress screening for high-reliability parts",
+          "Handler thermal conditioning (-40 to +150 °C) and insertion into test socket",
+          "ATE execution of open/short (OS), DC parametric, full-speed AC, and RF/analog suites",
+          "Optional System-Level Test (SLT) running real OS/workloads on complex SoCs",
+          "Automated pass/fail and speed/power binning, lead-coplanarity optical inspection, and tape-and-reel packing"
+        ],
+        "pros": [
+          "Certifies the complete die-plus-package system at full operating speed and temperature extremes",
+          "Catches all back-end assembly defects (broken wires, solder opens/bridges, die cracks)",
+          "Enables commercial frequency/power binning and sub-10 DPPM automotive outgoing quality"
+        ],
+        "cons": [
+          "Long test times and expensive ATE capital can represent 10–30% of total IC manufacturing cost",
+          "Socket pins wear and accumulate oxide over tens of thousands of touchdowns, causing false fails",
+          "Units scrapped at FT carry maximum sunk cost across silicon, substrate, and assembly"
+        ],
+        "history": "Dedicated commercial ATE emerged in the mid-1960s with Teradyne's J259 (1966) and Fairchild's Sentry testers, replacing slow manual oscilloscope benches as SSI/MSI logic scaled up. During the 1980s and 1990s, Design-for-Test (DFT)—scan chains, IEEE 1149.1 JTAG boundary scan, and Built-In Self-Test (BIST)—on Advantest and Teradyne platforms turned FT into a structured, high-coverage discipline. Over the past decade, multi-billion-transistor mobile SoCs and chiplet AI accelerators added System-Level Test (SLT) alongside ATE to catch software-dependent and inter-die interaction defects.",
+        "applications": "Mandatory outgoing quality gate for 100% of commercial, industrial, and automotive semiconductors—from discrete power devices and MCUs to smartphone SoCs, HBM, and AI GPUs.",
+        "params": "Test temp -40 to +150 °C; socket pitch 0.3–1.0 mm; ATE digital rate 1.6–10+ Gbps (RF to mmWave); test time 0.5–60 s/unit; target defectivity < 1–50 DPPM",
+        "tip": "Final Test happens after molding, marking, and package singulation as the last step before shipment; distinguish CP from FT—CP screens bare dies on the wafer to avoid packaging bad silicon, while FT certifies the finished package at full speed and catches assembly faults."
+      }
+    }
+  },
+  "cat": {
+    "backend": {
+      "zh": "封装与测试（后道工艺）负责将前道晶圆厂制造完成的裸晶圆转化为可直接焊接在电路板上、长期稳定工作的成品芯片。这一阶段先通过晶圆针测（CP）筛选已知合格裸片，再依次完成背面减薄、划片分离、芯片粘接与电气互连（引线键合、倒装焊、TSV 或混合键合）以及塑封保护，最后经成品测试（FT）验证全速性能与可靠性。随着前道晶体管微缩成本不断攀升，2.5D/3D 先进封装与芯粒（Chiplet）异构集成已从单纯的机械防护环节演变为延续系统算力、互连带宽与能效提升的核心引擎。",
+      "en": "Packaging and test—the back-end assembly and test stage—transforms fabricated wafers from the front-end fab into rugged, fully verified integrated circuits ready for board-level mounting. The flow screens for Known Good Dies via wafer probing (CP), thins and singulates the wafer, builds mechanical and electrical interconnects (through wire bonding, flip-chip bumps, TSVs, or hybrid bonding), encapsulates the assembly, and certifies full-speed operation at final test (FT). As front-end transistor scaling grows increasingly costly, 2.5D/3D advanced packaging and heterogeneous chiplet integration have evolved from simple mechanical protection into a primary engine for system bandwidth, power efficiency, and compute performance."
+    }
+  }
+}

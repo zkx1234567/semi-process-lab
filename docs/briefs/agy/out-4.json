@@ -1,0 +1,688 @@
+{
+  "proc": {
+    "wet_etch": {
+      "zh": {
+        "summary": "利用液态化学刻蚀剂（如氢氟酸 HF 或缓冲氧化物刻蚀液 BOE）对薄膜进行无方向性化学溶解的传统图形转移与清洗工艺。",
+        "principle": "湿法各向同性刻蚀完全依赖化学反应将固态薄膜转化为可溶于液相的产物，反应速率在各个方向上几乎相同。刻蚀二氧化硅（SiO₂）时，常使用稀释氢氟酸（DHF）或由 40% NH₄F 与 49% HF 按 6:1 等体积比配制的缓冲氧化物刻蚀液（BOE），活性粒子 HF₂⁻ 与 SiO₂ 发生反应：SiO₂ + 3HF₂⁻ + H⁺ → SiF₆²⁻ + 2H₂O。加入 NH₄F 可缓冲溶液 pH 值并持续补充 HF₂⁻，既保持刻蚀速率稳定，又减轻高浓度 HF 对光刻胶界面的浸润与剥离。由于缺乏方向性离子轰击，横向侧蚀量与纵向刻蚀深度大致相当（纵横比约 1:1），但对底层硅（Si）可实现极高的化学选择比。",
+        "steps": [
+          "光刻显影后进行坚膜（硬烘，110–130 °C）以增强光刻胶抗酸附着力",
+          "将晶圆浸入控温 BOE 或 DHF 槽液（或单片喷淋）并适度搅拌",
+          "按预设时间或硅表面由亲水变为疏水的终点判定完成刻蚀",
+          "在去离子水（DI water）溢流槽中充分漂洗以终止反应",
+          "甩干（SRD）或马兰戈尼（Marangoni）干燥，避免水印残留"
+        ],
+        "pros": [
+          "化学选择比极高（BOE 刻蚀 SiO₂ 相对 Si 选择比 >100:1）",
+          "对晶圆表面几乎无等离子体辐射或晶格轰击损伤",
+          "设备简单、成本低，槽式工艺可一次批处理 25–50 片晶圆",
+          "表面光滑洁净，特别适合去除自然氧化层与整面去膜"
+        ],
+        "cons": [
+          "各向同性导致严重侧蚀（横向钻蚀约等于膜厚），难以用于 2–3 µm 以下精细图形",
+          "高深宽比窄槽内液体表面张力大，难以浸润且易产生微结构粘连",
+          "消耗大量高纯酸液与超纯水，废液处理与氢氟酸安全防护成本高",
+          "刻蚀速率对温度、槽液老化与微气泡极为敏感"
+        ],
+        "history": "1957 年贝尔实验室（Frosch 与 Derick）确立氧化层掩蔽技术、1959 年仙童半导体（Jean Hoerni）发明平面工艺后，BOE 湿法刻蚀便成为早期集成电路最核心的图形转移手段。它主导了整个中小规模集成电路时代，直至 1970 年代末—1980 年代初 2–3 µm 节点到来时因侧蚀限制被反应离子刻蚀（RIE）取代。然而，由于无损伤和高选择比优势，DHF/BOE 至今仍是所有先进晶圆厂中去自然氧化层和前清洗不可或缺的工艺。",
+        "applications": "广泛用于大尺寸（≥3 µm）分立器件与功率器件图形化、栅氧化层或硅化物生长前的自然氧化层去除（HF-last 清洗），以及 MEMS 牺牲氧化层释放。",
+        "params": "6:1 BOE（40% NH₄F : 49% HF），20–25 °C，热氧化 SiO₂ 刻蚀速率 80–120 nm/min，SiO₂:Si 选择比 >100:1，各向同性侧蚀比 ≈1:1。",
+        "tip": "湿法刻蚀前务必完成光刻胶硬烘以防酸液钻胶导致图形漂移或脱落；判断 SiO₂ 是否刻透到裸硅的经典技巧是观察水面——SiO₂ 亲水挂水膜，而刻透暴露的 H 终结硅表面呈明显疏水性（水珠滚落）。"
+      },
+      "en": {
+        "summary": "A liquid chemical etching process using hydrofluoric acid (HF) or buffered oxide etch (BOE) to dissolve thin films uniformly in all directions for large-feature patterning and surface cleaning.",
+        "principle": "Isotropic wet etching relies purely on liquid-phase chemical reactions that convert solid films into soluble species at equal rates vertically and laterally. For SiO₂ etching, fabs use diluted HF (DHF) or BOE—typically a 6:1 or 7:1 volume mixture of 40% NH₄F and 49% HF—where active HF₂⁻ ions drive the reaction SiO₂ + 3HF₂⁻ + H⁺ → SiF₆²⁻ + 2H₂O. Ammonium fluoride buffers the solution pH and replenishes HF₂⁻, stabilizing the etch rate while minimizing photoresist lifting at the resist-oxide interface. Because no directional ion bombardment is present, lateral undercut roughly equals vertical etch depth (~1:1), yet chemical selectivity over bare silicon is extraordinarily high.",
+        "steps": [
+          "Hard-bake (post-bake) patterned photoresist at 110–130 °C to strengthen acid adhesion",
+          "Immerse wafers in a temperature-controlled BOE/DHF bath (or single-wafer spray tool) with gentle agitation",
+          "Etch to timed target or until bare silicon transitions from hydrophilic to hydrophobic",
+          "Thoroughly rinse in overflowing deionized (DI) water to quench the reaction",
+          "Dry via spin-rinse-dryer (SRD) or Marangoni vapor drying to prevent watermarks"
+        ],
+        "pros": [
+          "Exceptional chemical selectivity (SiO₂:Si >100:1 in BOE)",
+          "Virtually zero plasma-induced radiation or lattice damage",
+          "Low-cost immersion tanks process batches of 25–50 wafers simultaneously",
+          "Ideal for blanket film stripping and pre-deposition native oxide removal"
+        ],
+        "cons": [
+          "Isotropic undercut (~1:1) prevents critical dimension control below ~2–3 µm",
+          "Surface tension impedes wetting of high-aspect-ratio trenches and risks MEMS stiction",
+          "High consumption of ultrapure chemicals and DI water with strict HF safety handling",
+          "Etch rate is sensitive to bath temperature, chemical depletion, and trapped bubbles"
+        ],
+        "history": "Adopted alongside Bell Labs' oxide-masking work (Frosch & Derick, 1957) and Fairchild's planar process (Jean Hoerni, 1959), BOE wet etching served as the workhorse pattern-transfer method through the SSI/MSI eras. As critical dimensions approached 2–3 µm in the late 1970s and early 1980s, isotropic undercut forced fabs to replace it with reactive ion etching (RIE) for fine patterning. Even in modern sub-3 nm fabs, DHF/BOE remains indispensable for blanket stripping and native-oxide pre-cleans.",
+        "applications": "Used for coarse (≥3 µm) power and discrete device patterning, pre-gate and pre-silicide native oxide removal (HF-last cleans), and sacrificial SiO₂ release in MEMS.",
+        "params": "6:1 BOE (40% NH₄F : 49% HF), 20–25 °C, thermal SiO₂ rate 80–120 nm/min, SiO₂:Si selectivity >100:1, isotropy ~1:1.",
+        "tip": "Always hard-bake photoresist before wet etching to prevent acid seepage and resist lift-off; a classic endpoint cue when etching SiO₂ on silicon is the wetting transition from hydrophilic oxide to hydrophobic H-terminated bare Si."
+      }
+    },
+    "koh_etch": {
+      "zh": {
+        "summary": "利用热氢氧化钾（KOH）碱性溶液对单晶硅不同晶面刻蚀速率的巨大差异，沿特定晶面形成精确斜面结构的湿法各向异性刻蚀工艺。",
+        "principle": "单晶硅在 60–90 °C 的热 KOH 水溶液中发生氧化溶解反应：Si + 2OH⁻ + 2H₂O → Si(OH)₂O₂²⁻ + 2H₂↑。由于硅晶体不同晶面的原子面密度和表面悬挂键/背键数量不同，{111} 晶面原子最致密且每个表面硅原子具有三个向晶体内部的强背键，化学活化能高，因此 (100) 晶面的刻蚀速率通常是 (111) 晶面的 100–400 倍。在 (100) 晶向硅片上将掩膜开口边缘沿 ⟨110⟩ 晶向对准时，刻蚀会在 {111} 面几乎自停止，形成与晶圆表面精确呈 54.74°（arccos(1/√3)）夹角的 V 型槽或倒金字塔腔体。普通光刻胶在热碱液中会迅速溶解，因此必须采用低压化学气相沉积（LPCVD）氮化硅（Si₃N₄）或厚热氧化层作为硬掩膜。",
+        "steps": [
+          "在 (100) 单晶硅片上沉积 LPCVD Si₃N₄ 硬掩膜（或生长厚热氧化 SiO₂）",
+          "光刻并沿晶圆定位边（⟨110⟩ 方向）精确对准后干法/湿法刻蚀硬掩膜开口",
+          "去胶并用稀释 HF 短时去除窗口内自然氧化硅层",
+          "将硅片浸入 70–85 °C、质量分数 20–45% 的恒温 KOH 溶液并回流冷凝控浓",
+          "完成深腔或 V 型槽刻蚀后，充分去离子水漂洗并进行除钾离子后清洗"
+        ],
+        "pros": [
+          "晶面自停止特性可形成极其光滑、角度精确为 54.74° 的 {111} 侧壁",
+          "硅刻蚀速率高（约 1 µm/min）且对 LPCVD Si₃N₄ 掩膜选择比超过 10,000:1",
+          "槽式批处理成本低廉，适合制造数百微米深的体硅腔体",
+          "无等离子体损伤，且可通过重硼掺杂（>5×10¹⁹ cm⁻³）实现精准刻蚀停止"
+        ],
+        "cons": [
+          "几何形状受晶体对称性严格约束，无法在 (100) 硅片上直接刻蚀垂直侧壁",
+          "钾离子（K⁺）是极易在 SiO₂ 中迁移的碱金属污染物，不兼容标准 CMOS 前道产线",
+          "凸角处存在剧烈的“凸角底切”（corner undercut），需设计复杂补偿图形",
+          "反应产生大量氢气（H₂）气泡，易黏附表面导致金字塔状粗糙度或微掩蔽"
+        ],
+        "history": "1960 年代末期，RCA（Finne 与 Klein，1967 年研究有机碱液）与 Mullard 实验室（D. B. Lee，1969 年系统报道 KOH/水/异丙醇体系）及德州仪器、贝尔实验室先后建立了单晶硅碱性各向异性刻蚀理论与工艺。该技术早期被用于制造 V-MOS 功率晶体管与介质隔离结构，并在 1970–1980 年代奠定了体硅微加工（Bulk Micromachining）MEMS 产业基础；尽管 1994 年 Bosch 深反应离子刻蚀出现后打破了晶向限制，KOH 刻蚀凭借低成本与光学级光滑 {111} 腔壁至今仍广泛用于 MEMS 传感器与太阳能电池制绒。",
+        "applications": "主要用于 MEMS 压力传感器背腔薄膜、微流控喷墨喷嘴、光纤自对准 V 型槽、AFM 硅探针以及单晶硅光伏电池表面金字塔减反射制绒。",
+        "params": "30 wt% KOH 水溶液，70–85 °C，Si(100) 速率 0.6–1.4 µm/min，(100):(111) 选择比 100–400:1，侧壁倾角 54.74°，LPCVD Si₃N₄ 硬掩膜。",
+        "tip": "切勿直接用光刻胶作 KOH 掩膜（几秒内即会脱落），必须先图形化 LPCVD Si₃N₄ 硬掩膜；若流程后续要回到 CMOS 产线，严禁使用含 K⁺ 的 KOH，应改用无碱金属污染的四甲基氢氧化铵（TMAH）溶液。"
+      },
+      "en": {
+        "summary": "A crystallographic wet etching technique using hot aqueous potassium hydroxide (KOH) to etch single-crystal silicon selectively along specific crystal planes, creating precision angled cavities and V-grooves.",
+        "principle": "In hot alkaline KOH solutions (60–90 °C), silicon dissolves via Si + 2OH⁻ + 2H₂O → Si(OH)₂O₂²⁻ + 2H₂↑. Because crystal planes differ in atomic packing density and back-bond configuration—{111} atoms have three strong back-bonds into the lattice versus two on {100}—the etch rate on (100) silicon is 100–400× faster than on {111} planes. When mask openings on a (100) wafer are aligned to ⟨110⟩ crystal directions, etching self-terminates on {111} planes intersecting the surface at exactly 54.74° (arccos(1/√3)), forming crisp V-grooves or truncated pyramidal cavities. Because hot KOH rapidly strips organic photoresist, an inorganic hard mask—preferably LPCVD Si₃N₄—is required.",
+        "steps": [
+          "Deposit an LPCVD Si₃N₄ hard mask (or grow thick thermal SiO₂) on a (100) silicon wafer",
+          "Align mask edges accurately to the wafer's ⟨110⟩ crystal flat and pattern the hard mask",
+          "Strip photoresist and perform a brief DHF dip to clear native oxide in the openings",
+          "Immerse in a temperature- and concentration-controlled 20–45 wt% KOH bath at 70–85 °C with reflux condensation",
+          "Rinse thoroughly in DI water and execute post-etch decontamination cleans"
+        ],
+        "pros": [
+          "Self-limiting {111} planes yield mirror-smooth sidewalls at an exact 54.74° angle",
+          "High silicon etch rate (~1 µm/min) with >10,000:1 selectivity over LPCVD Si₃N₄",
+          "Inexpensive batch processing for through-wafer cavities hundreds of micrometers deep",
+          "Zero plasma damage, and compatible with heavy boron (>5×10¹⁹ cm⁻³) etch-stop layers"
+        ],
+        "cons": [
+          "Feature geometry is strictly dictated by crystal planes—vertical walls cannot be etched in (100) Si",
+          "Mobile K⁺ alkali ions cause severe gate-oxide threshold voltage drift, making KOH incompatible with CMOS front-end lines",
+          "Convex corners suffer rapid undercutting unless dedicated corner-compensation layouts are added",
+          "Hydrogen bubble evolution can locally mask the surface and cause hillock roughness"
+        ],
+        "history": "Systematic anisotropic alkaline silicon etching emerged in the late 1960s through work at RCA (Finne & Klein, 1967) and Mullard Research Laboratories (D. B. Lee, 1969), alongside Bell Labs and TI studies on V-groove structures. It enabled V-MOS transistors and launched bulk-micromachined MEMS pressure sensors and inkjet nozzles in the 1970s–1980s. While Bosch DRIE later unlocked arbitrary vertical profiles in 1994, KOH remains widely used for cost-sensitive MEMS cavities and photovoltaic pyramid texturing.",
+        "applications": "Widely employed for MEMS pressure-sensor diaphragms, inkjet nozzles, fiber-optic alignment V-grooves, AFM cantilever tips, and monocrystalline solar-cell anti-reflection texturing.",
+        "params": "30 wt% KOH, 70–85 °C, Si(100) rate 0.6–1.4 µm/min, (100):(111) selectivity 100–400:1, sidewall angle 54.74°, LPCVD Si₃N₄ hard mask.",
+        "tip": "Never use bare photoresist as a KOH mask—it dissolves almost immediately; always pattern an LPCVD Si₃N₄ hard mask first, and switch to TMAH instead of KOH if the wafer must re-enter a CMOS fabrication line."
+      }
+    },
+    "barrel_plasma": {
+      "zh": {
+        "summary": "在圆筒形石英腔室中产生较高气压的射频等离子体，主要依靠中性活性自由基对批量晶圆进行干法各向同性刻蚀与光刻胶灰化去除的早期等离子体工艺。",
+        "principle": "桶式等离子体刻蚀机采用圆筒形石英或氧化铝反应腔，外部环绕 13.56 MHz 射频电极或感应线圈，工作气压相对较高（50–200 Pa / 0.4–1.5 Torr）。成批晶圆垂直插在石英舟中，并置于带孔铝质“刻蚀通道”（法拉第屏蔽笼）内部，以屏蔽高能离子与紫外辐射。射频放电将工艺气体（如用于去胶的 O₂，或用于刻蚀硅和氮化硅的 CF₄/O₂）解离为大量电中性自由基（O*、F*），自由基穿过屏蔽孔扩散至晶圆表面，发生纯化学反应生成 CO₂、H₂O 或 SiF₄ 等挥发性气体被真空泵抽走。由于晶圆几乎不承受定向离子轰击，刻蚀呈各向同性，且易出现随暴露总面积增大而速率下降的“负载效应”（loading effect）。",
+        "steps": [
+          "将 25–50 片晶圆装入石英舟并送入圆筒形腔室的刻蚀通道内",
+          "机械泵抽真空至基础气压后通入 O₂ 或 CF₄/O₂ 混合工艺气体",
+          "稳定气压在 50–200 Pa 并施加 13.56 MHz 射频功率起辉",
+          "中性自由基扩散至硅片表面完成各向同性刻蚀或光刻胶灰化（常配合终点光谱监测）",
+          "关闭射频、氮气吹扫破真空并取出晶圆"
+        ],
+        "pros": [
+          "相比湿法酸槽大幅减少剧毒腐蚀液消耗与废液排放，实现干法洁净加工",
+          "批处理产能高（单炉 25–50 片），设备结构紧凑且维护简便",
+          "法拉第屏蔽有效降低离子轰击损伤，非常适合光刻胶干法灰化（ashing）",
+          "化学选择比相对较高（如 O₂ 灰化对 SiO₂/Si 几乎不刻蚀）"
+        ],
+        "cons": [
+          "纯化学反应导致各向同性侧蚀严重，无法用于亚 2 µm 精细图形转移",
+          "存在显著负载效应，晶圆片间与片内径向刻蚀均匀性较差",
+          "缺乏离子轰击，难以刻蚀反应产物不易挥发的材料（如 Al₂O₃ 或部分聚合物）",
+          "晶圆温度控制粗糙，长时间高功率灰化易导致光刻胶碳化爆裂"
+        ],
+        "history": "1968–1971 年间，Signetics 的 Stephen Irving 与 International Plasma Corporation（IPC，后并入 Branson）率先将桶式氧等离子体去胶机商业化，并很快引入 CF₄/O₂ 气体实现多晶硅与氮化硅的干法刻蚀。桶式刻蚀标志着半导体制造业首次从纯湿法酸槽迈入干法等离子体时代。随着 1970 年代末线宽缩小，其各向同性图形转移功能被平行板反应离子刻蚀（RIE）取代，但其衍生的下游（downstream）等离子体灰化机至今仍是光刻胶去除的标准设备。",
+        "applications": "早期用于 3–5 µm 节点氮化硅/多晶硅刻蚀，现代晶圆厂中主要演化为下游等离子体去胶机，用于离子注入或刻蚀后的光刻胶干法灰化及 LOCOS 氮化硅整面剥离。",
+        "params": "13.56 MHz 射频，100–500 W，气压 50–200 Pa（0.4–1.5 Torr），O₂ 或 CF₄ + 4–10% O₂，晶圆温度 100–200 °C，批处理 25–50 片，各向同性。",
+        "tip": "不要把“干法刻蚀”等同于“各向异性刻蚀”——桶式等离子体刻蚀虽然是干法，但因为缺少定向离子轰击，剖面与湿法一样是各向同性的；在高剂量离子注入后用其去胶时，需先低温慢灰化破除表面硬壳（crust），再配合湿法清洗去除残留灰分。"
+      },
+      "en": {
+        "summary": "An early batch dry-etching reactor using a cylindrical quartz chamber at moderate pressure where neutral plasma radicals isotropically strip photoresist or etch films without directional ion bombardment.",
+        "principle": "A barrel plasma etcher couples 13.56 MHz RF power through external electrodes or coils around a cylindrical quartz chamber operating at relatively high pressure (50–200 Pa / 0.4–1.5 Torr). Wafers sit upright in a boat inside a perforated aluminum etch tunnel (a Faraday cage) that blocks energetic ions and UV radiation from hitting the wafers. Neutral reactive radicals—such as O* from O₂ plasma for photoresist ashing, or F* from CF₄/O₂ for Si and Si₃N₄—diffuse through the perforations and react chemically to form volatile byproducts (CO₂, H₂O, SiF₄) that are pumped away. Because etching is driven almost exclusively by neutral radicals, the profile is isotropic and exhibits a strong loading effect where etch rate drops as total exposed wafer area increases.",
+        "steps": [
+          "Load a batch of 25–50 wafers into a quartz boat inside the perforated etch tunnel",
+          "Evacuate the chamber and introduce O₂ (ashing) or CF₄/O₂ process gas",
+          "Stabilize chamber pressure at 50–200 Pa and strike the 13.56 MHz RF plasma",
+          "Allow neutral radicals to strip resist or etch exposed films isotropically until optical endpoint",
+          "Turn off RF power, purge with N₂, vent to atmosphere, and unload wafers"
+        ],
+        "pros": [
+          "Eliminates hazardous wet acid baths and reduces chemical waste compared to wet stripping",
+          "High throughput via batch processing (25–50 wafers per run) with simple hardware",
+          "Faraday cage shielding minimizes ion bombardment damage during resist ashing",
+          "High chemical selectivity for organic resist stripping over SiO₂ and Si"
+        ],
+        "cons": [
+          "Isotropic undercut makes it unsuitable for critical patterning below ~2 µm",
+          "Pronounced loading effect degrades wafer-to-wafer and center-to-edge uniformity",
+          "Cannot etch films requiring physical ion assistance to clear involatile byproducts",
+          "Poor wafer temperature control can cause resist popping or charring at high RF power"
+        ],
+        "history": "Commercialized around 1968–1971 by Stephen Irving at Signetics and International Plasma Corporation (IPC, later Branson/IPC) for oxygen plasma photoresist stripping, barrel reactors were soon adapted with CF₄/O₂ for silicon nitride and polysilicon etching. They marked the semiconductor industry's historic transition from wet chemical baths to dry plasma processing. By the late 1970s, parallel-plate RIE displaced barrel systems for fine pattern transfer, though descendant downstream plasma ashers remain ubiquitous for resist removal.",
+        "applications": "Historically used for 3–5 µm polysilicon and nitride etching; today its downstream-plasma descendants serve primarily for bulk photoresist ashing after lithography, implantation, or RIE, as well as blanket nitride stripping.",
+        "params": "13.56 MHz RF, 100–500 W, 50–200 Pa (0.4–1.5 Torr), O₂ or CF₄ + 4–10% O₂, 100–200 °C, 25–50 wafer batch, isotropic profile.",
+        "tip": "Do not assume all dry etching is anisotropic—barrel plasma etching is isotropic because ions are shielded out; after high-dose ion implantation, always ramp temperature gently during ashing to avoid popping the hardened resist crust, and follow with a wet clean for inorganic ash residue."
+      }
+    },
+    "rie": {
+      "zh": {
+        "summary": "在低气压平行板电容耦合等离子体（CCP）腔室中，结合垂直定向离子轰击与化学自由基反应实现各向异性陡直刻蚀的主力干法工艺。",
+        "principle": "常规反应离子刻蚀（RIE）在平行板电容耦合腔室中进行，晶圆置于面积较小的 13.56 MHz 射频下电极（阴极）上，工作气压低至 1–20 Pa（10–150 mTorr）。由于电子迁移率远高于正离子，阴极表面会自发建立 -100 至 -600 V 的负直流自偏压，将等离子体中的正离子垂直加速穿过鞘层轰击晶圆表面。如 IBM 的 Coburn 与 Winters（1979）所揭示，这种离子增强化学刻蚀具有强烈协同效应：单独自由基或单独离子轰击的刻蚀速率都很低，但垂直离子轰击能打断表面化学键、清除槽底沉积的氟碳阻挡聚合物并加速挥发性产物脱附，而侧壁因不受垂直轰击被聚合物钝化保护，从而形成高陡直度的各向异性剖面。刻蚀 SiO₂ 常用富碳氟烃（CF₄/CHF₃/Ar）以在裸硅表面成膜提高选择比，刻蚀硅常用 Cl₂/HBr，刻蚀铝常用 BCl₃/Cl₂。",
+        "steps": [
+          "将涂覆光刻胶或硬掩膜的晶圆送入低气压平行板腔室并固定在控温下电极上",
+          "抽高真空后通入氟基（CF₄/CHF₃）或氯/溴基（Cl₂/HBr/BCl₃）工艺气体并稳定气压",
+          "施加 13.56 MHz 射频功率起辉，在晶圆鞘层上方形成负直流自偏压",
+          "利用定向离子与化学自由基协同作用完成垂直主刻蚀，并通过发射光谱（OES）检测终点",
+          "执行短时高选择比过刻蚀（over-etch）清除残余台阶膜，随后腔室吹扫并出片"
+        ],
+        "pros": [
+          "具备优异的各向异性，可保真转移微米乃至亚微米陡直图形且几乎无侧蚀",
+          "通过调节气体碳氟比、气压与偏压，可灵活平衡刻蚀速率、剖面倾角与选择比",
+          "单腔单片（或早期批式六角筒）工艺重复性好，支持实时光学发射光谱终点监测",
+          "高离子能量特别适合刻蚀 SiO₂、Si₃N₄ 等强键合介质膜与高深宽比接触孔"
+        ],
+        "cons": [
+          "传统单频 CCP 将等离子体密度与离子轰击能量耦合在一起，难以同时实现高速率与低损伤",
+          "高能离子轰击易造成栅氧化层击穿（天线效应）、晶格缺陷与掩膜溅射损耗",
+          "存在微负载效应与 RIE 滞后效应（ARDE：窄沟槽刻蚀比宽沟槽慢）",
+          "侧壁会残留氟碳聚合物或氯化物腐蚀副产物，必须配合刻蚀后清洗"
+        ],
+        "history": "1974–1976 年间，日本研究人员（Hosokawa 等）与 IBM（J. A. Bondur，1976）率先展示了平行板反应离子刻蚀用于硅片图形转移，1979 年 IBM 的 J. W. Coburn 与 H. F. Winters 通过经典的 XeF₂+Ar⁺ 束流实验阐明了离子-中性粒子协同机制。RIE 在 1970 年代末—1980 年代初全面取代湿法与桶式刻蚀，使超大规模集成电路（VLSI）成功跨越 2 µm 并推进至 0.5 µm 节点；进入 1990 年代后，单频 RIE 进一步演进为双频 CCP 与高密度电感耦合等离子体（ICP）刻蚀。",
+        "applications": "广泛用于介质层（SiO₂/Si₃N₄）接触孔与通孔刻蚀、多晶硅栅极刻蚀、侧墙（spacer）回刻以及铝互连线干法图形化。",
+        "params": "13.56 MHz CCP，气压 1–20 Pa（10–150 mTorr），等离子体密度 10⁹–10¹⁰ cm⁻³，直流自偏压 -100 至 -600 V，CF₄/CHF₃/Ar（氧化硅）或 Cl₂/HBr（硅）。",
+        "tip": "RIE 之后几乎总是紧跟灰化去胶和刻蚀后湿法清洗（post-etch clean）以去除侧壁聚合物——尤其是含 Cl₂ 的铝线刻蚀后，残留氯化物一旦接触空气中的水汽会迅速生成 HCl 腐蚀铝线，必须在真空集成的去胶腔中立即钝化处理。"
+      },
+      "en": {
+        "summary": "A directional dry-etching process in a low-pressure parallel-plate capacitively coupled plasma (CCP) chamber that combines vertical ion bombardment with chemical radicals to achieve anisotropic profiles.",
+        "principle": "Conventional RIE places the wafer on the smaller RF-powered cathode (13.56 MHz) of a parallel-plate reactor operating at low pressure (1–20 Pa / 10–150 mTorr). Because electrons are far more mobile than ions, a negative DC self-bias (-100 to -600 V) forms across the plasma sheath, accelerating positive ions vertically onto the wafer. As demonstrated by Coburn and Winters (IBM, 1979), ion bombardment and neutral radicals act synergistically: vertical ions break surface bonds, clear passivating fluorocarbon polymer from trench floors, and promote volatile byproduct desorption, while unbombarded sidewalls stay protected by polymer passivation, producing steep vertical walls. Fluorocarbon mixtures (CF₄/CHF₃/Ar) are tuned for high SiO₂:Si selectivity, Cl₂/HBr for silicon, and BCl₃/Cl₂ for aluminum.",
+        "steps": [
+          "Load the resist- or hard-mask-patterned wafer onto the temperature-controlled RF cathode",
+          "Pump to base vacuum, flow etching gases (e.g., CF₄/CHF₃ or Cl₂/HBr), and stabilize at 1–20 Pa",
+          "Apply 13.56 MHz RF power to ignite plasma and establish negative DC self-bias",
+          "Run directional main etch while monitoring optical emission spectroscopy (OES) for endpoint",
+          "Perform a short, high-selectivity over-etch to clear residual film, then purge and unload"
+        ],
+        "pros": [
+          "Produces highly anisotropic, near-vertical profiles with minimal lateral undercut",
+          "Flexible tuning of C/F gas ratio, pressure, and bias balances profile, rate, and selectivity",
+          "Supports precise optical emission endpoint detection and repeatable single-wafer control",
+          "High ion energy excels at etching strong dielectric bonds (SiO₂, Si₃N₄) and contact holes"
+        ],
+        "cons": [
+          "Single-frequency CCP couples plasma density and ion energy, making high rate with low damage hard to achieve simultaneously",
+          "Energetic ion bombardment can cause lattice damage, resist faceting, and plasma charging (antenna effect)",
+          "Suffers from microloading and RIE lag (ARDE, where narrower trenches etch slower than wider ones)",
+          "Leaves fluorocarbon polymer or corrosive chlorine residues requiring dedicated post-etch cleans"
+        ],
+        "history": "Following early demonstrations in Japan (Hosokawa et al., 1974) and IBM (Bondur, 1976), Coburn and Winters at IBM (1979) published the landmark beam experiment explaining ion-enhanced chemical etching synergy. RIE displaced isotropic wet and barrel etching at the ~2–3 µm VLSI transition, carrying CMOS down to 0.5 µm. To overcome single-frequency coupling limits in the 1990s, RIE evolved into dual-frequency CCP (still dominant for dielectrics) and high-density ICP sources.",
+        "applications": "Used extensively for dielectric contact and via holes, polysilicon gate definition, sidewall spacer etch-back, and aluminum interconnect patterning.",
+        "params": "13.56 MHz CCP, 1–20 Pa (10–150 mTorr), plasma density ~10⁹–10¹⁰ cm⁻³, DC self-bias -100 to -600 V, CF₄/CHF₃/Ar (oxide) or Cl₂/HBr (Si).",
+        "tip": "RIE almost always leaves sidewall polymer and slight surface damage, so plan for an immediate resist ash and post-etch wet clean—especially after Cl₂-based aluminum RIE, where residual chlorides react with ambient moisture to corrode metal lines unless passivated in situ."
+      }
+    },
+    "icp_etch": {
+      "zh": {
+        "summary": "采用顶部电感线圈与底部晶圆偏压双射频独立解耦控制的高密度等离子体刻蚀技术，能在极低气压下实现高速率、低损伤与超高选择比的纳米级图形转移。",
+        "principle": "电感耦合等离子体（ICP）刻蚀机通过两个相互独立的射频源彻底解耦“等离子体密度”与“离子轰击能量”。位于石英或氧化铝介电窗上方的平面螺旋或圆筒线圈施加高功率源射频（通常 13.56 MHz，500–3000 W），利用交变磁场在腔内感应出环形电场，在极低气压（0.1–3 Pa / 1–25 mTorr）下维持高达 10¹¹–10¹² cm⁻³ 的高密度等离子体（比常规 CCP 高 1–2 个数量级）。同时，底部静电吸盘（ESC）施加独立的低功率偏压射频，精准控制入射离子能量在 20–150 eV 的温和区间。低气压使离子平均自由程达厘米级，大幅减少鞘层碰撞散射，从而在精细纳米沟槽中获得近乎完美的垂直度，并在栅极过刻蚀中对仅数纳米厚的超薄栅氧化层保持超过 100:1 的超高选择比。",
+        "steps": [
+          "晶圆通过静电吸盘（ESC）吸附固定，并通入背面氦气（He）实现精准控温",
+          "抽高真空并通入 Cl₂/HBr/O₂ 等刻蚀气体，将腔压稳定在 0.1–3 Pa",
+          "顶部电感线圈施加高功率源射频，点燃高密度等离子体产生充足自由基与离子",
+          "底部 ESC 施加独立偏压射频控制离子轰击能量，完成主刻蚀与软着陆（soft-landing）过刻蚀",
+          "终点触发后降低偏压防止损伤底层薄氧化层，吹扫后出片并执行周期性无片干法清腔"
+        ],
+        "pros": [
+          "源功率与偏压功率完全解耦，可同时获得高刻蚀速率与低离子轰击损伤",
+          "极低工作气压延长离子平均自由程，显著减轻窄沟槽侧壁弯曲与 RIE 滞后效应",
+          "超低软着陆偏压可对超薄栅氧化层实现 >100:1 的极高选择比",
+          "硬件结构比电子回旋共振（ECR）更简洁，在大尺寸 200/300 mm 晶圆上均匀性优异"
+        ],
+        "cons": [
+          "介质窗与腔壁在长时间刻蚀中易沉积聚合物或被溅射，造成工艺漂移与颗粒污染",
+          "对超厚 SiO₂ 等高深宽比介质孔刻蚀而言，其离子能量与氟碳调控不如双频 CCP 有优势",
+          "设备与射频匹配网络复杂，购置及腔室耗材（石英窗、ESC）维护成本较高",
+          "高密度等离子体热负荷大，对静电吸盘氦冷与多区温控依赖度极高"
+        ],
+        "history": "1990 年代初，随着 CMOS 进入 0.5 µm 及 0.35 µm 节点，栅氧化层减薄至 10 nm 以下，传统单频 CCP 难以兼顾高速与低损伤。1992–1993 年 Lam Research 推出商用变压器耦合等离子体（TCP）刻蚀机，随后 Applied Materials 于 1995 年推出解耦等离子体源（DPS），使 ICP 迅速击败结构复杂的 ECR 等离子体源，成为导体（多晶硅、金属栅、浅沟槽隔离及 FinFET 硅鳍片）刻蚀的绝对主流。",
+        "applications": "广泛用于先进逻辑芯片的浅沟槽隔离（STI）、多晶硅与金属栅极刻蚀、FinFET 硅鳍片成形以及化合物半导体与深硅刻蚀腔室的等离子体源。",
+        "params": "源射频 13.56 MHz（500–3000 W），偏压射频 2–13.56 MHz（20–300 W），0.1–3 Pa（1–25 mTorr），等离子体密度 10¹¹–10¹² cm⁻³，ESC 背面 He 冷却。",
+        "tip": "初学者常混淆 ICP 与 CCP 的分工：晶圆厂中 ICP 主攻导体与硅刻蚀（多晶硅栅、STI、FinFET，需高密度低损伤），而高深宽比介质通孔（SiO₂/SiN）仍以双频 CCP 为主；执行 ICP 刻蚀前需核对硬掩膜厚度与底部软着陆配方，避免栅氧化层击穿。"
+      },
+      "en": {
+        "summary": "A high-density plasma etching technique using an inductive top coil and an independent wafer bias RF source to decouple plasma density from ion energy for low-pressure, low-damage nanoscale patterning.",
+        "principle": "Inductively coupled plasma (ICP) etchers decouple plasma generation from ion bombardment energy via two separate RF supplies. A planar spiral or helical coil mounted outside a quartz/alumina dielectric window (typically 13.56 MHz, 500–3000 W) induces an azimuthal electric field that sustains a dense plasma (10¹¹–10¹² cm⁻³—10–100× denser than conventional CCP) at very low pressure (0.1–3 Pa / 1–25 mTorr). Independently, a lower-power RF bias on the electrostatic chuck (ESC) sets ion bombardment energy gently (typically 20–150 eV). Low operating pressure yields centimeter-scale ion mean free paths that suppress ion scattering in the sheath, delivering crisp vertical profiles and >100:1 selectivity over ultrathin gate oxides during soft-landing over-etch.",
+        "steps": [
+          "Clamp the wafer onto an electrostatic chuck (ESC) with helium backside cooling for tight temperature control",
+          "Evacuate the chamber and stabilize etch gases (e.g., Cl₂/HBr/O₂) at 0.1–3 Pa",
+          "Apply high-power source RF to the inductive coil to sustain a high-density plasma",
+          "Apply independent bias RF to drive the anisotropic main etch, then drop bias for soft-landing over-etch at endpoint",
+          "Purge and unload the wafer, followed by periodic waferless chamber dry cleans"
+        ],
+        "pros": [
+          "Independent control of plasma density and ion energy enables high etch rates with minimal surface damage",
+          "Ultra-low pressure minimizes sheath collisions, improving verticality and reducing ARDE",
+          "Gentle soft-landing bias achieves >100:1 selectivity to ultrathin (<5 nm) gate oxides",
+          "Simpler hardware and better 200/300 mm uniformity than competing ECR plasma sources"
+        ],
+        "cons": [
+          "Dielectric window wear and chamber-wall polymer buildup can cause process drift and particle defects",
+          "Less suited than dual-frequency CCP for very high-aspect-ratio SiO₂ contact/via etches requiring high ion energy",
+          "Higher tool cost and consumable maintenance (quartz domes, ESCs, RF matching networks)",
+          "High plasma heat flux requires reliable helium backside cooling to maintain CD uniformity"
+        ],
+        "history": "As CMOS scaled below 0.5 µm in the early 1990s with gate oxides thinning under 10 nm, single-frequency CCP could no longer deliver both high rate and low damage. Lam Research commercialized its Transformer Coupled Plasma (TCP) in 1992–1993 and Applied Materials introduced the Decoupled Plasma Source (DPS) in 1995, establishing ICP over complex ECR reactors. ICP remains the backbone of conductor, shallow trench isolation (STI), and FinFET silicon etching.",
+        "applications": "Dominates silicon and conductor patterning including shallow trench isolation (STI), poly-Si and metal gate definition, FinFET fin formation, and serves as the plasma source for Bosch DRIE.",
+        "params": "Source RF 13.56 MHz (500–3000 W), bias RF 2–13.56 MHz (20–300 W), 0.1–3 Pa (1–25 mTorr), plasma density 10¹¹–10¹² cm⁻³, ESC with He backside cooling.",
+        "tip": "Keep ICP and CCP roles distinct: fabs use ICP mainly for silicon and conductor etches requiring high radical flux and gentle ion energy, while dual-frequency CCP handles high-aspect-ratio oxide/nitride contacts; always verify hard-mask budget and ESC helium cooling before long ICP runs."
+      }
+    },
+    "drie_bosch": {
+      "zh": {
+        "summary": "在 ICP 腔室中快速交替进行 SF₆ 各向同性刻蚀与 C₄F₈ 侧壁钝化循环，在单晶硅中刻蚀出不受晶向限制、深宽比超过 30:1 垂直深槽的时分复用深反应离子刻蚀工艺。",
+        "principle": "Bosch 工艺（时分复用深反应离子刻蚀，TM-DRIE）利用高密度 ICP 腔室在数秒周期内高速交替切换两个步骤：在刻蚀半周期通入 SF₆，大量氟自由基（F*）以高速率各向同性地将硅刻蚀为挥发性 SiF₄；在钝化半周期切换为八氟环丁烷（C₄F₈），在槽底与侧壁共形沉积一层 10–50 nm 厚的类特氟龙（(CF₂)ₙ）氟碳聚合物保护膜。进入下一轮 SF₆ 刻蚀时，垂直定向离子轰击优先击穿并清除槽底聚合物，使槽底硅继续向下快速刻蚀，而侧壁聚合物得以保留阻挡横向钻蚀。通过成百上千次循环，可在任意平面图形上刻蚀出数十至数百微米深的垂直结构，但在侧壁上会留下周期性的微米/亚微米级“扇贝纹”（scallops，通常 50–300 nm）。",
+        "steps": [
+          "在硅片表面制备厚光刻胶（5–15 µm）或热氧化 SiO₂ 硬掩膜并图形化",
+          "将硅片固定于低温控温（0–20 °C）的 ICP 静电吸盘上",
+          "启动 C₄F₈ 钝化半周期（约 2–5 s），在沟槽全表面共形沉积氟碳保护膜",
+          "切换至 SF₆ 刻蚀半周期（约 3–8 s），先以定向偏压轰击清除槽底聚合物，再快速向下刻蚀硅",
+          "高频重复钝化-刻蚀循环直至达到目标深度，出片后通过氧等离子体与溶剂彻底去除侧壁氟碳残膜"
+        ],
+        "pros": [
+          "完全摆脱单晶硅晶向约束，可在 (100) 硅片上刻蚀任意形状的垂直深槽（侧壁角 90°±1°）",
+          "硅刻蚀速率极高（2–20 µm/min），可实现 30:1 至 50:1 以上的超高深宽比",
+          "掩膜选择比高（Si:光刻胶 50–100:1，Si:SiO₂ >150:1），常温即可运行无需低温液氮",
+          "工艺窗口宽且设备成熟，适合大规模量产 MEMS 与 3D 封装硅通孔"
+        ],
+        "cons": [
+          "周期性切换在侧壁产生 50–300 nm 扇贝纹，可能影响光学反射镜粗糙度或微机械疲劳寿命",
+          "当深槽刻至 SOI 晶圆的埋氧层（BOX）时，绝缘层电荷积累易引起离子偏折导致底部“切口效应”（notching）",
+          "深宽比依赖刻蚀效应（ARDE）显著，不同宽度沟槽在同一芯片上深度差异较大",
+          "高速气体阀门切换与腔壁氟碳聚合物累积增加设备维护频率"
+        ],
+        "history": "1994 年，德国罗伯特·博世公司（Robert Bosch GmbH）的 Franz Lärmer 与 Andrea Schilp 发明并申请了该时分复用交替刻蚀-钝化专利（US 5,501,893，1996 年授权）。Bosch 工艺彻底突破了 KOH 湿法刻蚀受限于 54.74° 晶面的几何瓶颈，并避免了竞争技术——低温（-110 °C）SF₆/O₂ 深硅刻蚀的复杂液氮温控问题。它不仅推动了惯性 MEMS（加速度计、陀螺仪）的大爆发，更在 2010 年代起成为 2.5D/3D 先进封装中硅通孔（TSV）成形的核心工艺。",
+        "applications": "核心应用于 MEMS 加速度计、陀螺仪、微镜与微流控深腔体加工，以及 2.5D/3D 异构集成芯片中的高密度硅通孔（TSV）与深沟槽电容制造。",
+        "params": "ICP 气压 1–10 Pa，SF₆ 刻蚀（3–8 s）/ C₄F₈ 钝化（2–5 s）交替循环，Si 速率 2–20 µm/min，Si:PR 选择比 50–100:1，深宽比 >30:1。",
+        "tip": "在 SOI 晶圆上用 Bosch 工艺刻蚀至埋氧层停止时，务必在终点附近切换为脉冲低频偏压以抑制底部切口效应（notching）；同时需根据目标深度预先留足厚光刻胶或 SiO₂ 硬掩膜余量，并在刻蚀后彻底清洗侧壁氟碳聚合物，否则后续沉积的绝缘层极易起皮。"
+      },
+      "en": {
+        "summary": "A time-multiplexed ICP deep silicon etching process that rapidly alternates isotropic SF₆ etching with C₄F₈ sidewall passivation to carve arbitrary vertical trenches with aspect ratios exceeding 30:1.",
+        "principle": "The Bosch process (time-multiplexed DRIE) cycles an ICP chamber every 2–10 seconds between two distinct steps. During the etch half-cycle, SF₆ plasma generates abundant fluorine radicals (F*) that etch silicon isotropically at high rates into volatile SiF₄. During the passivation half-cycle, C₄F₈ plasma deposits a conformal 10–50 nm Teflon-like (CF₂)ₙ polymer over all surfaces. At the onset of the next SF₆ step, directional ion bombardment clears the polymer from the trench floor while leaving sidewalls protected, enabling deep vertical excavation independent of crystal orientation. This cyclic switching creates characteristic microscopic sidewall ripples known as scallops (typically 50–300 nm).",
+        "steps": [
+          "Pattern a thick photoresist (5–15 µm) or thermal SiO₂ hard mask on the silicon wafer",
+          "Clamp the wafer onto a temperature-controlled ICP chuck (0–20 °C)",
+          "Run the C₄F₈ passivation step (2–5 s) to coat trench floors and sidewalls with fluorocarbon polymer",
+          "Switch to the SF₆ etch step (3–8 s), clearing floor polymer via directional ion bias and etching silicon downward",
+          "Repeat cycles hundreds of times to target depth, then strip residual sidewall polymer via O₂ plasma and solvent clean"
+        ],
+        "pros": [
+          "Etches arbitrary 2D layouts vertically (90°±1°) completely independent of crystal planes",
+          "High silicon etch rates (2–20 µm/min) achieving >30:1 to 50:1 aspect ratios",
+          "High selectivity (Si:PR 50–100:1, Si:SiO₂ >150:1) at room temperature without cryogenic cooling",
+          "Mature, high-throughput process widely standardized for MEMS and 3D packaging"
+        ],
+        "cons": [
+          "Cyclic switching leaves 50–300 nm sidewall scallops that can degrade optical mirrors or fatigue life",
+          "Etching down to a buried oxide (BOX) in SOI wafers causes charging-induced lateral footing (notching)",
+          "Pronounced aspect-ratio-dependent etching (ARDE) causes narrow features to lag behind wide trenches",
+          "Rapid gas valve cycling and fluorocarbon wall buildup increase chamber maintenance"
+        ],
+        "history": "Invented and patented in 1994 by Franz Lärmer and Andrea Schilp at Robert Bosch GmbH (US Patent 5,501,893, granted 1996), the process bypassed both the 54.74° crystal constraint of KOH and the liquid-nitrogen complexity of cryogenic SF₆/O₂ DRIE. It catalyzed mass-market MEMS accelerometers and gyroscopes and later became the standard process for through-silicon vias (TSVs) in 2.5D/3D advanced packaging.",
+        "applications": "Essential for bulk-micromachined MEMS (accelerometers, gyroscopes, micromirrors, microfluidic channels), deep trench capacitors, and through-silicon vias (TSVs) in HBM and 2.5D/3D IC packaging.",
+        "params": "ICP 1–10 Pa, alternating SF₆ etch (3–8 s) and C₄F₈ passivation (2–5 s), Si rate 2–20 µm/min, Si:PR selectivity 50–100:1, aspect ratio >30:1.",
+        "tip": "When stopping a Bosch etch on an SOI buried oxide layer, switch to pulsed low-frequency bias near endpoint to prevent charging-induced notching at the trench foot; always budget sufficient hard-mask thickness and strip sidewall fluorocarbon polymer thoroughly before subsequent liner deposition."
+      }
+    },
+    "ale": {
+      "zh": {
+        "summary": "与原子层沉积（ALD）互为逆过程、通过交替自限制表面改性步与选择性去除步逐个原子层（0.3–1.0 nm/周期）精密剥离材料的先进刻蚀工艺。",
+        "principle": "原子层刻蚀（ALE）将连续刻蚀拆分为两个时间分离、各自饱和的自限制半反应周期。以定向等离子体硅 ALE 为例：第一步（改性步）通入 Cl₂ 气体或等离子体，在硅表面发生自限制化学吸附形成单分子层氯化硅（SiClₓ），显著削弱表层硅原子的背键能；随后吹扫排净多余 Cl₂；第二步（去除步）通入低能量 Ar⁺ 等离子体（典型离子能量 30–60 eV）垂直轰击——该能量精准位于改性层 SiClₓ 的溅射阈值（~20–30 eV）之上，但低于未改性体硅的溅射阈值（~60–80 eV），从而严格仅剥离最表层单原子层，停止在下方完整硅晶格处；最后再次吹扫。此外，热驱动各向同性 ALE（如用 HF 氟化配合 Sn(acac)₂ 或三甲基铝配体交换刻蚀 Al₂O₃/HfO₂）则无需离子轰击，可实现复杂三维结构内部的全向原子级精刻。",
+        "steps": [
+          "第一步（表面改性）：通入 Cl₂ 或氟碳气体形成单原子层厚度的自限制化学改性层",
+          "第一步吹扫：用惰性气体 Ar/N₂ 抽除腔内残留反应气体，避免气相混合产生连续刻蚀",
+          "第二步（选择性去除）：施加严格控能的 Ar⁺ 离子（30–60 eV）或配体交换反应物，仅剥离已改性单层",
+          "第二步吹扫：排走挥发性刻蚀产物，完成一个原子级刻蚀周期（EPC 约 0.3–1.0 nm）",
+          "按目标厚度精确重复指定周期数，实现埃级深度控制"
+        ],
+        "pros": [
+          "刻蚀深度仅取决于循环次数，实现亚纳米（埃级）厚度与均匀性控制",
+          "自限制饱和机制极大抑制微负载与 RIE 滞后效应（ARDE），不同宽窄沟槽底部齐平",
+          "极低离子能量使亚表面晶格损伤接近于零，表面粗糙度极低（原子级平滑）",
+          "能量窗口与化学键能差异带来近乎无限的材料选择比"
+        ],
+        "cons": [
+          "平均刻蚀速率极慢（通常仅 1–10 nm/min），完全不适合深槽或厚膜体刻蚀",
+          "要求超高速气体脉冲切换与极窄离子能量分布控制，机台复杂度和成本高昂",
+          "工艺窗口（离子能量与温度上下限）狭窄，偏离自限制区会退化为普通 RIE 或溅射",
+          "部分热 ALE 前驱体反应温度较高或挥发性受限，可用材料体系仍在扩展中"
+        ],
+        "history": "ALE 概念最早由 Max Yoder 于 1988 年提出，1990–1995 年间日本堀池靖浩（Horiike）团队与美国 Economou 团队先后在实验室验证了硅的逐层刻蚀。但受限于早期腔室换气缓慢，ALE 长期难以量产；直到 2014–2016 年间 Lam Research 与 Applied Materials 推出具备秒级高速气体切换的商用 ICP 平台，ALE 才在 10 nm/7 nm FinFET 节点正式导入大批量制造，并在如今的 3 nm/2 nm 环绕栅（GAA）纳米片时代成为核心工艺。",
+        "applications": "用于先进逻辑芯片的 10 nm 及以下自对准接触孔（SAC）精密开孔、FinFET 鳍片无损伤修整，以及环绕栅（GAA）纳米片沟道中 SiGe 牺牲层的原子级高选择比释放。",
+        "params": "单周期 2–10 s，每周期刻蚀量（EPC）0.3–1.0 nm/cycle，Ar⁺ 离子能量 30–60 eV，Cl₂/Ar（硅）或 C₄F₈/Ar（SiO₂），亚纳米级均匀性。",
+        "tip": "ALE 绝不是用来替代常规 ICP/CCP 做几百纳米深槽刻蚀的——真实产线中通常先用高速常规 RIE 刻掉 90% 以上的厚膜，最后在接近敏感界面（如超薄栅介质或 GAA 硅沟道）的最后几纳米才切换为 ALE 进行“精修收尾”。"
+      },
+      "en": {
+        "summary": "The etch counterpart to atomic layer deposition (ALD), removing material one atomic layer (0.3–1.0 nm) per cycle through alternating self-limiting surface modification and selective removal steps.",
+        "principle": "Atomic layer etching splits continuous plasma etching into two temporally separated, self-limiting half-cycles. In directional plasma ALE of silicon, Step A exposes the wafer to Cl₂ gas or plasma, forming a self-limiting chemisorbed SiClₓ monolayer that weakens underlying Si–Si bonds; after a purge, Step B bombards the surface with low-energy Ar⁺ ions (typically 30–60 eV)—above the sputter threshold of the weakened SiClₓ layer (~20–30 eV) yet below that of unmodified bulk silicon (~60–80 eV)—removing strictly the modified monolayer before self-stopping on the intact lattice below. Thermal isotropic ALE (e.g., HF fluorination followed by Sn(acac)₂ or TMA ligand exchange for Al₂O₃/HfO₂) operates without ions for omnidirectional nanoscale release inside 3D structures.",
+        "steps": [
+          "Modification half-cycle: dose Cl₂ or fluorocarbon gas to form a self-limiting modified surface monolayer",
+          "Purge step: evacuate unreacted etchant gas with Ar/N₂ to prevent continuous gas-phase etching",
+          "Removal half-cycle: apply tightly controlled Ar⁺ ions (30–60 eV) or ligand-exchange reactants to strip only the modified layer",
+          "Purge step: remove volatile etch byproducts, completing one cycle (0.3–1.0 nm etch per cycle)",
+          "Repeat for the exact number of cycles needed to reach the angstrom-level target depth"
+        ],
+        "pros": [
+          "Digital depth control dictated strictly by cycle count, achieving sub-nanometer uniformity",
+          "Self-limiting saturation suppresses microloading and RIE lag (ARDE) across mixed feature widths",
+          "Ultra-low ion energy virtually eliminates subsurface lattice damage and leaves atomically smooth surfaces",
+          "Narrow energy and chemical windows deliver near-infinite selectivity between adjacent films"
+        ],
+        "cons": [
+          "Very low net etch rate (typically 1–10 nm/min), making it impractical for bulk trenching",
+          "Demands fast gas-switching hardware and narrow ion-energy distribution control, raising tool cost",
+          "Narrow self-limiting synergy window—excess ion energy degrades selectivity into physical sputtering",
+          "Thermal ALE precursor chemistries are still maturing for certain metals and dielectrics"
+        ],
+        "history": "Conceptualized by Max Yoder (1988) and demonstrated experimentally for silicon by Sakaue/Horiike (1990) and Athavale & Economou (1995), ALE remained too slow for factories for two decades. High-speed gas-switching ICP platforms from Lam Research and Applied Materials enabled high-volume manufacturing adoption around 2014–2016 at the 10 nm/7 nm FinFET nodes, and isotropic/directional ALE is now critical for 3 nm/2 nm gate-all-around (GAA) nanosheet fabrication.",
+        "applications": "Deployed in sub-10 nm logic for self-aligned contact (SAC) opening, low-damage FinFET fin trimming, and ultraselective SiGe sacrificial layer release in GAA nanosheet transistors.",
+        "params": "Cycle time 2–10 s, etch per cycle (EPC) 0.3–1.0 nm/cycle, Ar⁺ energy 30–60 eV, Cl₂/Ar (Si) or C₄F₈/Ar (SiO₂), sub-nm uniformity.",
+        "tip": "ALE is far too slow to replace bulk ICP or CCP RIE—in production flows, bulk RIE removes >90% of the film first, and ALE is invoked only for the final few nanometers near sensitive interfaces or delicate 3D nanosheet channels."
+      }
+    },
+    "bpsg_reflow": {
+      "zh": {
+        "summary": "在二氧化硅金属前介质（PMD）中掺入硼和磷形成硼磷硅玻璃（BPSG），通过 800–900 °C 高温退火使其软化流动以圆滑多晶硅栅极台阶的早期局部平坦化工艺。",
+        "principle": "纯二氧化硅（SiO₂）的软化流动温度高达 1600 °C 以上，远超器件承受极限。在化学气相沉积（APCVD/SACVD/PECVD）二氧化硅时同步掺入约 3–5 wt% 的硼（以 B₂O₃ 形式）和 3–5 wt% 的磷（以 P₂O₅ 形式），硼、磷原子会打断刚性的 Si–O–Si 三维四面体网络，大幅降低玻璃黏度与玻璃化转变温度。在随后的炉管或快速热退火（RTA）中，加热至 800–900 °C（氮气或水汽气氛）时，BPSG 软化并在表面张力驱动下发生黏性流动，填充窄沟槽并将多晶硅栅极上方的陡峭直角台阶圆滑为缓坡，避免后续溅射铝线在台阶处断裂；同时磷组分还能吸杂捕获可动钠离子（Na⁺），保护底层栅氧化层。",
+        "steps": [
+          "在完成多晶硅栅与源漏注入的晶圆上先沉积一层薄未掺杂 SiO₂ 或 Si₃N₄ 阻挡层（防止 B/P 向下扩散）",
+          "采用 APCVD、SACVD 或 PECVD 沉积 0.5–1.0 µm 厚的 BPSG 薄膜（B、P 各约 3–5 wt%）",
+          "在炉管（800–900 °C，20–30 min，N₂ 或湿氧）或 RTA（900–1000 °C，10–30 s）中执行高温回流退火",
+          "通过扫描电镜（SEM）断面检验台阶倾角圆滑度，随后进入接触孔光刻与刻蚀"
+        ],
+        "pros": [
+          "工艺简单可靠，无需额外昂贵平坦化设备即可有效圆滑陡峭栅极台阶并改善窄间隙填充",
+          "相比早期仅掺磷的 PSG（需 1000–1100 °C 回流），加硼将回流温度降低约 150–200 °C",
+          "磷元素可有效吸杂（gettering）可动碱金属离子，提升晶体管阈值电压稳定性",
+          "高温回流同步致密化介质薄膜，显著提升击穿电压与降低漏电流"
+        ],
+        "cons": [
+          "只能实现数十微米尺度的局部圆滑，无法消除大尺度芯片高低起伏（非全局平坦化）",
+          "800–900 °C 高温热预算高，会导致先进工艺超浅源漏结扩散展宽及硅化物退化",
+          "绝对不能用于铝或铜金属层之间的介质（IMD），因为铝在 660 °C 即熔化",
+          "硼磷掺杂浓度过高（>5–6 wt%）时吸湿性极强，暴露空气易析出硼酸/磷酸结晶缺陷（BPSG crystals）"
+        ],
+        "history": "1980–1982 年间，RCA 实验室的 Werner Kern 与 George Schnable 系统研发并推广了 BPSG 工艺，用以取代 1970 年代热预算过高的磷硅玻璃（PSG）回流。BPSG 回流在 1.5 µm 至 0.35 µm CMOS 及 DRAM 时代长期担任第一层金属前介质（PMD/ILD0）的主力平坦化技术。随着 1990 年代浅结热预算收紧及深紫外光刻对全局平坦度的硬性要求，化学机械抛光（CMP）最终取代 BPSG 回流成为主流，如今仅在传统成熟节点中保留。",
+        "applications": "主要用于 0.35 µm 以上成熟逻辑、高压模拟及早期 DRAM 工艺中的金属前介质层（PMD/ILD0）间隙填充与台阶圆滑。",
+        "params": "B 浓度 3–5 wt%、P 浓度 3–5 wt%，膜厚 0.5–1.0 µm，炉管回流 800–900 °C（20–30 min，N₂/水汽）或 RTA 900–1000 °C（10–30 s）。",
+        "tip": "流程顺序铁律：BPSG 回流只能安排在金属化之前（PMD 层），绝不能用于铝/铜布线之后；此外沉积 BPSG 后必须严格控湿并尽快回流，防止高硼磷玻璃吸潮长出导致接触孔失效率飙升的结晶颗粒。"
+      },
+      "en": {
+        "summary": "An early local planarization process in which boron- and phosphorus-doped silicon dioxide (BPSG) is annealed at 800–900 °C so the glass softens and flows to round sharp polysilicon gate steps before metallization.",
+        "principle": "Pure SiO₂ softens only above 1600 °C, far beyond transistor limits. By co-doping CVD silicon dioxide with ~3–5 wt% boron (as B₂O₃) and ~3–5 wt% phosphorus (as P₂O₅), the dopants disrupt the rigid Si–O–Si tetrahedral network, sharply reducing viscosity and the glass-transition temperature. When annealed at 800–900 °C in a furnace (in N₂ or steam) or briefly at 900–1000 °C by RTA, surface tension drives viscous flow that fills narrow gaps and rounds sharp polysilicon corners into gentle slopes for reliable metal step coverage. Meanwhile, phosphorus getters mobile Na⁺ alkali ions to protect gate oxides.",
+        "steps": [
+          "Deposit a thin undoped SiO₂ or Si₃N₄ barrier liner over gates and junctions to block B/P out-diffusion",
+          "Deposit 0.5–1.0 µm of BPSG (3–5 wt% B, 3–5 wt% P) via APCVD, SACVD, or PECVD",
+          "Anneal in a furnace at 800–900 °C for 20–30 min (N₂ or steam) or RTA at 900–1000 °C for 10–30 s to reflow",
+          "Verify smoothed step profiles and proceed to contact lithography and etching"
+        ],
+        "pros": [
+          "Simple, low-cost smoothing of sharp gate steps and gap-filling without dedicated planarization tools",
+          "Boron lowers reflow temperature by ~150–200 °C relative to earlier phosphorus-only PSG (1000–1100 °C)",
+          "Phosphorus actively getters mobile alkali ions, improving device reliability",
+          "Thermal reflow densifies the oxide, reducing pinhole defects and leakage"
+        ],
+        "cons": [
+          "Achieves only short-range local smoothing, not global chip-scale planarization",
+          "High 800–900 °C thermal budget broadens shallow junctions and can degrade NiSi/CoSi₂ silicides",
+          "Cannot be used between aluminum or copper interconnect layers (Al melts at 660 °C)",
+          "Over-doping (>5–6 wt% B/P) makes the glass hygroscopic, precipitating surface boric/phosphoric acid crystals"
+        ],
+        "history": "Developed and popularized around 1980–1982 by Werner Kern and George Schnable at RCA Laboratories, BPSG replaced high-temperature PSG reflow as shrinking junctions could no longer endure 1050 °C anneals. It served as the standard pre-metal dielectric (PMD) planarization method through the 0.5–0.35 µm generations before chemical-mechanical polishing (CMP) superseded it for global planarization and low thermal budgets.",
+        "applications": "Used as the pre-metal dielectric (PMD / ILD0) for local gap-fill and step smoothing in legacy ≥0.35 µm logic, analog/power ICs, and older DRAM processes.",
+        "params": "3–5 wt% B, 3–5 wt% P in SiO₂ (0.5–1.0 µm), furnace reflow 800–900 °C (20–30 min in N₂/steam) or RTA 900–1000 °C (10–30 s).",
+        "tip": "Process-flow rule: BPSG reflow can ONLY occur at the PMD level before any metal is deposited—never between Al or Cu layers—and wafers must be reflowed promptly in low humidity to avoid moisture-induced BPSG crystal defects."
+      }
+    },
+    "sog_etchback": {
+      "zh": {
+        "summary": "通过旋涂液态旋涂玻璃（SOG）填平金属线间隙、低温固化后再进行等速率等离子体回刻与覆盖氧化层沉积的低温层间介质局部平坦化工艺。",
+        "principle": "当集成电路进入多层铝互连时代，铝的熔点（660 °C）使 850 °C 的 BPSG 回流无法用于金属层间介质（IMD）。旋涂玻璃（SOG）工艺将溶于有机溶剂的硅酸盐或硅氧烷（如甲基倍半硅氧烷 MSQ、氢倍半硅氧烷 HSQ）液态前驱体旋涂在带起伏图形的晶圆上，离心力与表面张力使液膜在金属线之间的凹槽中沉积更厚而在金属线顶面更薄，从而在局部形成平滑表面。经 150–250 °C 分段烘烤挥发溶剂及 400–425 °C 氮气固化交联成 Si–O 网络后，若直接保留全部 SOG，其残留水分和碳氢基团会在后续通孔刻蚀时释气氧化金属插塞（即“毒化通孔”）。因此需执行整面反应离子回刻（etch-back），将 SOG 与底层 PECVD SiO₂ 的刻蚀选择比调至约 1:1，刚好刻掉金属线顶面的 SOG 而仅在凹槽中留作填料，最后再沉积一层致密的 PECVD SiO₂ 盖帽层。",
+        "steps": [
+          "在图形化金属线上方沉积一层共形 PECVD SiO₂ 作为隔离衬垫层",
+          "以 2000–4000 rpm 高速旋涂 200–500 nm 液态 SOG 填平金属间隙（必要时双次旋涂）",
+          "在热板上 150–250 °C 分段烘烤驱除溶剂，随后在 400–425 °C N₂ 炉管中固化 30–60 min",
+          "采用 CF₄/CHF₃/O₂ 等离子体（SOG:PECVD SiO₂ 选择比 ≈1:1）整面回刻，清除金属顶面的 SOG",
+          "沉积最终的致密 PECVD SiO₂ 覆盖层（cap oxide），随后进行通孔（Via）光刻"
+        ],
+        "pros": [
+          "全程最高固化温度约 400–425 °C，完全兼容铝互连后端（BEOL）热预算",
+          "液态旋涂的窄缝填充能力优异，能有效消除金属线间空洞（voids）",
+          "可利用传统旋涂机、烤炉与 RIE 机台完成，无需引入全新的研磨抛光系统",
+          "相比无平坦化工艺显著改善第二/三层金属的台阶覆盖率与光刻景深裕度"
+        ],
+        "cons": [
+          "仅具备数十微米范围的局部平坦化能力，无法消除大面积布线区与空白区之间的长程高度差",
+          "SOG 薄膜疏松且易吸潮，一旦通孔侧壁暴露 SOG 极易发生释气导致“毒化通孔”（poisoned via）",
+          "厚膜固化收缩应力大，易在沟槽边缘产生微裂纹（cracking）",
+          "工艺步骤繁琐（沉积-旋涂-烘烤-固化-回刻-再沉积），且回刻终点控制窗口窄"
+        ],
+        "history": "1980 年代中期，随着双层与三层铝互连在 1.2 µm 至 0.5 µm CMOS 中普及，工业界广泛采用 SOG 回刻作为低温层间介质平坦化方案。进入 1990 年代中后期，随着互连层数超过 4 层以及 248 nm 深紫外光刻景深缩小至亚微米级，无法实现全局平坦化的 SOG 回刻被化学机械抛光（CMP）全面取代；不过其衍生的旋涂介质（SOD，如全氢聚硅氮烷 PHPS）仍用于超窄 STI 浅沟槽填隙。",
+        "applications": "历史上用于 1.2–0.5 µm 节点多层铝互连的层间介质（IMD）平坦化；衍生旋涂介质技术现仍用于窄沟槽隔离（STI）与特殊 MEMS 表面平整。",
+        "params": "旋涂 2000–4000 rpm，厚度 200–500 nm，烘烤 150–250 °C，固化 400–425 °C（30–60 min N₂），回刻 RIE 选择比 ≈1:1（SOG:PECVD SiO₂）。",
+        "tip": "理解为什么必须“回刻（etch-back）”而不能直接用 SOG：如果通孔（Via）刚好打穿裸露的 SOG，金属沉积前升温时 SOG 释放的水汽与有机物会氧化通孔底部金属并使电阻暴增（毒化通孔），因此务必回刻清净金属顶面 SOG 并在金属沉积前充分高温除气（degas）。"
+      },
+      "en": {
+        "summary": "A low-temperature inter-metal dielectric planarization process that spin-coats liquid spin-on-glass (SOG) to fill metal gaps, cures it at ~400 °C, and etches it back in plasma before depositing a capping oxide.",
+        "principle": "Once multilevel aluminum interconnects emerged, Al's 660 °C melting point ruled out 850 °C BPSG reflow for inter-metal dielectrics (IMD). Spin-on-glass dispenses a liquid silicate or siloxane precursor (such as MSQ or HSQ) dissolved in solvent onto the wafer; centrifugal flow and surface tension fill narrow valleys thicker than ridge tops, yielding a locally smooth surface. After baking at 150–250 °C and curing at 400–425 °C in N₂ to form a cross-linked Si–O network, a blanket RIE etch-back—tuned to ~1:1 selectivity between SOG and the underlying PECVD SiO₂—removes SOG from above the metal lines while leaving it in the trenches. Removing SOG over metal tops prevents moisture and organic outgassing inside subsequent vias (known as poisoned vias), and a dense PECVD SiO₂ cap seals the surface.",
+        "steps": [
+          "Deposit a conformal PECVD SiO₂ base liner over patterned metal lines",
+          "Spin-coat 200–500 nm of liquid SOG at 2000–4000 rpm to fill inter-metal gaps",
+          "Multi-stage hotplate bake (150–250 °C) to drive off solvent, then cure at 400–425 °C in N₂ for 30–60 min",
+          "Execute blanket RIE etch-back (CF₄/CHF₃/O₂ at ~1:1 SOG:PECVD SiO₂ selectivity) to clear SOG off metal tops",
+          "Deposit a dense PECVD SiO₂ capping layer before via lithography"
+        ],
+        "pros": [
+          "400–425 °C maximum temperature is fully compatible with aluminum BEOL thermal budgets",
+          "Liquid spin-coating fills narrow inter-metal gaps without voids",
+          "Relies on conventional spin coaters, furnaces, and RIE tools rather than new polishing infrastructure",
+          "Improves upper-layer metal step coverage and lithography depth-of-focus margin locally"
+        ],
+        "cons": [
+          "Provides only short-range local planarization (~10–50 µm); long-range die topography persists",
+          "Hygroscopic SOG exposed inside via sidewalls causes outgassing and high-resistance 'poisoned vias'",
+          "Shrinkage stress during curing can crack thick SOG films",
+          "Multi-step sequence (deposit-coat-bake-cure-etchback-cap) has a tight etch-back endpoint window"
+        ],
+        "history": "Adopted in the mid-1980s across 1.2 µm to 0.5 µm CMOS generations to enable two- and three-level aluminum interconnects, SOG etch-back bridged the gap between BPSG reflow and CMP. As metal stacks grew beyond four layers and 248 nm DUV lithography demanded global flatness in the mid-1990s, CMP displaced SOG etch-back, though spin-on dielectrics (SOD) survived for high-aspect-ratio STI gap-fill.",
+        "applications": "Historically used for inter-metal dielectric (IMD) planarization in 1.2–0.5 µm multilevel aluminum ICs; spin-on dielectric descendants remain in use for narrow STI gap-fill.",
+        "params": "Spin 2000–4000 rpm, thickness 200–500 nm, bake 150–250 °C, cure 400–425 °C (30–60 min N₂), blanket RIE selectivity ~1:1 (SOG:PECVD SiO₂).",
+        "tip": "The whole reason for the 'etch-back' step is to prevent 'poisoned vias'—if a via intersects uncapped SOG, moisture outgassing during metal deposition oxidizes the plug and spikes via resistance, so always clear SOG from metal tops and run a thorough pre-metal degas bake."
+      }
+    },
+    "cmp": {
+      "zh": {
+        "summary": "利用化学研磨液软化表面薄膜并配合抛光垫与纳米磨粒机械去除高处材料，实现整片晶圆毫米至厘米级全局平坦化的核心制造工艺。",
+        "principle": "化学机械抛光（CMP）将晶圆器件面朝下装夹在带多区背压膜的旋转抛光头中，以可控压力紧压在旋转的聚氨酯抛光垫上，同时连续滴加含纳米磨粒的化学抛光液（slurry）。其核心在于“化学软化+机械磨除”的协同机制：对 SiO₂ 介质 CMP，碱性研磨液（KOH/NH₄OH，pH 10–11）水解削弱表面 Si–O 键，二氧化硅或氧化铈磨粒（20–150 nm）将其机械剥离；对铜（Cu）或钨（W）金属 CMP，双氧水（H₂O₂）将金属表面氧化为脆性氧化层，缓蚀剂（如苯并三唑 BTA）保护凹槽内部，而磨粒仅磨除凸起高点。材料去除速率遵循经典的普雷斯顿方程（Preston's equation）：RR = K_p · P · v（其中 P 为下压力，v 为晶圆与抛光垫的相对线速度）。由于凸起区域承受更高的局部接触压强，高点被优先磨平，从而实现跨越整个芯片乃至整片 300 mm 晶圆的全局平坦化。",
+        "steps": [
+          "使用金刚石修整盘（conditioner）对聚氨酯抛光垫表面微粗糙度进行在线修整",
+          "晶圆正面朝下装入多区气压抛光头，设定下压力（10–40 kPa）与转速并注入对应化学研磨液",
+          "通过涡流（金属膜）或光学反射（介质膜）在线终点检测系统监控主抛光与过抛光过程",
+          "执行低压力精抛（buffing）消除划伤并稳定表面粗糙度",
+          "立即转入集成的后清洗模块，以 PVA 海绵滚刷与兆声波配合稀氨水/柠檬酸彻底洗净残留磨粒并干燥"
+        ],
+        "pros": [
+          "唯一能在毫米至整片晶圆尺度实现亚 100 nm 级真正全局平坦化的工艺",
+          "室温操作，完全无热预算限制，广泛适用于前端 STI、钨插塞与后端十余层铜互连",
+          "使铜大马士革（Damascene）镶嵌布线成为可能，绕开了铜难以干法 RIE 刻蚀的难题",
+          "大幅拓展深紫外（DUV）与极紫外（EUV）光刻的焦深（DoF）工艺窗口"
+        ],
+        "cons": [
+          "存在图形密度依赖缺陷：宽金属线易被过度掏凹形成“碟形凹陷”（dishing），密集介质区易被过度磨薄形成“侵蚀”（erosion）",
+          "属于“脏工艺”，大颗粒磨粒或结块极易产生微划伤（micro-scratches）导致金属线断路或短路",
+          "抛光液、聚氨酯抛光垫与金刚石修整盘消耗量大，单步拥有成本（CoO）高",
+          "研磨废液含重金属铜与纳米颗粒，环保与废水回收处理要求极高"
+        ],
+        "history": "1980 年代末，IBM（East Fishkill 与 Yorktown 实验室的 Klaus Beyer、Walter Patrick 等团队）创造性地将光学玻璃抛光技术引入半导体晶圆平坦化，并于 1989–1991 年间率先在 4 Mb/16 Mb DRAM 和多层逻辑芯片量产中投入使用。CMP 彻底淘汰了无法全局平坦化的 SOG 回刻与 BPSG 回流，是 0.35 µm 以下深紫外光刻、浅沟槽隔离（STI）、钨通孔插塞以及 IBM 1997 年铜双大马士革互连得以诞生的决定性基石；如今一片先进逻辑晶圆全程需经历 20–40 次以上 CMP 步骤。",
+        "applications": "贯穿前后道全流程，包括浅沟槽隔离（STI）、金属前介质（PMD）、替换金属栅（RMG）、钨接触插塞以及所有铜双大马士革互连层的平坦化与去多余金属。",
+        "params": "下压力 10–40 kPa（1.5–6 psi），转速 30–100 rpm，氧化硅液 pH 10–11（SiO₂/CeO₂），铜/钨液 pH 2–6（H₂O₂+磨粒），去除速率 100–500 nm/min，片内非均匀性 <3%。",
+        "tip": "CMP 极度依赖版图图形密度——芯片设计阶段（DFM）必须在空白区域插入哑元金属/氧化层（dummy fill）以减轻碟形凹陷与侵蚀；此外 CMP 抛完后晶圆绝对不能干置等待，必须在湿态下立刻送入 PVA 滚刷后清洗，否则干涸的二氧化硅磨粒会与晶圆表面发生化学键合而再也洗不掉。"
+      },
+      "en": {
+        "summary": "A global planarization process that combines chemically reactive slurries with mechanical abrasion from a rotating pad and nanoscale particles to flatten wafer topography across entire 300 mm wafers.",
+        "principle": "In CMP, the wafer is held face-down in a rotating multi-zone carrier head and pressed against a rotating polyurethane polishing pad while a colloidal slurry flows across the interface. Chemical agents soften or oxidize the target surface—alkaline KOH/NH₄OH (pH 10–11) hydrolyzes SiO₂ bonds, while H₂O₂ and corrosion inhibitors like BTA selectively oxidize and passivate copper—allowing 20–150 nm silica, ceria, or alumina abrasives to shear away only the chemically weakened high spots. Removal rate follows Preston's equation, RR = K_p · P · v (downforce pressure times relative velocity). Because elevated features sustain higher local contact pressure, they polish faster than recessed regions, achieving millimeter-to-wafer-scale global flatness.",
+        "steps": [
+          "Condition the polyurethane pad surface continuously or ex situ with a diamond disk to maintain micro-asperities",
+          "Load the wafer face-down in a multi-zone carrier, apply 10–40 kPa downforce, and dispense slurry onto the rotating platen",
+          "Polish to endpoint using in situ eddy-current (metal) or optical interferometry (dielectric) sensors",
+          "Perform a low-pressure buffing step to remove micro-scratches and polish residues",
+          "Transfer wet immediately to integrated post-CMP PVA brush scrubbing and megasonic cleaning, then dry"
+        ],
+        "pros": [
+          "Only technology capable of true global planarization (<100 nm range) across full 300 mm wafers",
+          "Operates near room temperature with zero thermal budget impact across FEOL and BEOL",
+          "Enables copper dual-damascene interconnects, bypassing copper's lack of volatile RIE etchants",
+          "Essential for keeping sub-micron DUV and EUV lithography within shallow depth-of-focus limits"
+        ],
+        "cons": [
+          "Pattern-density effects cause dishing (scooping of wide metal lines) and erosion (thinning of dense dielectric arrays)",
+          "Agglomerated abrasive particles can inflict killer micro-scratches causing opens or shorts",
+          "High cost of ownership driven by slurry, polishing pad, and diamond conditioner consumables",
+          "Slurry wastewater containing copper ions and nanoparticles requires intensive abatement"
+        ],
+        "history": "Adapted from optical glass polishing by IBM researchers (Klaus Beyer, Walter Patrick, and colleagues at East Fishkill and Yorktown) in the late 1980s, CMP entered high-volume production around 1989–1991 for 4 Mb/16 Mb DRAM and multilevel logic. It displaced SOG etch-back and BPSG reflow, unlocked shallow trench isolation (STI), tungsten plugs, and IBM's 1997 copper dual-damascene architecture; leading-edge logic wafers today undergo 20–40+ CMP steps.",
+        "applications": "Used throughout modern fabs for shallow trench isolation (STI), pre-metal dielectrics, replacement metal gates (RMG), tungsten contact plugs, and every copper dual-damascene interconnect level.",
+        "params": "Downforce 10–40 kPa (1.5–6 psi), platen/carrier 30–100 rpm, slurry pH 10–11 (oxide, SiO₂/CeO₂) or pH 2–6 (Cu/W, H₂O₂ + abrasives), removal rate 100–500 nm/min, WIWNU <3%.",
+        "tip": "Because CMP suffers from pattern-density-dependent dishing and erosion, designers must insert dummy metal/oxide fill before tape-out; in the fab, never let a polished wafer dry before post-CMP PVA brush cleaning, or dried silica slurry particles will bond permanently to the surface."
+      }
+    },
+    "salicide": {
+      "zh": {
+        "summary": "无需额外光刻掩膜，利用溅射金属（Ti、Co 或 Ni）与暴露的硅源漏及多晶硅栅极选择性固相反应生成低阻金属硅化物，以大幅降低寄生串联与接触电阻的工艺。",
+        "principle": "自对准硅化物（Salicide，Self-Aligned Silicide）在晶体管栅极绝缘侧墙（SiO₂/Si₃N₄ spacer）成形后进行：先用稀 HF 彻底去除暴露硅表面的自然氧化层，再用物理气相沉积（PVD）整面溅射一层 10–50 nm 厚的难熔或过渡金属（Ti、Co 或 Ni）。在第一次快速热退火（RTA1）中，金属仅在直接接触硅（源/漏与多晶硅栅）的区域发生固相反应生成金属硅化物，而覆盖在绝缘侧墙与场氧化层上的金属不发生反应。随后采用高选择比湿法刻蚀液（如针对 Ti 的 SC1 氨水/双氧水，或针对 Co/Ni 的硫酸/双氧水 SPM）将侧墙上未反应的纯金属彻底剥离，防止栅极与源漏发生桥连短路。对于 Ti 与 Co 体系，还需进行更高温度的第二次退火（RTA2），使高阻亚稳相转变为低阻最终相（C49-TiSi₂ → C54-TiSi₂，800–850 °C；CoSi → CoSi₂，750–800 °C）；而 Ni 体系一步低温退火（400–500 °C）即可直接生成低阻单硅化镍（NiSi），且耗硅量比 CoSi₂ 减少近一半。",
+        "steps": [
+          "形成栅极绝缘侧墙（spacer）后，用稀释 HF（或干法 Siconi）彻底清除硅表面自然氧化层",
+          "立刻真空传送至 PVD 腔室，整面溅射沉积 10–50 nm 金属薄膜（Ti、Co 或 Ni/NiPt，常加 TiN 盖帽防氧化）",
+          "执行第一次快速热退火（RTA1：Ti ~650 °C / Co ~500–550 °C / Ni ~300–450 °C），在硅接触区自对准生成硅化物",
+          "采用选择性湿法刻蚀剥离绝缘侧墙与隔离区上未反应的金属及盖帽层",
+          "对 Ti/Co（及部分 Ni 工艺）执行第二次退火（RTA2），完成低阻晶相转变（最终方阻 2–5 Ω/□）"
+        ],
+        "pros": [
+          "完全自对准成形，无需额外光刻掩膜即可同步降低多晶硅栅极与源/漏扩散区电阻",
+          "将方块电阻从重掺杂硅的 20–100 Ω/□ 骤降至 2–5 Ω/□（电阻率仅 14–20 µΩ·cm），显著减小 RC 延迟",
+          "硅化物与硅之间形成洁净的埋入式界面，接触电阻低且热电稳定性优于纯金属直接接触",
+          "材料体系可随节点演进（TiSi₂ → CoSi₂ → NiSi），持续适配窄线宽与超浅结微缩"
+        ],
+        "cons": [
+          "硅化反应消耗底层硅（CoSi₂ 耗硅约为 Co 厚的 3.6 倍，NiSi 约 1.8 倍），过厚易穿透超浅源漏结导致漏电",
+          "TiSi₂ 在线宽 <0.25 µm 时受“窄线效应”困扰，难以从高阻 C49 相转变为低阻 C54 相",
+          "NiSi 热稳定性较差，若后续工艺温度超过 600–650 °C 易发生团聚断链或转变为高阻 NiSi₂",
+          "若侧墙存在缺陷或金属硅原子在退火中沿侧墙爬升，易造成栅极与源/漏桥连短路（bridging）"
+        ],
+        "history": "1982–1985 年间，德州仪器（C. K. Lau 等）与 IBM（C. Y. Ting、C. M. Osburn 等）率先发明并量产了基于 TiSi₂ 的 Salicide 工艺，解决了 1 µm 以下多晶硅栅极电阻飙升的瓶颈。随着特征尺寸微缩，工业界依次经历了三大材料代际演进：0.8–0.25 µm 采用 TiSi₂；0.18–0.09 µm 切换至无窄线效应的 CoSi₂；65 nm 及以下全面转向低温低耗硅的 NiSi（常掺 5–10% Pt 提高热稳定性）。在现代高介电常数金属栅（HKMG）与 FinFET/GAA 器件中，栅极已改用纯金属，硅化工艺则演进为仅在接触孔底部进行的局域接触硅化（contact silicidation）。",
+        "applications": "广泛用于 0.8 µm 至 28 nm 平面 CMOS 晶体管的栅极与源/漏低阻化，以及先进 FinFET/GAA 器件的源漏接触孔底部欧姆接触成形。",
+        "params": "Ti（RTA1 650 °C / RTA2 800–850 °C → C54-TiSi₂）、Co（RTA1 500–550 °C / RTA2 750–800 °C → CoSi₂）、Ni（RTA 400–500 °C → NiSi）；电阻率 14–20 µΩ·cm，方阻 2–5 Ω/□。",
+        "tip": "沉积金属前必须进行严格的 HF 去自然氧化层并尽快进真空腔——哪怕 1 nm 残余 SiO₂ 都会阻断硅化反应；此外若流程采用 NiSi，其后所有工艺（如 PMD 沉积与退火）温度必须严格控制在 500–550 °C 以下，否则 NiSi 会团聚或相变为高阻 NiSi₂。"
+      },
+      "en": {
+        "summary": "A maskless process that reacts sputtered metal (Ti, Co, or Ni) selectively with exposed silicon source/drain and polysilicon gate regions to form low-resistivity metal silicides and slash parasitic resistance.",
+        "principle": "Self-aligned silicide (Salicide) is performed right after gate sidewall spacers (SiO₂/Si₃N₄) are formed. Following a strict DHF native-oxide strip, a 10–50 nm film of Ti, Co, or Ni is blanket-sputtered by PVD. A first rapid thermal anneal (RTA1) drives a solid-state reaction only where metal touches silicon, while metal over oxide/nitride spacers remains unreacted. A selective wet etch (such as SC1 for Ti, or SPM/HCl mixtures for Co and Ni) strips the unreacted metal from the spacers so gate and source/drain cannot short. For Ti and Co, a higher-temperature RTA2 transforms the initial high-resistivity phase into the low-resistivity phase (C49→C54 TiSi₂ at 800–850 °C; CoSi→CoSi₂ at 750–800 °C), whereas Ni forms low-resistivity NiSi directly at 400–500 °C while consuming roughly half as much silicon as CoSi₂.",
+        "steps": [
+          "After gate spacer formation, strip native oxide from exposed Si via DHF or dry chemical clean",
+          "Transfer promptly to PVD and blanket-sputter 10–50 nm of Ti, Co, or Ni(Pt) (often with a TiN capping layer)",
+          "Run RTA1 (Ti ~650 °C, Co 500–550 °C, Ni 300–450 °C) to form silicide selectively on exposed silicon",
+          "Strip unreacted metal and capping layer over spacers using a selective wet chemical etch",
+          "Execute RTA2 for Ti/Co (or final anneal for Ni) to achieve the low-resistivity phase (sheet resistance 2–5 Ω/□)"
+        ],
+        "pros": [
+          "Self-aligned formation requires no additional lithography mask to lower gate and S/D resistance simultaneously",
+          "Drops sheet resistance from 20–100 Ω/□ in doped Si to 2–5 Ω/□ (14–20 µΩ·cm resistivity), cutting RC delay",
+          "Creates a clean, buried silicide-silicon interface with low, reproducible ohmic contact resistance",
+          "Material roadmap (TiSi₂ → CoSi₂ → NiSi) scaled cleanly alongside narrowing gates and shallower junctions"
+        ],
+        "cons": [
+          "Silicon consumption (~3.6 nm Si per nm Co; ~1.8 nm Si per nm Ni) risks penetrating ultra-shallow junctions",
+          "TiSi₂ suffers from the narrow-line effect below ~0.25 µm, impeding transformation from C49 to low-resistance C54",
+          "NiSi has limited thermal stability—downstream exposure above ~600–650 °C causes agglomeration or high-resistance NiSi₂ formation",
+          "Lateral silicon out-diffusion along defective spacers can bridge and short gate to source/drain"
+        ],
+        "history": "Introduced around 1982–1985 by Texas Instruments (C. K. Lau et al.) and IBM (C. Y. Ting, C. M. Osburn et al.) using TiSi₂, Salicide solved escalating polysilicon resistance below 1 µm. Scaling drove two major transitions: CoSi₂ replaced TiSi₂ at 0.18–0.09 µm to overcome the narrow-line effect, and NiSi (typically alloyed with 5–10% Pt) replaced CoSi₂ at ≤65 nm for lower thermal budget and reduced silicon consumption. In modern HKMG FinFET/GAA flows, gates are already metal, so silicidation is localized inside source/drain contact trenches.",
+        "applications": "Standard for reducing gate and source/drain resistance across 0.8 µm–28 nm planar CMOS, and evolved into contact-trench silicidation for low-resistance ohmic contacts in FinFET and GAA transistors.",
+        "params": "Ti (RTA1 650 °C / RTA2 800–850 °C → C54-TiSi₂), Co (RTA1 500–550 °C / RTA2 750–800 °C → CoSi₂), Ni (RTA 400–500 °C → NiSi); resistivity 14–20 µΩ·cm, R_s 2–5 Ω/□.",
+        "tip": "Always perform an HF native-oxide pre-clean immediately before metal PVD—even 1 nm of interfacial SiO₂ blocks silicidation—and keep all downstream processes below ~550 °C when using NiSi to avoid agglomeration or transformation into higher-resistivity NiSi₂."
+      }
+    },
+    "sintering": {
+      "zh": {
+        "summary": "在金属化完成后于 400–450 °C 的氢氮合成气（Forming Gas）中进行低温退火，以形成低阻欧姆接触并利用氢原子钝化 Si/SiO₂ 界面悬挂键的关键收尾工艺。",
+        "principle": "合金化烧结（又称合成气退火，FGA）通常在常压炉管中通入不易燃爆的氢氮混合气（典型配比为 95% N₂ + 5% H₂，H₂ 浓度 4–10%），于 380–450 °C 保温 20–40 分钟。该工艺同时实现两项至关重要的物理化学作用：第一，对铝-硅（Al/Si）接触而言，铝在约 400 °C 下可化学还原接触界面残留的 1–2 nm 自然氧化硅（4Al + 3SiO₂ → 2Al₂O₃ + 3Si），并与硅发生轻微互扩散形成低电阻、高粘附力的欧姆接触；第二，氢气分子在金属表面催化解离或热解产生的活性氢原子（H）能够穿透多层介质扩散至最底层的 Si/SiO₂ 栅氧化层界面，与带电硅悬挂键（P_b 中心）结合生成电中性 ≡Si–H 键，从而将界面态密度 D_it 从约 10¹² cm⁻²·eV⁻¹ 骤降两个数量级至 10¹⁰ cm⁻²·eV⁻¹，显著改善晶体管亚阈值摆幅、迁移率与低频噪声。",
+        "steps": [
+          "完成铝或铜金属布线图形化（通常安排在致密氮化硅最终钝化层沉积之前）",
+          "将晶圆装入常压扩散/退火炉管，先以高纯氮气充分吹扫排净氧气以防金属氧化",
+          "通入 95% N₂ / 5% H₂ 合成气，升温至 400–450 °C（铜/低 k 工艺常控制在 380–420 °C）",
+          "恒温退火 20–40 分钟，完成接触界面合金化与氢原子向 Si/SiO₂ 界面的充分扩散钝化",
+          "在保护气氛下缓慢降温至 200 °C 以下出炉，随后进行电性参数测试（WAT）"
+        ],
+        "pros": [
+          "一步低温退火即可将 Si/SiO₂ 界面态密度降低约两个数量级，大幅恢复等离子体刻蚀与沉积引入的电学损伤",
+          "有效消除 Al/Si 接触界面的残留自然氧化层，确保稳定且低阻的欧姆接触",
+          "常压炉管批量处理成本极低，5% H₂/N₂ 混合气低于爆炸下限且安全易控",
+          "从 1960 年代至今跨越铝互连与铜/HKMG 时代，始终是芯片量产的必备良率提升步骤"
+        ],
+        "cons": [
+          "若在纯铝直触浅硅结结构中温度过高（接近 Al–Si 共晶点 577 °C），硅溶入铝会导致“铝穿刺结”（junction spiking）短路",
+          "升温与冷却过程中铝与硅热膨胀系数失配易在金属线表面挤出小丘（hillocks），增加层间短路风险",
+          "致密氮化硅（Si₃N₄）钝化层几乎完全阻挡氢原子扩散，若工艺顺序放错将导致氢钝化失效",
+          "过长的退火时间或过高温度会破坏现代超低 k 介质机械强度及 NiSi 硅化物稳定性"
+        ],
+        "history": "1965 年，IBM 的 Pieter Balk 与仙童半导体的 Bruce Deal 团队先后系统揭示了铝电极下低温氢退火消除 Si–SiO₂ 界面态的物理机制，合成气烧结随即成为 MOS 集成电路标准工艺。1970 年代为解决纯铝烧结引发的“结穿刺”缺陷，产线先后引入 Al–1%Si 合金与 Ti/TiN 阻挡层；即便在当今的铜互连与 3 nm FinFET/GAA 晶圆厂中，后端形成后的合成气退火（FGA）依然是钝化界面缺陷不可或缺的最终热处理步骤。",
+        "applications": "几乎适用于所有硅基集成电路（CMOS 逻辑、存储器、模拟与功率器件），作为金属化结束后的接触合金化及栅氧化层界面氢钝化标准工艺。",
+        "params": "95% N₂ + 5% H₂ 合成气，400–450 °C（铜/低 k 工艺 380–420 °C），20–40 min，常压（101 kPa），界面态密度 D_it 降至 ~10¹⁰ cm⁻²·eV⁻¹。",
+        "tip": "烧结必须放在金属布线之后，且温度绝对不能超过铝-硅共晶点（577 °C，实际严控在 ≤450 °C）；此外由于 Si₃N₄ 钝化膜阻挡 H₂ 渗透，合成气退火一般应在最终氮化硅钝化之前执行（或改用富含氢的 PECVD SiNₓ 膜作为后续退火的内部氢源）。"
+      },
+      "en": {
+        "summary": "A low-temperature post-metallization anneal (400–450 °C) in N₂/H₂ forming gas that establishes low-resistance ohmic contacts and passivates Si/SiO₂ interface dangling bonds with hydrogen.",
+        "principle": "Contact sintering—commonly called forming-gas anneal (FGA)—heats wafers at 380–450 °C for 20–40 minutes at atmospheric pressure in a non-explosive mixture of 4–10% H₂ in N₂ (typically 95% N₂ / 5% H₂). It serves two essential functions simultaneously. First, at Al–Si contacts, aluminum chemically reduces residual 1–2 nm native SiO₂ (4Al + 3SiO₂ → 2Al₂O₃ + 3Si) and interdiffuses slightly to create a stable, low-resistance ohmic contact. Second, atomic hydrogen generated at metal surfaces or dissociated from H₂ diffuses down to the Si/SiO₂ gate-oxide interface and bonds to electrically active silicon dangling bonds (P_b centers, ≡Si• + H → ≡Si–H), cutting interface trap density D_it from ~10¹² down to ~10¹⁰ cm⁻²·eV⁻¹ and recovering plasma-induced threshold and mobility degradation.",
+        "steps": [
+          "Complete metal interconnect patterning (typically prior to final dense Si₃N₄ passivation deposition)",
+          "Load wafers into an atmospheric furnace tube and purge thoroughly with pure N₂ to remove oxygen",
+          "Introduce 95% N₂ / 5% H₂ forming gas and ramp to 400–450 °C (380–420 °C for Cu/low-k BEOL)",
+          "Soak for 20–40 minutes to alloy contacts and diffuse hydrogen to the Si/SiO₂ interface",
+          "Cool below 200 °C under inert gas before unloading for wafer acceptance testing (WAT)"
+        ],
+        "pros": [
+          "Reduces Si/SiO₂ interface trap density by roughly two orders of magnitude, healing plasma process damage",
+          "Reduces residual native oxide at Al–Si contacts for low, consistent contact resistance",
+          "Inexpensive atmospheric batch furnace process using a safe, non-flammable 5% H₂/N₂ gas mix",
+          "Remains an indispensable yield-enabling final anneal from 1960s Al MOS to modern Cu/HKMG fabs"
+        ],
+        "cons": [
+          "Overheating pure Al on shallow Si junctions (approaching the 577 °C Al–Si eutectic) causes junction spiking shorts",
+          "Thermal-expansion mismatch during annealing can extrude aluminum hillocks, risking inter-layer shorts",
+          "Dense Si₃N₄ passivation layers block H₂ diffusion, rendering FGA ineffective if sequenced incorrectly",
+          "Excessive temperature or duration can degrade ultra-low-k dielectrics or agglomerate NiSi contacts"
+        ],
+        "history": "Following Pieter Balk's 1965 demonstration at IBM that hydrogen annealing beneath aluminum eliminated Si–SiO₂ interface states—and Bruce Deal's foundational surface-state studies at Fairchild—forming-gas sintering became universal in MOS manufacturing. To prevent junction spiking during sintering in the 1970s, fabs adopted Al–1%Si alloys and later Ti/TiN barrier metals; even in today's copper/HKMG FinFET and GAA fabs, FGA remains a mandatory final BEOL passivation step.",
+        "applications": "Used across virtually all silicon ICs (logic, memory, analog, and power devices) as the final post-metallization contact sinter and Si/SiO₂ interface hydrogen passivation anneal.",
+        "params": "95% N₂ + 5% H₂ forming gas, 400–450 °C (380–420 °C for Cu/low-k), 20–40 min, atmospheric pressure (101 kPa), D_it reduced to ~10¹⁰ cm⁻²·eV⁻¹.",
+        "tip": "Always run sintering AFTER metal patterning and strictly below the 577 °C Al–Si eutectic (practically ≤450 °C) to prevent melting or junction spiking; because Si₃N₄ blocks H₂ diffusion, schedule forming-gas anneal before final nitride passivation—or rely on H-rich PECVD SiNₓ as an internal hydrogen source."
+      }
+    }
+  },
+  "cat": {
+    "etch": {
+      "zh": "刻蚀是将光刻胶或硬掩膜上的平面图形永久转移到下方介质、半导体或金属薄膜中的减材工艺，通过化学溶解或物理离子轰击选择性地去除暴露区域材料。过去七十年间，刻蚀技术从早期的湿法各向同性酸槽（BOE/HF）与桶式等离子体，演进到具备定向垂直剖面控制能力的反应离子刻蚀（RIE）、高密度电感耦合等离子体（ICP）与 Bosch 深硅刻蚀，直至如今可按单个原子层精密剥离的原子层刻蚀（ALE）。评价任何刻蚀工艺的核心指标始终围绕四大维度：刻蚀速率、对掩膜与底层的选择比、各向异性（侧壁剖面控制）以及全片均匀性。",
+      "en": "Etching is the subtractive pattern-transfer step that permanently copies features from a photoresist or hard mask into an underlying dielectric, semiconductor, or metal film by selectively removing exposed material. Over seven decades, it evolved from isotropic liquid baths (BOE/HF) and barrel plasmas to directional ion-assisted techniques—RIE, high-density ICP, and Bosch DRIE—and finally to self-limiting atomic layer etching (ALE) with sub-nanometer precision. Every etch process is engineered around four fundamental metrics: etch rate, selectivity to mask and underlayer, anisotropy (profile control), and wafer-wide uniformity."
+    },
+    "planar": {
+      "zh": "平坦化用于消除多层晶体管与金属布线堆叠过程中不断累积的芯片表面高低起伏，使晶圆表面恢复平整，从而保证后续高数值孔径光刻始终处于极窄的焦深（DoF）窗口内，并防止上层金属线在陡峭台阶处断裂。该领域先后经历了高温局部软化的 BPSG 回流、适用于早期多层铝互连的低温旋涂玻璃（SOG）回刻，最终发展出能在整片 300 mm 晶圆上实现亚 100 nm 级全局平整的化学机械抛光（CMP）。没有全局平坦化，现代深紫外/极紫外光刻以及超过十层的铜大马士革互连网络在物理上都无法实现。",
+      "en": "Planarization smooths the stepped surface topography accumulated by stacked transistors and interconnect lines so subsequent lithography stays within its narrow depth of focus (DoF) and overlying metal films do not break over steep steps. The discipline progressed from high-temperature local BPSG reflow and low-temperature spin-on-glass (SOG) etch-back to chemical-mechanical polishing (CMP), which achieves sub-100 nm global flatness across full 300 mm wafers. Without global planarization, modern DUV/EUV lithography and 10+ layer copper damascene interconnect stacks would be physically impossible."
+    },
+    "metal": {
+      "zh": "金属化负责在数以百亿计的晶体管端口上建立低电阻欧姆接触，并构建多层次互连布线网络，将电源、时钟与数据信号高速且可靠地路由至芯片各处。自 1960 年代的单层溅射铝膜与合成气接触烧结起步，金属化工艺逐步扩展出自对准金属硅化物（Salicide）、难熔金属扩散阻挡层、钨接触插塞以及电镀铜双大马士革互连体系。在先进纳米工艺中，互连线的 RC 信号延迟、接触电阻以及抗电迁移可靠性已成为与晶体管微缩同等关键的性能决定因素。",
+      "en": "Metallization forms low-resistance electrical contacts to billions of transistor terminals and builds the multi-level interconnect network that distributes power, clocks, and signals across the chip. Growing from single-layer sputtered aluminum and forming-gas contact sintering in the 1960s, it expanded to incorporate self-aligned silicides (Salicide), refractory diffusion barriers, tungsten contact plugs, and electroplated copper dual-damascene wiring. At advanced nodes, controlling contact resistance, interconnect RC delay, and electromigration reliability is just as decisive for chip performance as transistor scaling itself."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+You are the technical writer of "FabPath / 芯路", a bilingual teaching web app about semiconductor manufacturing processes from 1947 to today (audience: undergraduate students and engineers new to fabs). Write accurate, textbook-quality, concrete content (real temperatures, pressures, chemistries, wavelengths, resolutions, thicknesses, named inventors/companies/years). No marketing fluff. Chinese must be natural professional Simplified Chinese (use standard 中文 terms used in Chinese textbooks such as 《微电子制造科学原理与工程技术》, with English abbreviations in parentheses where customary). English must be natural technical English. The two languages carry the same facts but each reads natively (not word-for-word).
+
+Write entries for these processes:
+- id: locos | 局部氧化隔离 (LOCOS) / LOCOS Isolation | ~1970 | macro module (contains its own patterning sub-steps)
+- id: sti | 浅沟槽隔离 (STI) / Shallow Trench Isolation | ~1996 | macro module (contains its own patterning sub-steps)
+- id: poly_gate | 自对准多晶硅栅 / Self-Aligned Poly-Si Gate | ~1968 | macro module (contains its own patterning sub-steps)
+- id: ldd_spacer | LDD 与侧墙 / LDD & Sidewall Spacer | ~1980 | macro module (contains its own patterning sub-steps)
+- id: strained_sige | 应变硅：SiGe 源漏 / Strained Si: Embedded SiGe S/D | ~2003 | macro module (contains its own patterning sub-steps)
+- id: hkmg_rmg | 高k金属栅（后栅/替代栅） / High-k / Metal Gate (Gate-Last) | ~2007 | macro module (contains its own patterning sub-steps)
+- id: finfet | FinFET 鳍形成 / FinFET Fin Formation | ~2011 | macro module (contains its own patterning sub-steps)
+- id: gaa_nanosheet | GAA 纳米片环栅 / GAA Nanosheet | ~2022 | macro module (contains its own patterning sub-steps)
+- id: damascene | 铜双大马士革互连 / Copper Dual Damascene | ~1997 | macro module (contains its own patterning sub-steps)
+- id: backside_power | 背面供电 (BSPDN) / Backside Power Delivery | ~2025 | macro module (contains its own patterning sub-steps)
+
+And one-paragraph (2-3 sentences) introductions for these categories:
+- module: 器件模块 / Device Modules
+
+OUTPUT: ONLY one JSON object, no markdown fences, no commentary, exactly this shape:
+{"proc":{"<id>":{"zh":{ENTRY},"en":{ENTRY}}, ...}, "cat":{"<catid>":{"zh":"...","en":"..."}}}
+where ENTRY = {"summary": one sentence, "principle": 3-5 sentences on the physics/chemistry, "steps": [3-6 short strings, the key sub-steps in order], "pros": [3-5 short strings], "cons": [3-5 short strings], "history": 2-3 sentences (who, when, why it mattered, what replaced it / what it replaced), "applications": 1-2 sentences, "params": typical process parameters in one line, "tip": one learning tip or common misconception, especially about what must come before/after this step in a process flow}.
+Every id listed must be present. Use straight double quotes for JSON, escape inner quotes. Use Unicode subscripts/°C/µm as needed.

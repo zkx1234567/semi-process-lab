@@ -1,0 +1,1 @@
+Created [README.md](file:///E:/Claude/semi-process-lab/README.md) and [README.en.md](file:///E:/Claude/semi-process-lab/README.en.md) following all specifications in [agy-readme-prompt.txt](file:///E:/Claude/semi-process-lab/docs/briefs/agy-readme-prompt.txt).

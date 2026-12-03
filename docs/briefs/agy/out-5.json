@@ -1,0 +1,532 @@
+{
+  "proc": {
+    "locos": {
+      "zh": {
+        "summary": "局部氧化隔离（LOCOS）利用氮化硅掩膜阻挡氧气扩散，在硅片非有源区选择性生长厚场氧化层以实现器件间的电学隔离。",
+        "principle": "在热氧化过程中，化学气相沉积（LPCVD）生长的氮化硅（Si₃N₄）对氧气和水蒸气的扩散系数极低，因此被图形化后可保护下方的硅有源区不被氧化。暴露区域的硅在 950–1100 °C 湿法热氧化下生成 300–600 nm 厚的场氧化层（SiO₂），消耗约 44% 氧化层厚度的硅并形成半嵌入式隔离结构。由于 Si₃N₄ 具有高达约 1 GPa 的本征拉应力，直接淀积在硅表面会引发晶格位错，必须先在其下生长一层 10–30 nm 的热氧化垫氧化层（Pad Oxide）作为应力缓冲。然而，垫氧化层也为氧化剂提供了横向扩散通道，导致场氧化层沿掩膜边缘向有源区楔入，形成标志性的“鸟嘴”（Bird's Beak）形貌。",
+        "steps": [
+          "热生长 10–30 nm 垫氧化层（SiO₂）以缓解应力",
+          "LPCVD 淀积 100–200 nm 氮化硅（Si₃N₄）阻挡层",
+          "光刻并干法刻蚀 Si₃N₄ 以定义有源区图形（常伴随沟道截止注入）",
+          "950–1100 °C 湿法热氧化生长 300–600 nm 厚场氧化层",
+          "用 160–180 °C 热磷酸（H₃PO₄）去除 Si₃N₄，再用稀 HF 剥离垫氧化层"
+        ],
+        "pros": [
+          "工艺流程简单、设备成本低，无需化学机械平坦化（CMP）",
+          "半嵌入式场氧化层较早期全表面氧化刻蚀台阶更平缓，改善金属跨步覆盖",
+          "热生长 SiO₂/Si 界面态密度低，电学可靠性好"
+        ],
+        "cons": [
+          "鸟嘴效应导致每侧 0.3–0.8 µm 的有源区宽度损失，严重制约特征尺寸微缩",
+          "表面仍存在明显高低起伏，难以满足深紫外光刻的浅景深要求",
+          "沟道截止注入的硼（B）在高温场氧化中易向 SiO₂ 分凝并横向扩散，引起窄沟道效应"
+        ],
+        "history": "LOCOS 由荷兰飞利浦实验室的 Else Kooi 与 J. A. Appels 于 1969–1970 年发明，取代了早期台阶陡峭、金属易断线的全表面厚场氧刻蚀隔离方案。它支撑了从 10 µm 到 0.35 µm 长达二十余年的 MOS/CMOS 工艺演进，最终在 1996 年左右的 0.25 µm 节点因鸟嘴侵占面积过大而被浅沟槽隔离（STI）取代。",
+        "applications": "曾广泛用于 0.35 µm 及以上逻辑与存储芯片，如今仍保留在对密度要求不高、追求低成本的功率器件、BCD 工艺和部分模拟芯片中。",
+        "params": "垫氧化层 10–30 nm | LPCVD Si₃N₄ 100–200 nm（750–800 °C） | 湿法场氧化 950–1100 °C、300–600 nm | 鸟嘴侵入 0.3–0.8 µm/侧 | 热 H₃PO₄ 去氮化硅 160–180 °C",
+        "tip": "LOCOS 位于前道工艺（FEOL）最前端、栅氧化与晶体管制造之前；常见误区是以为去掉垫氧化层就能消除鸟嘴，实际上省略垫氧化层会让 Si₃N₄ 的高应力直接压出硅衬底滑移位错，导致器件漏电失效。"
+      },
+      "en": {
+        "summary": "LOCOS (Local Oxidation of Silicon) uses a patterned silicon nitride mask to block oxidant diffusion and selectively grow thick field oxide between active transistor regions.",
+        "principle": "During wet thermal oxidation at 950–1100 °C, an LPCVD silicon nitride (Si₃N₄) layer acts as an impermeable barrier to O₂ and H₂O, protecting the underlying silicon active areas while exposed regions grow 300–600 nm of field SiO₂. Because thermal oxidation consumes silicon equal to roughly 44% of the grown oxide thickness, the field oxide sinks partially into the substrate to form a semi-recessed isolation structure. A thin 10–30 nm thermal pad oxide must sit beneath the Si₃N₄ to cushion its ~1 GPa intrinsic tensile stress and prevent crystal dislocations in the silicon. However, this pad oxide also provides a lateral diffusion path for oxidants under the nitride edge, producing a tapered oxide wedge known as the \"bird's beak.\"",
+        "steps": [
+          "Grow a 10–30 nm thermal pad SiO₂ buffer layer",
+          "Deposit 100–200 nm LPCVD Si₃N₄ oxidation mask",
+          "Pattern and dry-etch Si₃N₄ to define active areas (often with channel-stop implant)",
+          "Grow 300–600 nm field oxide via wet thermal oxidation at 950–1100 °C",
+          "Strip Si₃N₄ in hot H₃PO₄ (160–180 °C) and pad oxide in dilute HF"
+        ],
+        "pros": [
+          "Simple, low-cost process requiring no chemical-mechanical planarization (CMP)",
+          "Semi-recessed topography improves metal step coverage over earlier etched field oxides",
+          "Thermally grown SiO₂ yields a clean, low-defect interface with silicon"
+        ],
+        "cons": [
+          "Bird's beak encroachment consumes 0.3–0.8 µm per side, blocking sub-0.25 µm scaling",
+          "Non-planar surface steps exceed the shallow depth of focus of deep-UV lithography",
+          "Boron channel-stop dopants segregate into SiO₂ and diffuse laterally, causing narrow-width threshold shifts"
+        ],
+        "history": "Invented by Else Kooi and J. A. Appels at Philips Research Laboratories around 1969–1970, LOCOS replaced planar thick-oxide etching whose steep steps caused metal-line opens. It served as the universal MOS/CMOS isolation method from 10 µm down to 0.35 µm before being superseded by Shallow Trench Isolation (STI) around 1996 at the 0.25 µm node.",
+        "applications": "Dominated mainstream logic and memory through 0.35 µm, and remains in production today for cost-sensitive analog, BCD, and power-management ICs.",
+        "params": "Pad SiO₂ 10–30 nm | LPCVD Si₃N₄ 100–200 nm (750–800 °C) | Wet field oxidation 950–1100 °C, 300–600 nm | Bird's beak 0.3–0.8 µm/side | Hot H₃PO₄ strip 160–180 °C",
+        "tip": "LOCOS must occur at the very start of FEOL before gate oxidation and transistor formation; a common misconception is that removing the pad oxide eliminates the bird's beak safely—without it, Si₃N₄ stress induces severe slip dislocations in the silicon substrate."
+      }
+    },
+    "sti": {
+      "zh": {
+        "summary": "浅沟槽隔离（STI）通过在硅衬底中刻蚀浅沟槽、填充介质二氧化硅并经化学机械平坦化，实现无鸟嘴且全局平坦的器件隔离。",
+        "principle": "STI 以垫氧化层和氮化硅（Si₃N₄）作硬掩膜，利用 Cl₂/HBr/O₂ 等离子体在硅衬底中各向异性刻蚀出深约 250–400 nm、侧壁倾角约 80°–88° 的浅沟槽。刻蚀后须热生长 5–15 nm 的衬垫氧化层（Liner Oxide），既修复等离子体损伤，又将沟槽顶角与底角圆化以消除电场集中引起的亚阈值“扭折效应”（Kink Effect）。随后采用高密度等离子体化学气相沉积（HDP-CVD，边淀积边溅射）或可流动化学气相沉积（FCVD）将 SiO₂ 无空洞填满沟槽，并在 900–1050 °C 高温致密化。最后以 Si₃N₄ 为阻挡层进行 CMP 抛光并剥离掩膜，得到与有源区几乎齐平的隔离结构。",
+        "steps": [
+          "生长垫氧化层并淀积 LPCVD Si₃N₄ 硬掩膜",
+          "光刻并各向异性干法刻蚀 Si₃N₄、垫氧化层及硅浅沟槽",
+          "热氧化生长 5–15 nm 衬垫氧化层并圆化沟槽拐角",
+          "HDP-CVD 或 FCVD 填充 SiO₂ 并进行 900–1050 °C 高温致密化退火",
+          "以 Si₃N₄ 为停止层进行 CMP 平坦化，随后热 H₃PO₄ 去氮化硅并用 HF 调节台阶高度"
+        ],
+        "pros": [
+          "彻底消除鸟嘴效应，大幅缩小有源区最小间距并提升集成度",
+          "提供全局平坦的晶圆表面，满足深紫外（DUV）与极紫外（EUV）光刻的极浅景深",
+          "沟槽深度可独立设计，有效抑制 CMOS 闩锁效应（Latch-up）并降低结电容"
+        ],
+        "cons": [
+          "工艺步骤多、引入 CMP 与高深宽比填孔，设备与制造成本显著高于 LOCOS",
+          "大面积沟槽在 CMP 中易出现碟形凹陷（Dishing），需插入虚拟有源区图形（Dummy Fill）",
+          "沟槽顶角圆化不足或后续 HF 清洗过度易形成边缘凹槽（Divot），引发寄生边角漏电"
+        ],
+        "history": "STI 技术由 IBM（如 Davari 等人于 1988 年）在 1980 年代末率先推动，依托 CMP 工艺的成熟，于 1995–1996 年在 0.25 µm CMOS 节点进入大规模量产。它成功替代了受限于鸟嘴与表面起伏的 LOCOS，并一直沿用至今的 FinFET 与 GAA 纳米片工艺中。",
+        "applications": "覆盖 0.25 µm 及以下所有先进逻辑芯片、DRAM、NAND 闪存以及射频/混合信号集成电路的标准器件隔离模块。",
+        "params": "沟槽深度 250–400 nm | 侧壁倾角 80°–88° | 衬垫氧化层 5–15 nm（900–1000 °C） | HDP-CVD/FCVD 填孔 | 致密化退火 900–1050 °C | CMP SiO₂:Si₃N₄ 选择比 >3:1（氧化铈浆料可达 >30:1）",
+        "tip": "STI 是现代 CMOS 前道工艺的首个核心结构模块，必须在阱注入（现代工艺多在 STI 之后做阱注入以避免衬垫氧化导致杂质再分布）和栅氧生长之前完成；切勿忽视后续湿法清洗（如 HF）对 STI 边缘氧化层的掏蚀，否则会造成栅极包裹沟槽拐角而提前导通。"
+      },
+      "en": {
+        "summary": "Shallow Trench Isolation (STI) etches narrow trenches into silicon, fills them with dielectric SiO₂, and planarizes the wafer via CMP to achieve bird's-beak-free, globally flat device isolation.",
+        "principle": "Using a pad SiO₂ and LPCVD Si₃N₄ hard mask, Cl₂/HBr/O₂ plasma anisotropically etches 250–400 nm deep trenches with tapered 80°–88° sidewalls into the silicon substrate. A 5–15 nm thermal liner oxide is grown to heal etch damage and round the sharp top and bottom trench corners, preventing electric-field crowding and premature subthreshold turn-on (the kink effect). High-Density Plasma CVD (HDP-CVD, combining SiH₄/O₂ deposition with Ar sputter-etching) or Flowable CVD (FCVD) then fills the trenches void-free with SiO₂, followed by a 900–1050 °C densification anneal. Finally, CMP polishes away the overburden stopping on Si₃N₄, and hot H₃PO₄ strips the nitride mask to leave a planar surface.",
+        "steps": [
+          "Grow pad SiO₂ and deposit LPCVD Si₃N₄ hard mask",
+          "Pattern and anisotropically RIE-etch Si₃N₄, pad oxide, and silicon trenches",
+          "Grow a 5–15 nm thermal liner oxide to heal damage and round trench corners",
+          "Gap-fill trenches with HDP-CVD or FCVD SiO₂ and densify at 900–1050 °C",
+          "Planarize via CMP stopping on Si₃N₄, strip Si₃N₄ in hot H₃PO₄, and tune step height in HF"
+        ],
+        "pros": [
+          "Eliminates the lateral bird's beak, dramatically tightening active-area pitch",
+          "Delivers global planarity essential for deep-UV and EUV lithography depth of focus",
+          "Independently tunable trench depth improves latch-up immunity and lowers junction capacitance"
+        ],
+        "cons": [
+          "Higher cost and complexity than LOCOS due to trench RIE, gap-fill CVD, and CMP",
+          "Wide trenches suffer CMP dishing, requiring uniform dummy active-area fill patterns",
+          "Sharp trench corners or HF-induced edge divots can cause parasitic corner-conduction leakage"
+        ],
+        "history": "Pioneered in the late 1980s (notably by Davari et al. at IBM in 1988) and enabled by oxide CMP, STI entered mainstream manufacturing around 1995–1996 at the 0.25 µm node. It replaced LOCOS once bird's-beak encroachment and topography halted scaling, and remains foundational in planar CMOS, FinFET, and GAA technologies today.",
+        "applications": "Standard electrical isolation across all CMOS logic, DRAM, NAND flash, and mixed-signal ICs from 0.25 µm down to sub-2 nm nodes.",
+        "params": "Trench depth 250–400 nm | Sidewall angle 80°–88° | Liner oxide 5–15 nm (900–1000 °C) | HDP-CVD or FCVD SiO₂ fill | Densification 900–1050 °C | CMP selectivity SiO₂:Si₃N₄ >3:1 (>30:1 with ceria slurry)",
+        "tip": "STI is the first major structural module in FEOL, preceding well implants (performed post-STI to avoid dopant redistribution during liner oxidation) and gate-stack formation; watch for oxide divots carved at trench edges during later HF cleans, which degrade off-state leakage."
+      }
+    },
+    "poly_gate": {
+      "zh": {
+        "summary": "自对准多晶硅栅以耐高温的重掺杂多晶硅替代铝作栅极，并直接充当源漏离子注入掩膜，从而大幅降低寄生重叠电容并缩小器件尺寸。",
+        "principle": "早期铝栅（熔点仅 660 °C，约 450 °C 以上即与硅互熔产生尖峰穿透）无法承受源漏退火高温，因此必须先做源漏扩散再对准光刻铝栅，不得不预留较大的栅-源/漏重叠裕量。在 600–650 °C 下由硅烷（SiH₄）热分解 LPCVD 淀积的多晶硅熔点高达 1414 °C，可在栅氧生长后先行图形化，随后直接作为阻挡掩膜进行源漏离子注入与 950–1050 °C 快速热退火（RTA）。源漏结边界自动与栅极边缘对齐，将栅漏米勒电容降低数倍并省去一次关键套刻裕量。通过高浓度掺杂（>10²⁰ cm⁻³，NMOS 用磷/砷形成 N+ 栅、PMOS 用硼形成 P+ 栅，后期辅以自对准硅化物）可降低栅电阻并匹配所需功函数。",
+        "steps": [
+          "热生长高可靠性薄栅氧化层（SiO₂ 或 SiON）",
+          "600–650 °C LPCVD 淀积 100–300 nm 本征多晶硅",
+          "光刻并高选择比各向异性干法刻蚀多晶硅（Cl₂/HBr/O₂），精确停在栅氧化层上",
+          "以多晶硅栅自身为掩膜进行自对准源漏离子注入（同步实现栅极重掺杂）",
+          "950–1050 °C 快速热退火（RTA）激活源漏与栅极杂质"
+        ],
+        "pros": [
+          "源漏与栅极天然自对准，极大降低栅-源/漏寄生重叠电容并提升开关速度",
+          "耐受 >1000 °C 高温退火，工艺热预算兼容度高",
+          "多晶硅与 SiO₂ 界面匹配良好，阈值电压稳定且可借由 N+/P+ 双功函数掺杂灵活调控"
+        ],
+        "cons": [
+          "多晶硅电阻率远高于金属，亚微米节点下需额外引入金属硅化物（Salicide）降阻",
+          "栅极反型偏压下靠近栅氧界面出现多晶硅耗尽效应，等效增加栅介质厚度",
+          "P+ 多晶硅中的硼在高温下易穿透超薄栅氧进入沟道，造成阈值电压漂移"
+        ],
+        "history": "自对准硅栅技术由 Federico Faggin 于 1968 年在仙童半导体（Fairchild）成功实现工程化（承接贝尔实验室 Kerwin 等人 1967 年的构想），随后被英特尔迅速应用于 1101 SRAM 与 1971 年的 4004 微处理器。它取代了低速且难微缩的铝栅 MOS 工艺，统治 CMOS 制造近四十年，直到 2007 年 45 nm 节点被高 k 金属栅（HKMG）取代。",
+        "applications": "自 1970 年代起广泛应用于所有传统平面 CMOS 逻辑与存储芯片，如今仍在成熟制程（≥65 nm）及先进后栅工艺的“假栅”（Dummy Gate）中广泛使用。",
+        "params": "LPCVD SiH₄ 600–650 °C、20–50 Pa | 厚度 100–300 nm | Cl₂/HBr/O₂ 刻蚀对 SiO₂ 选择比 >50:1 | 掺杂浓度 >1×10²⁰ cm⁻³ | RTA 激活 950–1050 °C",
+        "tip": "自对准多晶硅栅必须紧接在有源区隔离、阱/阈值注入和栅介质生长之后，且严格位于源漏注入之前；初学者常误以为先注入源漏再做栅极，那样会彻底失去“自对准”的意义。"
+      },
+      "en": {
+        "summary": "The self-aligned polysilicon gate replaces aluminum with refractory heavily doped poly-Si that doubles as the source/drain implantation mask, slashing parasitic overlap capacitance.",
+        "principle": "Early aluminum gates (melting point 660 °C, spiking into silicon above ~450 °C) could not survive source/drain anneals, forcing fabs to diffuse junctions first and oversize the metal gate to accommodate alignment tolerances. Polycrystalline silicon deposited via LPCVD from SiH₄ at 600–650 °C withstands >1000 °C processing, allowing the gate to be patterned over the gate oxide first and then act as a self-aligned mask for source/drain ion implantation and rapid thermal annealing (RTA). Junction edges automatically lock to the gate edges, cutting parasitic gate-to-drain Miller capacitance and boosting packing density. Heavy doping (>10²⁰ cm⁻³, N+ with P/As for NMOS and P+ with B for PMOS, later topped with salicide) lowers gate resistance and sets suitable work functions.",
+        "steps": [
+          "Grow a thin, high-quality thermal gate dielectric (SiO₂ or SiON)",
+          "Deposit 100–300 nm undoped LPCVD polysilicon at 600–650 °C",
+          "Pattern and anisotropically RIE-etch poly-Si (Cl₂/HBr/O₂), stopping cleanly on the gate oxide",
+          "Perform self-aligned source/drain ion implantation using the gate itself as the mask",
+          "Activate gate and source/drain dopants with RTA at 950–1050 °C"
+        ],
+        "pros": [
+          "Self-alignment eliminates gate-to-S/D misalignment margin and drastically cuts overlap capacitance",
+          "High thermal stability (>1000 °C) integrates seamlessly with dopant activation anneals",
+          "Clean interface with SiO₂ and tunable work functions via dual N+/P+ doping"
+        ],
+        "cons": [
+          "Far higher resistivity than metals, necessitating self-aligned silicide (salicide) cladding",
+          "Poly-silicon depletion under bias adds unwanted effective oxide thickness at advanced nodes",
+          "Boron from P+ poly gates can penetrate ultrathin SiO₂ into the channel, shifting threshold voltage"
+        ],
+        "history": "Engineered into production by Federico Faggin at Fairchild Semiconductor in 1968 (building on 1967 Bell Labs concepts by Kerwin, Klein, and Sarace) and championed by Intel for the 1101 SRAM and 1971 4004 microprocessor, the self-aligned poly-Si gate displaced aluminum-gate MOS. It anchored CMOS manufacturing for nearly 40 years until High-k / Metal Gate (HKMG) replaced it at the 45 nm node in 2007.",
+        "applications": "Used universally across planar CMOS from the 1970s through 65 nm, and still used today both in mature-node chips and as the sacrificial \"dummy gate\" in advanced Gate-Last flows.",
+        "params": "LPCVD poly-Si from SiH₄ at 600–650 °C, 20–50 Pa | Thickness 100–300 nm | Cl₂/HBr/O₂ etch selectivity to SiO₂ >50:1 | Doping >1×10²⁰ cm⁻³ | RTA 950–1050 °C",
+        "tip": "Patterning the poly-Si gate must follow isolation, well/Vt implants, and gate oxidation, and strictly precede source/drain implantation—a classic beginner mistake is placing source/drain doping before gate formation, which defeats self-alignment."
+      }
+    },
+    "ldd_spacer": {
+      "zh": {
+        "summary": "轻掺杂漏（LDD）与侧墙（Spacer）模块通过无掩膜自对准介质侧墙将高浓度深源漏结向外偏移，有效缓解短沟道热载流子效应并防止栅漏桥连。",
+        "principle": "当栅长微缩至 1.5–2 µm 以下时，紧邻沟道的陡峭重掺杂漏结会在漏端产生超过 10⁵ V/cm 的峰值横向电场，使高能“热载流子”注入栅氧化层并导致阈值电压漂移与跨导退化。在沟道与重掺杂漏区之间插入低剂量、浅结的轻掺杂漏（LDD，浓度约 10¹⁸–10¹⁹ cm⁻³，后演进为浅源漏扩展区 SDE），可将漏端压降分散在更宽的耗尽区上以大幅削弱峰值电场。该梯度掺杂完全通过自对准实现：先以栅极为掩膜做 LDD 注入，再全片保形淀积介质（SiO₂ 或 Si₃N₄），随后不经光刻直接做全片各向异性干法回刻，仅在栅极垂直侧壁保留预定宽度的侧墙，进而遮挡随后的重掺杂深源漏注入并隔离栅极与源漏硅化物。",
+        "steps": [
+          "以图形化栅极为掩膜进行低能量、低剂量 LDD/SDE 离子注入（常搭配大倾角晕环/口袋注入）",
+          "全片保形淀积 30–100 nm 侧墙介质（LPCVD Si₃N₄ 或 SiO₂，先进节点采用低 k SiOCN）",
+          "无光刻全片各向异性 RIE 回刻（CHF₃/CF₄），在栅极两侧留下自对准介质侧墙",
+          "以“栅极 + 侧墙”为复合掩膜进行高剂量深源漏（HDD）离子注入",
+          "高温尖峰退火或毫秒退火激活源漏与扩展区杂质"
+        ],
+        "pros": [
+          "显著降低漏端峰值电场，有效抑制热载流子注入（HCI）并提升器件寿命与击穿电压",
+          "侧墙形成完全无需光刻掩膜，偏移距离由淀积厚度精确控制且绝对自对准",
+          "在后续自对准硅化物（Salicide）工艺中物理隔离栅极与源漏，防止短路桥连"
+        ],
+        "cons": [
+          "轻掺杂区引入额外串联寄生电阻（R_sd），一定程度上削弱驱动电流",
+          "侧墙回刻若过刻会损伤源漏区硅表面并引起硅损失，影响后续外延或接触电阻",
+          "高介电常数 Si₃N₄ 侧墙会增大栅极与接触孔之间的边缘寄生电容（先进节点需改用低 k 介质）"
+        ],
+        "history": "轻掺杂漏（LDD）结构由 IBM 的 Seiki Ogura 等人于 1980 年提出（呼应 1978 年 Saito 等人的早期思路），随后与全片回刻侧墙工艺结合，成为克服微米/亚微米热载流子退化的标准方案。随着节点微缩，LDD 演进为超浅高浓度源漏扩展区（SDE）配合晕环注入，至今仍是平面 CMOS、FinFET 与 GAA 晶体管不可或缺的核心模块。",
+        "applications": "几乎所有 1.5 µm 及以下的现代 MOSFET、FinFET 和 GAA 纳米片器件均依赖侧墙模块定义源漏扩展区并隔离栅极与接触。",
+        "params": "LDD/SDE 剂量 10¹³–10¹⁴ cm⁻²（SDE 可达 10¹⁵ cm⁻²）、能量 1–20 keV | LPCVD Si₃N₄ 700–780 °C | 侧墙宽度 10–100 nm | 深源漏剂量 2–5×10¹⁵ cm⁻²",
+        "tip": "侧墙的形成不需要任何光刻步骤——它纯粹依赖“保形淀积 + 各向异性回刻”的几何效应；在流程中它必须位于栅刻蚀与 LDD 注入之后、深源漏注入与硅化物形成之前。"
+      },
+      "en": {
+        "summary": "The LDD (Lightly Doped Drain) and sidewall spacer module uses a maskless self-aligned dielectric spacer to offset heavy source/drain junctions from the channel, curbing hot-carrier degradation.",
+        "principle": "Below ~1.5–2 µm gate lengths, an abrupt heavily doped drain junction creates peak lateral electric fields exceeding 10⁵ V/cm near the drain edge, accelerating \"hot carriers\" into the gate oxide and drifting threshold voltage over time. Inserting a lightly doped region (LDD, ~10¹⁸–10¹⁹ cm⁻³, later evolved into shallow Source/Drain Extensions, SDE) between the channel and the heavy drain spreads the voltage drop across a wider depletion region and lowers the peak field. This graded junction is formed self-aligned without extra lithography: after a low-dose LDD implant masked by the gate, a conformal dielectric (SiO₂ or Si₃N₄) is deposited and blanket anisotropically etched back, leaving spacers strictly along the vertical gate sidewalls to offset the heavy deep S/D implant and prevent gate-to-S/D silicide bridging.",
+        "steps": [
+          "Perform low-energy, low-dose LDD/SDE ion implant self-aligned to the gate (often with angled halo/pocket implants)",
+          "Conformally deposit 30–100 nm spacer dielectric (LPCVD Si₃N₄, SiO₂, or low-k SiOCN)",
+          "Blanket anisotropically RIE etch back (CHF₃/CF₄) without a mask to form sidewall spacers",
+          "Perform high-dose deep source/drain implant masked by the gate plus spacers",
+          "Activate dopants using spike or millisecond RTA"
+        ],
+        "pros": [
+          "Reduces peak drain electric field, greatly improving hot-carrier reliability and breakdown voltage",
+          "Maskless self-aligned process with spacer width set accurately by film thickness",
+          "Electrically isolates the gate from source/drain during subsequent salicidation"
+        ],
+        "cons": [
+          "Lightly doped extension adds parasitic series resistance (R_sd) that can reduce drive current",
+          "Over-etching during spacer etchback damages exposed S/D silicon and causes silicon recess",
+          "High-k Si₃N₄ spacers increase gate-to-contact fringing capacitance (driving adoption of low-k spacers)"
+        ],
+        "history": "Introduced by Seiki Ogura et al. at IBM in 1980 (following related 1978 work by Saito et al.) and paired with self-aligned sidewall spacers, LDD solved the hot-carrier reliability wall of sub-2 µm MOSFETs. Evolving into ultrashallow SDE with halo implants and low-k spacers, it remains a mandatory module in every FinFET and GAA transistor.",
+        "applications": "Universal across all logic and memory CMOS technologies from ~1.5 µm down to sub-2 nm FinFET and GAA nodes.",
+        "params": "LDD/SDE dose 10¹³–10¹⁴ cm⁻² (up to ~10¹⁵ cm⁻² for SDE) at 1–20 keV | LPCVD Si₃N₄ at 700–780 °C | Spacer width 10–100 nm | Deep S/D dose 2–5×10¹⁵ cm⁻²",
+        "tip": "Spacer formation uses zero photolithography masks—it relies purely on conformal deposition plus anisotropic etchback; it must come after gate patterning and LDD/SDE implantation, and strictly before deep S/D implantation and silicidation."
+      }
+    },
+    "strained_sige": {
+      "zh": {
+        "summary": "嵌入式硅锗源漏（eSiGe S/D）在 PMOS 源漏凹槽中选择性外延生长晶格常数更大的 SiGe，向硅沟道施加单轴压应力以成倍提升空穴迁移率。",
+        "principle": "锗（Ge）的晶格常数比硅大约 4.2%，因此硅锗合金（Si₁₋ₓGeₓ，通常 x = 0.20–0.45）的自然晶格尺寸大于纯硅。在 PMOS 栅极两侧刻蚀出源漏凹槽后，采用减压化学气相沉积（RPCVD，通入 SiH₂Cl₂、GeH₄、HCl 与 B₂H₆）仅在暴露的硅晶面上选择性外延生长原位硼掺杂 SiGe。受周围硅衬底晶格约束的 SiGe 晶体向夹在中间的 <110> 方向 PMOS 硅沟道施加高达 1–2 GPa 的单轴压应力。该压应力打破价带简并（分裂重空穴带与轻空穴带），显著减小沿传输方向的空穴有效质量并抑制声子散射，使 PMOS 空穴迁移率提升 50%–100%，大幅缩小其与 NMOS 的速度差距。",
+        "steps": [
+          "用硬掩膜（SiO₂/Si₃N₄）遮盖 NMOS 区域，仅暴露 PMOS 源漏区",
+          "刻蚀 PMOS 源漏硅凹槽（常结合干法刻蚀与 TMAH/NH₄OH 湿法各向异性刻蚀形成 Σ 形腔体以贴近沟道）",
+          "稀 HF 与原位高温 H₂ 烘烤彻底清除自然氧化层",
+          "600–750 °C 下选择性外延生长原位硼掺杂 SiGe（加 HCl 抑制介质表面成核）",
+          "去除硬掩膜并继续后续退火与接触工艺"
+        ],
+        "pros": [
+          "无需缩小栅长即可使 PMOS 空穴迁移率与驱动电流提升 50%–100%",
+          "原位硼掺杂同时降低源漏结电阻与金属-半导体接触势垒高度",
+          "高度兼容先进 FinFET 与 GAA 纳米片的抬高式源漏（Raised S/D）架构"
+        ],
+        "cons": [
+          "仅适用于 PMOS（单轴压应力反而会降低 NMOS 电子迁移率），必须与 NMOS 工艺隔离",
+          "Ge 含量过高或外延过厚易超过临界厚度引发失配位错，导致应力弛豫和结漏电",
+          "外延生长速率对图形负载效应（Loading Effect）敏感，导致不同密度区膜厚不均"
+        ],
+        "history": "英特尔（Scott Thompson 等人）于 2003 年在 90 nm 逻辑节点率先将嵌入式 SiGe 源漏推向量产，正式开启了“应变工程（Strain Engineering）”时代，突破了单纯几何微缩带来的性能瓶颈。从 90 nm 平面 CMOS 到如今的 FinFET 与 GAA 纳米片，原位掺杂 SiGe 外延一直作为 PMOS 标配模块持续演进（Ge 组分从约 17% 提高至 >40%）。",
+        "applications": "90 nm 及以下所有高性能逻辑 CMOS、FinFET 及 GAA 纳米片工艺中的 PMOS 源漏与沟道应变增强模块。",
+        "params": "Ge 原子分数 20%–45% | 凹槽深度 40–100 nm | 选择性外延 600–750 °C、1–10 kPa（SiH₂Cl₂ + GeH₄ + HCl + B₂H₆） | 沟道单轴压应力 ~1–2 GPa",
+        "tip": "SiGe 外延必须在栅极和侧墙形成之后、硅化物与接触孔之前执行，侧墙厚度直接决定 SiGe 距离沟道的远近；常见误区是认为压应力对所有晶体管都有利——实际上 <110> 单轴压应力提升 PMOS 空穴迁移率，却会劣化 NMOS 电子迁移率（NMOS 需要张应力，如 Si:C 外延或张应力氮化硅衬层）。"
+      },
+      "en": {
+        "summary": "Embedded SiGe source/drain (eSiGe S/D) selectively grows larger-lattice silicon-germanium inside recessed PMOS cavities to apply uniaxial compressive stress and boost hole mobility.",
+        "principle": "Because germanium has a ~4.2% larger lattice constant than silicon, silicon-germanium (Si₁₋ₓGeₓ, typically x = 0.20–0.45) naturally wants to expand relative to the silicon substrate. When in-situ boron-doped SiGe is selectively grown by reduced-pressure CVD (using SiH₂Cl₂, GeH₄, HCl, and B₂H₆) inside recessed cavities flanking a PMOS gate, pseudomorphic lattice matching compresses the intervening silicon channel along the <110> transport axis by 1–2 GPa. This uniaxial compressive stress splits the degenerate heavy-hole and light-hole valence bands, lowers effective hole mass along the channel, and suppresses interband phonon scattering. As a result, PMOS hole mobility rises by 50–100%, narrowing the historical drive-current gap between PMOS and NMOS.",
+        "steps": [
+          "Mask NMOS regions with a protective SiO₂/Si₃N₄ hard mask",
+          "Recess PMOS source/drain silicon cavities (often dry etch plus TMAH/NH₄OH wet etch for sigma-shaped proximity to the channel)",
+          "Remove native oxide via dilute HF dip and in-situ H₂ pre-bake",
+          "Selectively grow in-situ boron-doped SiGe via RPCVD at 600–750 °C (using HCl to prevent dielectric nucleation)",
+          "Strip the NMOS hard mask and proceed to activation and contact modules"
+        ],
+        "pros": [
+          "Boosts PMOS hole mobility and drive current by 50–100% without shrinking gate length",
+          "In-situ boron doping lowers S/D sheet resistance and reduces Schottky contact barrier height",
+          "Adapts directly into raised S/D epitaxy for FinFET and GAA nanosheet transistors"
+        ],
+        "cons": [
+          "Benefits only PMOS (uniaxial compression degrades NMOS electrons), requiring separate masking",
+          "Excess Ge content or thickness causes misfit dislocations, stress relaxation, and junction leakage",
+          "Selective epitaxy exhibits strong pattern-loading effects across dense vs. isolated layouts"
+        ],
+        "history": "Introduced into high-volume manufacturing by Intel (Thompson et al.) at the 90 nm node in 2003, embedded SiGe S/D launched the era of strain engineering when pure geometric scaling could no longer deliver sufficient speed gains. With Ge concentrations climbing from ~17% at 90 nm to >40% today, SiGe S/D epitaxy remains standard across planar, FinFET, and GAA PMOS devices.",
+        "applications": "Standard PMOS performance-boosting and raised S/D module in all high-performance logic technologies from 90 nm down to sub-2 nm.",
+        "params": "Ge fraction 20%–45% | Recess depth 40–100 nm | Selective RPCVD 600–750 °C, 1–10 kPa (SiH₂Cl₂/GeH₄/HCl/B₂H₆) | Channel compressive stress ~1–2 GPa",
+        "tip": "eSiGe S/D must follow gate and spacer formation (the spacer controls how close the stressor sits to the channel) and precede silicidation; a common misconception is that compressive stress helps all transistors—uniaxial <110> compression boosts PMOS holes but hurts NMOS electrons, which require tensile stress instead."
+      }
+    },
+    "hkmg_rmg": {
+      "zh": {
+        "summary": "高 k 金属栅后栅工艺（替代金属栅，RMG）以原子层沉积的氧化铪与功函数金属取代 SiO₂/多晶硅栅，并在高温源漏退火后再构建真实栅堆叠，彻底化解栅极隧穿漏电危机。",
+        "principle": "当传统 SiO₂（介电常数 k ≈ 3.9）减薄至 1.2 nm 以下（仅数个原子层）时，量子直接隧穿导致的栅漏电流呈指数级暴涨。采用原子层沉积（ALD）的高介电常数氧化铪（HfO₂，k ≈ 20–25）覆盖在 0.5–0.8 nm 化学界面层（SiOₓ）上，可在相同等效氧化层厚度（EOT < 1 nm）下实现 2–3 nm 的物理厚度，将栅漏电降低 100 倍以上。由于多晶硅与 HfO₂ 接触会产生费米能级钉扎及多晶硅耗尽，必须改用不同功函数的金属栅（NMOS 用 TiAl/TiAlC，PMOS 用 TiN/TaN）。为避免 1000 °C 源漏激活退火破坏热敏感的高 k 介质与金属功函数，后栅（RMG）流程先用“假多晶硅栅”承受所有高温步骤，再于层间介质平坦化后掏空假栅，在 <400 °C 低温下填入真实的高 k 与金属栅堆叠。",
+        "steps": [
+          "利用牺牲型假多晶硅栅完成侧墙、源漏外延/注入及约 1000 °C 高温激活退火",
+          "淀积零级层间介质（ILD0）并 CMP 抛光至露出假多晶硅栅顶部",
+          "湿法（TMAH/NH₄OH）或干法选择性掏空假多晶硅，形成空栅槽",
+          "生长 0.5–0.8 nm 界面 SiOₓ 并 ALD 淀积约 1.5–2.5 nm 高 k 介质 HfO₂",
+          "分区域 ALD 淀积 NMOS/PMOS 功函数金属（TiN/TiAlC 等）与低阻 W/Co 填充，随后金属 CMP 平坦化"
+        ],
+        "pros": [
+          "同等电容下大幅增加物理厚度，栅极隧穿漏电较 SiO₂ 降低 100 倍以上",
+          "消除多晶硅耗尽效应，等效氧化层厚度（EOT）可微缩至 1 nm 以下",
+          "后栅架构使高 k 与功函数金属完全避开 >1000 °C 退火，阈值电压稳定且可释放额外沟道应力"
+        ],
+        "cons": [
+          "流程极为复杂，新增假栅剥离、多套功函数金属图形化与金属 CMP，成本显著上升",
+          "金属栅槽纵横比高，超小栅长下（<15 nm）功函数金属与低阻金属的保形填孔难度极大",
+          "HfO₂ 与硅之间仍需保留超薄 SiOₓ 界面层以维持迁移率，限制了 EOT 无限下探"
+        ],
+        "history": "英特尔（Mistry 等人）于 2007 年在 45 nm 节点率先量产高 k 金属栅并采用后栅（Gate-Last / RMG）路线，化解了困扰全行业近十年的 SiO₂ 漏电死胡同。尽管部分代工厂在 32/28 nm 曾采用工艺较简单的先栅（Gate-First）方案，但自 22/20 nm 进入 FinFET 与 GAA 时代后，全行业全面统一到 RMG 后栅架构。",
+        "applications": "45 nm 及以下几乎所有先进逻辑芯片、移动 SoC、AI 加速器及 FinFET/GAA 器件的标准栅极制造模块。",
+        "params": "界面 SiOₓ 0.5–0.8 nm | ALD HfO₂ 1.5–2.5 nm（250–350 °C，EOT 0.7–1.0 nm） | 假栅去除 <100 °C | 功函数金属（TiN/TiAlC）与 W/Co 填充 <400 °C | 栅漏电降低 >100×",
+        "tip": "后栅（RMG）颠覆了传统教科书“先做栅再做源漏”的认知——真实的高 k 介质与金属栅是在源漏外延、注入和 1000 °C 激活退火全部完成后才构建的；切忌误以为金属栅会经历高温源漏退火。"
+      },
+      "en": {
+        "summary": "High-k / Metal Gate in a Gate-Last (Replacement Metal Gate, RMG) flow substitutes ALD HfO₂ and work-function metals for SiO₂/poly-Si after high-temperature source/drain anneals, ending the gate-tunneling crisis.",
+        "principle": "When conventional SiO₂ (k ≈ 3.9) shrank below ~1.2 nm, direct quantum tunneling caused gate leakage to explode exponentially. Depositing high-k hafnium dioxide (HfO₂, k ≈ 20–25) via ALD atop a 0.5–0.8 nm chemical SiOₓ interfacial layer achieves the same Equivalent Oxide Thickness (EOT < 1 nm) at a 2–3 nm physical thickness, cutting leakage by >100×. Because poly-Si suffers from Fermi-level pinning on HfO₂ and poly-depletion, dual work-function metals (e.g., TiAl/TiAlC for NMOS, TiN/TaN for PMOS) are required. In the Gate-Last (RMG) flow, a sacrificial dummy poly-Si gate endures the ~1000 °C S/D activation anneal and is later stripped after ILD0 CMP, allowing the thermally sensitive high-k dielectric and work-function metals to be deposited below 400 °C without threshold-voltage drift.",
+        "steps": [
+          "Build a sacrificial dummy poly-Si gate, spacers, S/D epitaxy/implants, and ~1000 °C activation anneal",
+          "Deposit ILD0 oxide and polish via CMP until the top of the dummy poly-Si is exposed",
+          "Selectively strip the dummy poly-Si (TMAH/NH₄OH wet or dry etch) to open the gate trench",
+          "Grow a 0.5–0.8 nm SiOₓ interfacial layer and deposit 1.5–2.5 nm ALD HfO₂",
+          "Deposit patterned NMOS/PMOS work-function metals (ALD TiN/TiAlC) plus W/Co fill, then planarize by metal CMP"
+        ],
+        "pros": [
+          "Cuts direct-tunneling gate leakage by >100× at identical capacitance compared to SiO₂",
+          "Eliminates poly-Si depletion, enabling EOT scaling below 1 nm",
+          "Gate-Last protects high-k and metal work functions from >1000 °C S/D anneals and enhances channel strain"
+        ],
+        "cons": [
+          "Adds major process complexity: dummy gate removal, multi-Vt metal patterning, and metal CMP",
+          "Narrow, high-aspect-ratio gate trenches (<15 nm) challenge void-free metal gap fill",
+          "Requires a thin SiOₓ interfacial layer to preserve mobility, setting a floor on EOT scaling"
+        ],
+        "history": "Commercialized first by Intel (Mistry et al.) at the 45 nm node in 2007 using the Gate-Last RMG approach, HKMG rescued CMOS scaling from the SiO₂ tunneling wall. Although several foundries initially ran Gate-First flows at 32/28 nm, the entire industry converged on Gate-Last RMG from 22/20 nm onward for all FinFET and GAA nodes.",
+        "applications": "Standard gate-stack module in all advanced logic CPUs, GPUs, mobile SoCs, and FinFET/GAA technologies from 45 nm to sub-2 nm.",
+        "params": "Interfacial SiOₓ 0.5–0.8 nm | ALD HfO₂ 1.5–2.5 nm (250–350 °C, EOT 0.7–1.0 nm) | Dummy poly strip <100 °C | WFM (TiN/TiAlC) + W/Co fill <400 °C | Gate leakage >100× lower",
+        "tip": "In Gate-Last (RMG), the real gate dielectric and metal gate are built AFTER source/drain epitaxy, implants, and ~1000 °C anneals—inverting the classic planar CMOS order; a frequent misconception is thinking the final metal gate endures the high-temperature S/D anneal."
+      }
+    },
+    "finfet": {
+      "zh": {
+        "summary": "FinFET 鳍形成模块利用自对准多重图形化与各向异性刻蚀，在硅片上雕刻出宽仅数纳米的立式硅鳍，为三面环绕栅极提供三维沟道骨架。",
+        "principle": "平面 MOSFET 栅长微缩至 20 nm 以下时，源漏耗尽区从沟道下方贯通，导致短沟道效应与静态漏电失控。FinFET 将硅沟道竖立为窄而高的立体“鳍片”（宽 5–8 nm、有效高 40–60 nm），让后续栅极从顶面和左右两侧三面包覆沟道，实现全耗尽静电控制，使亚阈值摆幅逼近室温理论极限（~60 mV/dec）而无需重掺杂沟道。由于鳍片节距（24–48 nm）远小于 193 nm 浸没式光刻的单次分辨极限（~80 nm），实际鳍宽并非由光刻直接定义，而是依靠自对准双重/四重图形化（SADP/SAQP）：先做牺牲芯轴，在芯轴侧壁用 ALD 生长精确厚度的介质侧墙，去除芯轴后以超窄侧墙作硬掩膜刻蚀出高度均匀的硅鳍，最后填充 STI 氧化层并定量回刻以露出工作鳍高。",
+        "steps": [
+          "采用 SADP 或 SAQP（芯轴图形化 + ALD 侧墙 + 去芯轴）生成超窄鳍硬掩膜",
+          "执行切鳍光刻与刻蚀（Fin-Cut），去除版图上不需要的冗余鳍图形",
+          "Cl₂/HBr 等离子体各向异性深硅刻蚀，形成近垂直（86°–89°）的窄硅鳍",
+          "FCVD 填充 STI 二氧化硅、退火致密化并 CMP 平坦化",
+          "精确控制干/湿法回刻 STI 氧化层，露出 40–60 nm 的有效鳍高并完成鳍底防穿通掺杂"
+        ],
+        "pros": [
+          "三面环栅赋予极强的静电控制能力，大幅压低关态漏电与工作电压",
+          "无需高浓度沟道掺杂即可抑制短沟道效应，显著减小随机掺杂涨落（RDF）",
+          "鳍宽由 ALD 侧墙厚度决定，晶圆级关键尺寸均匀性远优于直接光刻"
+        ],
+        "cons": [
+          "器件有效沟道宽度受“鳍片数量量子化”限制，版图尺寸调节不如平面工艺灵活",
+          "高深宽比立体鳍片散热路径变窄（自热效应），且对刻蚀倾角与鳍底形貌极其敏感",
+          "当鳍宽被迫微缩至 5 nm 以下时，量子限制与表面粗糙散射导致迁移率急剧下降"
+        ],
+        "history": "FinFET 概念由加州大学伯克利分校胡正明（Chenming Hu）、刘金婷（Tsu-Jae King Liu）与 Jeffrey Bokor 团队在 1998–2000 年提出，并于 2011 年由英特尔在 22 nm 节点以“Tri-Gate”名义率先量产（台积电 16 nm 与三星 14 nm 于 2014–2015 年跟进）。它取代了难以为继的平面体硅 MOSFET，支撑了从 22 nm 到 3–4 nm 跨越十余年的先进逻辑微缩，直到被 GAA 纳米片接替。",
+        "applications": "22 nm/16 nm 至 4 nm/3 nm 全世代高性能 CPU、GPU、移动处理器与 FPGA 的核心晶体管骨架。",
+        "params": "鳍宽 5–8 nm | 有效鳍高 40–60 nm | 鳍节距 24–48 nm（193i SADP/SAQP） | ALD 侧墙厚度 6–10 nm | 鳍侧壁倾角 86°–89°",
+        "tip": "鳍形成与 STI 回刻位于整个前道工艺最前端，必须在假栅淀积、侧墙、源漏外延和 RMG 之前完成；注意鳍宽不是光刻直接晒出来的，而是由 ALD 侧墙厚度决定的，且单个晶体管只能选用整数根鳍（鳍量子化）。"
+      },
+      "en": {
+        "summary": "FinFET fin formation carves tall, few-nanometer-wide vertical silicon fins using self-aligned multi-patterning and anisotropic etching to create the 3D channel backbone for tri-gate control.",
+        "principle": "Below ~20 nm gate lengths, planar bulk MOSFETs lose electrostatic control as source/drain depletion regions punch through beneath the channel. Raising the channel into a thin vertical fin (5–8 nm wide, 40–60 nm tall) lets the gate wrap around three sides (top and both sidewalls), fully depleting the body and pushing subthreshold swing near the ~60 mV/dec room-temperature limit without heavy channel doping. Because fin pitches (24–48 nm) sit far below the ~80 nm single-exposure limit of 193 nm immersion lithography, fins are defined via Self-Aligned Double or Quadruple Patterning (SADP/SAQP): conformal ALD spacers grown on sacrificial mandrels become ultranarrow hard masks to RIE-etch uniform silicon fins. Unwanted fins are removed by a fin-cut mask, and STI oxide is gap-filled and precisely recessed to set the active fin height.",
+        "steps": [
+          "Define ultranarrow fin hard masks via SADP or SAQP (mandrel litho, ALD spacer, mandrel strip)",
+          "Perform fin-cut lithography and etch to remove unwanted fin segments",
+          "Anisotropically RIE-etch tall silicon fins (Cl₂/HBr) with 86°–89° sidewall profiles",
+          "Gap-fill between fins with FCVD SiO₂, densify, and planarize via CMP",
+          "Recess STI oxide to expose 40–60 nm active fin height and implant sub-fin punch-through stopper"
+        ],
+        "pros": [
+          "Tri-gate electrostatic control sharply reduces off-state leakage and operating voltage",
+          "Lightly doped channels minimize random dopant fluctuation (RDF) and improve carrier mobility",
+          "Fin width is set by atomic-precision ALD spacer thickness rather than lithography CD"
+        ],
+        "cons": [
+          "Drive strength is quantized in integer numbers of fins, limiting continuous width tuning",
+          "Narrow 3D fins suffer heightened self-heating and sensitivity to fin-foot profile control",
+          "Thinning fins below ~5 nm causes severe surface-roughness scattering and mobility loss"
+        ],
+        "history": "Invented at UC Berkeley by Chenming Hu, Tsu-Jae King Liu, and Jeffrey Bokor (1998–2000), FinFET entered volume production with Intel's 22 nm \"Tri-Gate\" in 2011, followed by TSMC 16 nm and Samsung 14 nm in 2014–2015. It replaced planar bulk MOSFETs when 2D electrostatic control broke down, serving as the logic workhorse down to 3–4 nm before GAA nanosheets took over.",
+        "applications": "Backbone transistor architecture for CPUs, GPUs, mobile SoCs, and AI chips from 22 nm/16 nm through 4 nm/3 nm.",
+        "params": "Fin width 5–8 nm | Active fin height 40–60 nm | Fin pitch 24–48 nm (193i SADP/SAQP) | ALD spacer 6–10 nm | Sidewall angle 86°–89°",
+        "tip": "Fin etching and STI recess occur at the very start of FEOL before dummy-gate formation, S/D epitaxy, and RMG; remember that fin width comes from ALD spacer thickness rather than lithography resolution, and transistor widths are quantized in integer fin counts."
+      }
+    },
+    "gaa_nanosheet": {
+      "zh": {
+        "summary": "全环绕栅（GAA）纳米片工艺通过 Si/SiGe 超晶格选择性释放，制造出 3–4 层水平堆叠的超薄硅纳米片，使高 k 金属栅从四面完全包裹沟道。",
+        "principle": "当节点推进至 3 nm 及以下时，FinFET 三面栅极的静电约束力及单鳍微缩空间已触及物理极限。GAA 纳米片器件在硅衬底上外延生长交替叠加的硅（沟道，5–7 nm）与硅锗（牺牲层，Si₀.₇Ge₀.₃，8–12 nm）超晶格，刻蚀成鳍状堆叠并制作假栅与外侧墙。源漏沟槽刻蚀后，各向同性横向凹刻 SiGe 约 5–8 nm 并填入低 k 介质“内侧墙”（Inner Spacer），再在暴露的硅片端面外延生长源漏将其两端牢牢锚定。进入替代金属栅（RMG）掏空假栅后，利用气相 HCl 或各向同性等离子体（SiGe:Si 选择比 >100:1）彻底溶除沟道区 SiGe（即“沟道释放”），最后用 ALD 在每层悬空硅纳米片的上下左右四面保形包覆高 k 介质与功函数金属。",
+        "steps": [
+          "外延生长交替的 Si/SiGe 超晶格（通常 3–4 组），刻蚀成堆叠鳍并完成 STI 隔离",
+          "形成假多晶硅栅与外侧墙，刻蚀源漏沟槽以暴露超晶格侧面",
+          "横向选择性凹刻 SiGe 层 5–8 nm，淀积并回刻介质形成“内侧墙”（Inner Spacer）",
+          "在暴露的硅纳米片端面选择性外延生长掺杂源漏（两端锚定悬空片层）",
+          "ILD0 CMP 后去除假多晶硅栅，选择性刻蚀掉沟道内所有 SiGe 完成“沟道释放”",
+          "采用极高保形性 ALD 在每层硅纳米片四面沉积 HfO₂、功函数金属并完成栅极金属填充"
+        ],
+        "pros": [
+          "四面全环绕栅提供最优静电控制，可在 <12 nm 超短栅长下维持极低关态漏电",
+          "通过版图直接调节纳米片宽度（15–50 nm），打破 FinFET 鳍量子化限制并提升单位面积驱动电流",
+          "多片垂直堆叠在相同占地面积下提供更大的有效沟道宽度（W_eff）"
+        ],
+        "cons": [
+          "新增 Si/SiGe 超晶格、内侧墙与高选择比沟道释放等高难度步骤，良率爬坡极具挑战",
+          "层间垂直间距仅 8–12 nm，要求功函数金属具备近乎完美的原子级保形填隙能力（否则多阈值调控受限）",
+          "若内侧墙厚度不均或源漏锚定不良，易产生栅-源漏高寄生电容甚至纳米片坍塌粘连"
+        ],
+        "history": "多桥沟道全环绕栅概念最早由三星（MBCFET，2003）及 IBM/imec（堆叠纳米片，2017）示范验证，并于 2022 年由三星 3 nm 率先导入量产，随后英特尔 18A（RibbonFET）与台积电 N2 于 2024–2026 年全面量产。GAA 纳米片正式接棒服役十余年的 FinFET，成为 3 nm/2 nm 及埃米时代的主流晶体管结构。",
+        "applications": "3 nm、2 nm 及埃米级旗舰手机 SoC、高性能 AI 算力芯片与数据中心处理器的核心逻辑晶体管架构。",
+        "params": "Si 纳米片厚 5–7 nm、宽 15–50 nm | 牺牲层 Si₀.₇Ge₀.₃ 厚 8–12 nm | 内侧墙凹刻 5–8 nm | SiGe:Si 释放选择比 >100:1 | 四面 ALD HfO₂/WFM <400 °C",
+        "tip": "沟道释放（去除 SiGe 牺牲层）必须发生在替代金属栅（RMG）阶段、且严格在源漏外延完成之后——源漏晶体就像桥墩一样从两端拉住悬空的硅纳米片；若在源漏生长前就释放沟道，纳米片会在毛细力与范德华力下坍塌粘连。"
+      },
+      "en": {
+        "summary": "Gate-All-Around (GAA) nanosheet integration selectively releases 3–4 horizontally stacked ultrathin silicon sheets from a Si/SiGe superlattice so the high-k metal gate wraps all four sides of every channel.",
+        "principle": "At 3 nm and beyond, tri-gate FinFETs hit physical limits on fin thinning and electrostatic control. GAA begins by epitaxially growing an alternating superlattice of silicon channels (5–7 nm) and sacrificial Si₀.₇Ge₀.₃ layers (8–12 nm), patterning it into fin stacks, and forming a dummy gate and outer spacers. After etching S/D cavities, the SiGe layers are laterally indented by 5–8 nm and plugged with dielectric \"inner spacers\" to isolate the future metal gate from the doped S/D epitaxy that anchors both ends of the silicon sheets. During Replacement Metal Gate (RMG) after dummy-poly removal, vapor HCl or isotropic plasma (>100:1 SiGe:Si selectivity) etches away the remaining sacrificial SiGe (\"channel release\"), and highly conformal ALD coats all four sides of each suspended silicon sheet with HfO₂ and work-function metals.",
+        "steps": [
+          "Epitaxially grow an alternating Si/SiGe superlattice (3–4 pairs), etch fin stacks, and form STI",
+          "Build the dummy poly-Si gate and outer spacers, then etch S/D trenches exposing the stack sidewalls",
+          "Laterally indent SiGe by 5–8 nm and deposit/etch back dielectric \"inner spacers\"",
+          "Grow doped S/D epitaxy from the exposed silicon sheet ends to anchor the stack",
+          "After ILD0 CMP and dummy-poly strip, selectively remove sacrificial SiGe (channel release)",
+          "Conformally deposit ALD HfO₂, work-function metals, and gate fill around all four sides of each sheet"
+        ],
+        "pros": [
+          "Four-sided gate-all-around electrostatics maintain low leakage at sub-12 nm gate lengths",
+          "Continuously variable sheet width (15–50 nm) breaks FinFET fin quantization for flexible power-performance tuning",
+          "Vertically stacked sheets maximize effective channel width (W_eff) per unit footprint"
+        ],
+        "cons": [
+          "Adds demanding steps—superlattice epi, inner spacers, and selective release—raising cost and defect sensitivity",
+          "Tight 8–12 nm vertical sheet spacing leaves minimal room for multi-Vt work-function metal stacks",
+          "Inner-spacer thickness variation directly impacts gate-to-S/D parasitic capacitance and reliability"
+        ],
+        "history": "Demonstrated early by Samsung (MBCFET, 2003) and IBM/imec (stacked nanosheets, 2017), GAA nanosheets entered volume production at Samsung's 3 nm node in 2022, followed by Intel 18A (RibbonFET) and TSMC N2 in 2024–2026. They replace FinFETs below 3 nm as the standard transistor architecture for the angstrom era.",
+        "applications": "Leading-edge 3 nm, 2 nm, and sub-2 nm logic for flagship mobile SoCs, AI accelerators, and server CPUs.",
+        "params": "Si sheet 5–7 nm thick, 15–50 nm wide | Sacrificial Si₀.₇Ge₀.₃ 8–12 nm | Inner spacer indent 5–8 nm | SiGe:Si release selectivity >100:1 | Conformal ALD HfO₂/WFM <400 °C",
+        "tip": "Channel release (etching away SiGe) MUST happen inside the RMG sequence strictly AFTER S/D epitaxy anchors both ends of the silicon sheets like a bridge; releasing the sheets before S/D growth causes them to collapse and stick together."
+      }
+    },
+    "damascene": {
+      "zh": {
+        "summary": "铜双大马士革互连采用“先刻介质槽孔、后电镀填铜并抛光”的镶嵌工艺，在单次电镀中同步完成金属布线与层间通孔，攻克了铜无法干法刻蚀的难题。",
+        "principle": "与铝（电阻率 ~2.7 µΩ·cm）相比，铜电阻率更低（~1.7 µΩ·cm）且抗电迁移能力高出一个数量级，但铜的卤化物（如 CuClₓ）在 250 °C 以下几乎不挥发，无法沿用铝的“先淀积再 RIE 刻蚀”减法工艺，且铜离子极易向 SiO₂ 和硅中快速扩散毒害晶体管。双大马士革（取名自古代大马士革金属镶嵌工艺）反转了制造顺序：先在低介电常数层间介质（如多孔 SiCOH，k ≈ 2.5–3.0）中分别光刻并干法刻蚀出下层的通孔（Via）和上层的沟槽（Trench）；接着 PVD/ALD 淀积 2–5 nm 的阻挡层/衬垫层（TaN/Ta 或 TaN/Co）及铜种子层；随后利用含加速剂、抑制剂与整平剂的硫酸铜电镀液（ECP）实现“自底向上”无空洞超填充；最后经多步铜 CMP 抛除表面多余金属并覆盖 SiCN 阻挡帽层。",
+        "steps": [
+          "淀积刻蚀停止层（SiCN）与低 k 层间介质（SiCOH）",
+          "通过两次光刻与干法刻蚀在介质中形成通孔与沟槽双层结构（如先孔后槽或金属硬掩膜法）",
+          "PVD/ALD 淀积扩散阻挡层/衬垫层（TaN/Ta 或 TaN/Co）与 PVD 铜种子层",
+          "电化学镀铜（ECP）一次性超填充通孔与沟槽，并于 150–250 °C 退火促进晶粒长大",
+          "多步铜与阻挡层 CMP 去除表面冗余金属，随后淀积 SiCN 介质阻挡帽层"
+        ],
+        "pros": [
+          "绕开铜难以干法刻蚀的物理障碍，实现亚 30 nm 级超密多层互连",
+          "单次电镀与 CMP 同时形成通孔和布线，减少通孔界面接触电阻并省去一半抛光次数",
+          "铜低电阻率与低 k 介质结合，大幅降低后道互连 RC 延迟并显著提升抗电迁移寿命"
+        ],
+        "cons": [
+          "必须全包覆阻挡层，在 20 nm 以下窄线宽中阻挡层占比过高，导致铜有效导电截面积锐减（尺寸效应）",
+          "铜 CMP 易在宽线区发生碟形凹陷（Dishing）和密线区介质侵蚀（Erosion），需严格密度规则",
+          "脆弱的多孔低 k 介质在等离子体刻蚀、去胶和 CMP 剪切力下易受损吸湿，导致 k 值上升"
+        ],
+        "history": "铜双大马士革工艺由 IBM（Edelstein 等人）于 1997 年正式发布并于 1998 年在 0.22/0.18 µm 节点投入量产，取代了自 1960 年代沿用至 0.25 µm 的铝铜（Al-Cu）减法刻蚀互连。此后二十余年它一直是芯片后道（BEOL）互连的绝对标准，仅在 2 nm 以下最底层（M0–M2）开始探索钌（Ru）、钼（Mo）等无阻挡替代金属。",
+        "applications": "0.18 µm 至 2 nm 几乎所有逻辑处理器、GPU 与存储芯片后道（BEOL）10–15 层以上金属互连的核心制造模块。",
+        "params": "体铜电阻率 ~1.7 µΩ·cm | 低 k SiCOH k ≈ 2.5–3.0 | TaN/Ta 阻挡层 2–5 nm | ECP CuSO₄/H₂SO₄ 20–30 °C | 退火 150–250 °C | 多盘铜/阻挡层 CMP",
+        "tip": "双大马士革属于后道工艺（BEOL），在中道（MOL）接触孔之后循环执行十余次；初学者最常见的误区是以铝的思维认为“先铺铜再刻蚀”——对于铜互连，永远是先刻绝缘介质、再填铜、最后 CMP 磨平。"
+      },
+      "en": {
+        "summary": "Copper Dual Damascene inlays copper wires and vias simultaneously by etching trenches and vias into a low-k dielectric first, electroplating copper to fill both, and polishing back the overburden via CMP.",
+        "principle": "Copper offers lower bulk resistivity (~1.7 vs. ~2.7 µΩ·cm) and an order-of-magnitude better electromigration resistance than aluminum, but forms no volatile etch byproducts below ~250 °C and diffuses rapidly into SiO₂ and silicon to poison transistors. Named after ancient inlaid metalwork, Dual Damascene inverts the traditional subtractive metal flow: vias and line trenches are etched into a low-k interlayer dielectric (porous SiCOH, k ≈ 2.5–3.0) over an etch-stop layer (SiCN). A 2–5 nm diffusion barrier/liner (TaN/Ta or TaN/Co) and PVD Cu seed are deposited, followed by electrochemical plating (ECP) with organic accelerators, suppressors, and levelers that drive void-free \"bottom-up\" superfilling of both via and trench in one step. Multi-platen CMP removes excess copper down to the dielectric, and a SiCN cap seals the exposed copper surface.",
+        "steps": [
+          "Deposit SiCN etch-stop layer and low-k SiCOH interlayer dielectric",
+          "Pattern and etch both vias and line trenches into the dielectric (e.g., via-first or trench-first metal-hard-mask flow)",
+          "Deposit PVD/ALD diffusion barrier/liner (TaN/Ta or TaN/Co) and PVD Cu seed layer",
+          "Superfill vias and trenches simultaneously via Cu electroplating (ECP) and anneal at 150–250 °C for grain growth",
+          "Remove overburden Cu and barrier by multi-step CMP, then deposit a SiCN capping barrier"
+        ],
+        "pros": [
+          "Bypasses the inability to plasma-etch copper while enabling sub-30 nm multilevel interconnects",
+          "Forms both via and wire in one fill/CMP cycle, cutting via resistance and halving polishing steps",
+          "Low-resistivity Cu plus low-k dielectrics sharply cut BEOL RC delay and extend electromigration lifetime"
+        ],
+        "cons": [
+          "Mandatory barrier/liner takes up a growing fraction of sub-20 nm lines, raising effective resistivity via size effects",
+          "CMP dishing on wide lines and dielectric erosion in dense arrays require strict dummy-metal fill rules",
+          "Mechanically fragile porous low-k films suffer plasma damage and moisture uptake during etching and CMP"
+        ],
+        "history": "Developed by IBM (Edelstein et al., announced 1997 and shipped in 1998 at the 0.22/0.18 µm node), Copper Dual Damascene replaced subtractive RIE-etched Al-Cu interconnects that had served since the 1960s. It has remained the universal BEOL interconnect architecture from 180 nm down to 2 nm, with barrierless Ru/Mo only now emerging at the tightest M0–M2 layers.",
+        "applications": "Used repeatedly across 10–15+ metal layers in the BEOL of virtually every logic, GPU, and memory chip from 0.18 µm to 2 nm.",
+        "params": "Bulk Cu resistivity ~1.7 µΩ·cm | Low-k SiCOH k ≈ 2.5–3.0 | TaN/Ta barrier 2–5 nm | ECP CuSO₄/H₂SO₄ 20–30 °C | Anneal 150–250 °C | Multi-platen Cu/barrier CMP",
+        "tip": "Dual Damascene is a BEOL module repeated 10–15+ times after middle-of-line (MOL) contacts; avoid the classic misconception of depositing copper first and etching it—for copper, you ALWAYS etch the insulator first, plate copper into it, and polish off the excess."
+      }
+    },
+    "backside_power": {
+      "zh": {
+        "summary": "背面供电网络（BSPDN）在正面晶体管与信号布线完成后将晶圆翻转键合、把原硅衬底减薄至亚微米级，并在晶圆背面直接构建低阻供电铜网与纳米硅通孔。",
+        "principle": "在 2 nm 及以下节点，正面十余层密布的金属栈同时承载高速信号线与大电流电源/地线，底层超细导线造成高达数十毫伏的压降（IR Drop）与严重的布线拥堵。背面供电将信号与电源彻底物理分离：正面 BEOL 仅布设信号互连，完成后将器件晶圆倒扣并通过低温熔融键合（<300–400 °C）永久固定在硅载片上。随后通过机械背磨、CMP 及选择性刻蚀，将原约 775 µm 厚的硅衬底一路减薄至 <0.5–1 µm（常止步于预埋的 SiGe 刻蚀停止层）。最后借由红外套刻对准（精度 <5–10 nm）从背面刻蚀纳米硅通孔（nTSV）或直接背面源漏接触，连接至埋入式电源轨或晶体管源漏，并在背面用大马士革工艺制造宽而厚的低阻铜供电层。",
+        "steps": [
+          "完成正面晶体管（含预埋停止层或电源通孔焊盘）及纯信号 BEOL 互连",
+          "将器件晶圆翻转面朝下，与硅载片进行低温氧化层熔融键合（<300–400 °C）",
+          "经机械减薄、CMP 与选择性刻蚀，将原硅衬底从 ~775 µm 减薄至 <0.5–1 µm",
+          "借助红外对准从背面光刻并刻蚀纳米硅通孔（nTSV）或直接背面源漏接触孔",
+          "金属填充 nTSV，并在晶圆背面通过双大马士革工艺制作厚铜供电网络与外部焊盘"
+        ],
+        "pros": [
+          "电源无需穿行十余层细密正面金属，电源压降（IR Drop）降低约 25%–30%，显著提升最高工作频率",
+          "彻底解放正面底层布线拥堵，标准单元面积可微缩 5%–10% 并降低信号串扰",
+          "背面供电层节距宽松、铜线更厚，散热与电迁移裕量优于传统正面供电"
+        ],
+        "cons": [
+          "引入晶圆级永久键合、亚微米级极限减薄与双面加工，制造成本与良率控制难度陡增",
+          "背面纳米通孔与正面晶体管的套刻对准（<5–10 nm）需克服键合引起的晶圆非线性畸变",
+          "原硅衬底几乎被完全磨除并叠加载片氧化层，改变了芯片纵向散热路径（需协同热管理设计）"
+        ],
+        "history": "埋入式电源轨与背面供电架构由比利时微电子研究中心（imec）于 2019–2021 年系统验证，并由英特尔以“PowerVia”之名率先在 Intel 18A（2025 年）导入量产，台积电（A16 超级电轨，约 2026 年）与三星（约 2027 年）相继跟进。它打破了集成电路诞生六十余年来“电源与信号同居晶圆正面”的固有范式，成为 2 nm 以下延续性能微缩的关键系统级模块。",
+        "applications": "2 nm/1.8 nm 及以下高功耗密度数据中心 CPU、AI 训练加速器与高性能计算（HPC）芯片。",
+        "params": "衬底减薄 775 µm → <0.5–1 µm | 氧化层熔融键合 <300–400 °C | nTSV 直径 20–50 nm、深 200–500 nm | 背面套刻精度 <5–10 nm | IR 压降降低 25%–30%",
+        "tip": "BSPDN 是在正面全部 FEOL 与 BEOL 完工后才执行的晶圆级工艺（区别于传统仅用于封装的背面减薄）；常见误区是以为电流仍要绕道正面金属层——事实上电源直接从晶体管底部注入，正面彻底留给信号布线。"
+      },
+      "en": {
+        "summary": "Backside Power Delivery Network (BSPDN) bonds the finished frontside wafer face-down to a carrier, thins the original silicon substrate to under a micrometer, and routes low-resistance power directly from the wafer backside.",
+        "principle": "At 2 nm and below, routing both dense signals and high-current power rails through the same 15+ frontside metal layers causes severe wiring congestion and resistive voltage drop (IR drop). BSPDN decouples power from signal: after completing frontside FEOL transistors and a signal-only BEOL stack, the device wafer is flipped and permanently fusion-bonded (<300–400 °C) onto a silicon carrier wafer. Grinding, CMP, and selective etching thin the original ~775 µm silicon substrate down to <0.5–1 µm, often stopping on a buried SiGe etch-stop layer. Using infrared alignment (<5–10 nm overlay), nanoscale Through-Silicon Vias (nTSVs) or direct backside contacts are etched to link buried power rails or transistor S/D regions to thick, relaxed-pitch Damascene copper power grids built on the wafer backside.",
+        "steps": [
+          "Complete frontside FEOL transistors (with buried etch-stop or landing structures) and signal-only BEOL",
+          "Flip and fusion-bond the device wafer face-down onto a silicon carrier wafer (<300–400 °C)",
+          "Grind, CMP, and selectively etch the original silicon substrate from ~775 µm down to <0.5–1 µm",
+          "Pattern and etch backside nano-TSVs (or direct backside S/D contacts) using IR overlay alignment",
+          "Fill nTSVs and build thick Damascene copper power-delivery layers and external pads on the backside"
+        ],
+        "pros": [
+          "Cuts power-grid IR drop by ~25–30% by bypassing narrow frontside metal layers, boosting clock frequency",
+          "Relieves frontside routing congestion, shrinking standard-cell area by ~5–10% and lowering signal crosstalk",
+          "Relaxed backside pitches allow thick, low-resistance copper power rails with strong electromigration margin"
+        ],
+        "cons": [
+          "Adds wafer-to-wafer bonding, extreme sub-micron thinning, and double-sided processing cost",
+          "Sub-10 nm backside-to-frontside overlay must compensate for bond-induced wafer distortion",
+          "Removing the bulk silicon substrate and adding a bonded oxide layer complicates thermal dissipation paths"
+        ],
+        "history": "Pioneered conceptually by imec (2019–2021) and commercialized first by Intel as \"PowerVia\" on Intel 18A (~2025), followed by TSMC's Super Power Rail (A16, ~2026) and Samsung (~2027), BSPDN breaks the 60-year convention of routing power and signals on the same wafer face. It complements GAA nanosheets as a foundational scaling booster for the sub-2 nm era.",
+        "applications": "High-power-density data-center CPUs, AI accelerators, and HPC processors at the 2 nm/1.8 nm nodes and beyond.",
+        "params": "Substrate thinning 775 µm to <0.5–1 µm | Fusion bond <300–400 °C | nTSV 20–50 nm diameter, 200–500 nm deep | Backside overlay <5–10 nm | IR drop reduced ~25–30%",
+        "tip": "BSPDN runs AFTER the entire frontside FEOL and BEOL are completed (unlike conventional wafer thinning done solely for packaging); do not assume power still travels through frontside metal layers—BSPDN feeds current straight into the bottom of the transistors while leaving the frontside purely for signals."
+      }
+    }
+  },
+  "cat": {
+    "module": {
+      "zh": "器件模块是将光刻、刻蚀、薄膜淀积、离子注入、热处理与平坦化等单项工艺按严密时序编排而成的宏观集成单元，用于在晶圆上直接构筑隔离、栅堆叠、三维沟道与多层互连等功能结构。从 1968 年的自对准多晶硅栅到 2025 年的背面供电，每当单纯的光学微缩撞上物理高墙，正是这些架构级模块的跃迁续写了摩尔定律。理解单项工艺如何耦合为完整模块，是从认识单台晶圆厂设备迈向掌握整套芯片集成工艺的关键桥梁。",
+      "en": "Device modules are integrated macro-sequences that orchestrate individual unit processes—lithography, etching, deposition, implantation, thermal annealing, and CMP—to build complete functional structures such as isolation, gate stacks, 3D channels, and multilevel interconnects. Spanning from the 1968 self-aligned polysilicon gate to 2025 backside power delivery, these architectural breakthroughs sustained Moore's Law whenever optical shrinking alone hit physical walls. Understanding how unit steps interlock into modules bridges the gap between individual fab tools and full-flow semiconductor integration."
+    }
+  }
+}

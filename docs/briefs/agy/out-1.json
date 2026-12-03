@@ -1,0 +1,732 @@
+{
+  "proc": {
+    "rca_clean": {
+      "zh": {
+        "summary": "RCA 标准清洗是由两步过氧化氢基湿法槽液（SC-1 与 SC-2）组成的经典硅片清洗工艺，用于彻底去除表面微粒、轻度有机物与金属离子污染。",
+        "principle": "RCA 清洗利用强氧化剂过氧化氢（H₂O₂）分别配合碱性氨水与酸性盐酸，实现互补的污染物去除机制。第一步 SC-1（NH₄OH:H₂O₂:H₂O，又称 APM）在 70–80 °C 下使硅片表面氧化生成氧化膜并被氨水以约 0.2–0.5 nm/min 的速率微蚀刻（undercut），同时碱性环境赋予硅片表面与颗粒同号负 Zeta 电位，依靠静电排斥剥离微粒并氧化轻度有机物。第二步 SC-2（HCl:H₂O₂:H₂O，又称 HPM）在 70–80 °C 下几乎不刻蚀硅，却能将 Na⁺、K⁺ 等碱金属及 Fe、Cu、Al、Zn 等过渡金属转化为可溶性氯配合物脱附。现代改良 RCA 工艺常在 SC-1 与 SC-2 之间插入一步稀释氢氟酸（DHF）漂洗，以剥离包裹金属杂质的化学氧化层。",
+        "steps": [
+          "SC-1（APM）槽液浸泡 5–10 min（70–80 °C）去颗粒与有机物",
+          "高纯去离子水（UPW）溢流漂洗",
+          "可选：稀释 HF（DHF）短时漂洗去除含金属的化学氧化层并漂洗",
+          "SC-2（HPM）槽液浸泡 5–10 min（70–80 °C）去金属离子",
+          "高纯去离子水终漂与异丙醇（IPA）/ 马兰戈尼（Marangoni）干燥"
+        ],
+        "pros": [
+          "单套流程可协同去除颗粒、轻度有机物与痕量金属（<10¹⁰ atoms/cm²）",
+          "SC-2 对硅基体几乎无刻蚀，不破坏器件几何尺寸",
+          "工艺成熟稳定，批次槽式与单片设备均高度标准化",
+          "反应后在硅表面留下均匀的亲水性化学氧化层，抑制空气中微粒再吸附"
+        ],
+        "cons": [
+          "SC-1 的微蚀刻会导致裸硅表面粗糙度（RMS）略有上升",
+          "化学品与高纯去离子水消耗量大，废液处理成本高",
+          "无法去除厚重光刻胶或高剂量注入后的碳化有机残留",
+          "仅适用于前段工艺（FEOL），会剧烈腐蚀铝、铜等暴露金属互连"
+        ],
+        "history": "1965 年，美国无线电公司（RCA）实验室的 Werner Kern 与 David Puotinen 发明了这套清洗配方，并于 1970 年在《RCA Review》公开发表。它首次解决了热氧化前痕量碱金属和重金属引发的 MOS 阈值电压漂移与栅氧击穿难题，成为半个多世纪以来集成电路前段清洗的黄金基准。尽管现代先进产线已大幅稀释药液配比（如 SC-1 从经典的 1:1:5 稀释至 1:2:50）并转向单片清洗机台，但 APM/HPM 的核心化学体系至今仍不可替代。",
+        "applications": "广泛用于栅氧化、外延生长、多晶硅沉积和高温扩散/退火等前段关键工艺之前的硅片终清洗，也是新建或再生硅片的标准出厂清洗流程。",
+        "params": "SC-1: NH₄OH:H₂O₂:H₂O = 1:1:5–1:2:50，70–80 °C，5–10 min；SC-2: HCl:H₂O₂:H₂O = 1:1:6–1:1:50，70–80 °C，5–10 min；金属残留 <10¹⁰ atoms/cm²",
+        "tip": "RCA 清洗必须放在高温炉管工艺（如栅氧化或扩散）之前，因为哪怕极微量的 Fe、Cu 或 Na⁺ 在 >800 °C 下也会迅速扩散进硅体或氧化层导致器件失效；注意标准 RCA 结束后表面留有约 0.8–1.2 nm 的化学氧化层，若下道工艺需要裸硅（如外延或硅化物），须在最后增加一步 HF 漂洗。"
+      },
+      "en": {
+        "summary": "The RCA Standard Clean is a two-step hydrogen peroxide-based wet cleaning sequence (SC-1 and SC-2) that removes particles, light organic residues, and metallic contaminants from silicon wafers.",
+        "principle": "RCA cleaning pairs hydrogen peroxide (H₂O₂) first with an alkaline solution and then with an acidic solution to address complementary contaminant classes. Standard Clean 1 (SC-1, or APM: NH₄OH:H₂O₂:H₂O at 70–80 °C) oxidizes light organics and gently etches the silicon surface at ~0.2–0.5 nm/min to undercut particles, while the high-pH ambient imparts negative zeta potentials to both wafer and particles to prevent re-deposition by electrostatic repulsion. Standard Clean 2 (SC-2, or HPM: HCl:H₂O₂:H₂O at 70–80 °C) does not etch silicon, instead dissolving alkali ions (Na⁺, K⁺) and transition metals (Fe, Cu, Al, Zn) as soluble chloro-complexes. Modern modified RCA flows often insert a dilute HF (DHF) dip between SC-1 and SC-2 to strip the chemical oxide that can trap metallic impurities.",
+        "steps": [
+          "SC-1 (APM) immersion at 70–80 °C for 5–10 min to remove particles and light organics",
+          "Ultrapure deionized water (UPW) overflow rinse",
+          "Optional dilute HF (DHF) dip and rinse to strip metal-bearing chemical oxide",
+          "SC-2 (HPM) immersion at 70–80 °C for 5–10 min to dissolve metallic contaminants",
+          "Final UPW rinse and IPA/Marangoni or spin drying"
+        ],
+        "pros": [
+          "Removes particles, light organics, and trace metals (<10¹⁰ atoms/cm²) in one standardized flow",
+          "SC-2 removes metals without etching the silicon substrate",
+          "Mature, reproducible chemistry compatible with both batch benches and single-wafer tools",
+          "Leaves a uniform hydrophilic chemical oxide (~1 nm) that resists airborne particle adsorption"
+        ],
+        "cons": [
+          "SC-1 undercutting can slightly increase bare silicon surface microroughness",
+          "High consumption of ultrapure water and high-purity chemicals",
+          "Ineffective against heavy baked photoresist or high-dose implanted carbon crusts",
+          "Restricted to front-end-of-line (FEOL); rapidly corrodes exposed metals such as Al and Cu"
+        ],
+        "history": "Developed by Werner Kern and David Puotinen at RCA Laboratories in 1965 and published in the RCA Review in 1970, the RCA clean solved the sodium and heavy-metal contamination that plagued early MOS gate oxides. It became the universal benchmark for pre-furnace wafer preparation across the entire semiconductor industry. While modern fabs use far more dilute mixtures (e.g., 1:2:50 instead of the original 1:1:5) on single-wafer spin platforms, the core SC-1/SC-2 chemistry remains foundational today.",
+        "applications": "Used universally as the pre-diffusion, pre-gate-oxidation, pre-epitaxy, and pre-deposition clean in FEOL processing, as well as for incoming silicon wafer qualification.",
+        "params": "SC-1: NH₄OH:H₂O₂:H₂O = 1:1:5 to 1:2:50, 70–80 °C, 5–10 min; SC-2: HCl:H₂O₂:H₂O = 1:1:6 to 1:1:50, 70–80 °C, 5–10 min; residual metals <10¹⁰ atoms/cm²",
+        "tip": "Always run an RCA clean immediately before high-temperature furnace steps because trace Na⁺, Fe, or Cu diffuse rapidly above 800 °C and ruin gate-oxide reliability; remember that RCA leaves a ~0.8–1.2 nm hydrophilic chemical oxide, so add a final HF dip only when bare silicon is required (e.g., epitaxy or silicidation)."
+      }
+    },
+    "piranha_clean": {
+      "zh": {
+        "summary": "SPM 食人鱼清洗是利用高温浓硫酸与双氧水混合液强氧化分解硅片表面重度有机物和光刻胶残留的湿法工艺。",
+        "principle": "SPM（Sulfuric Peroxide Mixture）通常将 96–98% 浓硫酸（H₂SO₄）与 30% 双氧水（H₂O₂）按 3:1 至 4:1 的体积比混合，二者发生强放热反应并生成具有极强氧化能力的过一硫酸（卡罗酸，H₂SO₅）及活性氧自由基。硫酸首先使高分子有机物脱水碳化，随后 H₂SO₅ 与活性氧将碳氢化合物彻底氧化为气态 CO₂ 与 H₂O，从而实现无残留剥离。由于氧化还原反应极为剧烈，槽液工作温度维持在 100–130 °C，同时会在裸硅表面生成一层约 1 nm 厚的致密亲水化学氧化层。",
+        "steps": [
+          "按比例混合浓 H₂SO₄ 与 H₂O₂ 并升温至 100–130 °C（强放热）",
+          "硅片浸入或单片喷淋 SPM 药液 5–15 min 氧化分解重度有机物",
+          "热去离子水（60–80 °C）快排漂洗（QDR）以防硫酸盐析出结晶",
+          "常温超纯水终漂并转入 SC-1 清洗或干燥"
+        ],
+        "pros": [
+          "对普通光刻胶及重度有机污染物的氧化去除能力极强且无碳残留",
+          "对单晶硅、热氧化 SiO₂ 与 Si₃N₄ 具有极高选择比，几乎不刻蚀衬底",
+          "反应自放热且工艺窗口宽，成本低于全干法剥胶",
+          "可有效清除部分表面金属氧化物杂质"
+        ],
+        "cons": [
+          "对铝、铜、钨、钛等所有金属膜层均有剧烈腐蚀，绝对禁用于含裸露金属的工序",
+          "无法单独去除高剂量离子注入（>10¹⁵ cm⁻²）形成的碳化硬壳光刻胶",
+          "若漂洗不彻底，残留硫酸根与空气中氨气或后续 SC-1 反应会生成硫酸铵雾斑（haze）缺陷",
+          "高温强酸强氧化性带来较高安全风险，废硫酸回收与中和负担重"
+        ],
+        "history": "SPM 清洗于 1970 年代随平面工艺和大尺寸光刻胶去除需求而普及，因能“吞噬”一切有机残渣而被工程师俗称为“食人鱼（Piranha）”溶液。随着 1980 年代后高剂量离子注入光刻胶碳化问题加剧，产线形成了“氧气等离子体灰化（Ashing）+ SPM 湿法清残”的经典组合。在 300 mm 先进产线中，为减少浓硫酸消耗，部分非重度去胶环节已改用热单片 SPM 喷淋或臭氧去离子水（DIO₃）工艺，但 SPM 仍是前段重度去胶的核心手段。",
+        "applications": "主要用于前段光刻与离子注入后的光刻胶残留剥离，以及进入 RCA 清洗前的重度有机污染预清洗。",
+        "params": "H₂SO₄(96%):H₂O₂(30%) = 3:1–4:1（单片可达 10:1），100–130 °C，槽式 5–15 min / 单片 60–120 s",
+        "tip": "切勿将含裸露金属层的硅片放入 SPM；若用于高剂量离子注入后的去胶，必须先做 O₂ 等离子体灰化破除表面碳化硬壳再做 SPM，且 SPM 后务必用热去离子水充分漂洗，避免残留 SO₄²⁻ 与后续 SC-1 中的 NH₄⁺ 结合产生晶体雾斑。"
+      },
+      "en": {
+        "summary": "Piranha (SPM) cleaning uses a hot mixture of concentrated sulfuric acid and hydrogen peroxide to aggressively oxidize and strip heavy organic residues and photoresist from silicon wafers.",
+        "principle": "Sulfuric Peroxide Mixture (SPM) combines 96–98% H₂SO₄ and 30% H₂O₂ (typically 3:1 to 4:1 by volume) in a strongly exothermic reaction that generates peroxymonosulfuric acid (Caro's acid, H₂SO₅) and atomic oxygen radicals. Concentrated sulfuric acid dehydrates organic polymers while Caro's acid and oxygen radicals oxidize carbon-hydrogen chains completely into volatile CO₂ and water. Operating at 100–130 °C, SPM removes heavy organics cleanly without etching Si, SiO₂, or Si₃N₄, leaving behind a ~1 nm hydrophilic chemical oxide on bare silicon.",
+        "steps": [
+          "Mix concentrated H₂SO₄ and H₂O₂ (exothermic) and stabilize bath or dispense at 100–130 °C",
+          "Expose wafers to SPM for 5–15 min (batch) or 60–120 s (single-wafer) to oxidize organics",
+          "Perform hot UPW quick-dump rinse (60–80 °C) to remove viscous sulfuric acid thoroughly",
+          "Complete room-temperature UPW rinse and proceed to SC-1 clean or drying"
+        ],
+        "pros": [
+          "Exceptional oxidizing power for stripping heavy organic residues and un-implanted photoresist",
+          "High selectivity—does not attack bare silicon, thermal SiO₂, or Si₃N₄",
+          "Self-heating exothermic chemistry with wide process margin and low material cost",
+          "Also dissolves certain metallic oxides from the wafer surface"
+        ],
+        "cons": [
+          "Violently corrodes exposed metals (Al, Cu, W, Ti); strictly prohibited in BEOL",
+          "Cannot strip the heavily cross-linked carbon crust left by high-dose ion implantation (>10¹⁵ cm⁻²) alone",
+          "Incomplete rinsing leaves residual sulfates that react with NH₃ or SC-1 to form ammonium sulfate haze",
+          "Hazardous hot strong acid/oxidizer requiring heavy chemical abatement and waste handling"
+        ],
+        "history": "Adopted widely in the 1970s as integrated circuit photolithography required residue-free resist removal before high-temperature furnaces, SPM earned the nickname Piranha for devouring organic material. When high-dose ion implantation created hardened resist crusts in the 1980s, fabs paired O₂ plasma ashing ahead of SPM. In modern 300 mm fabs, high-temperature single-wafer SPM dispense and ozonated DI water (DIO₃) reduce sulfuric acid usage, yet SPM remains standard for heavy FEOL resist strip.",
+        "applications": "Used in FEOL processing for post-lithography and post-implant photoresist residue removal, and as a pre-clean before RCA cleaning whenever heavy organic contamination is present.",
+        "params": "H₂SO₄ (96%):H₂O₂ (30%) = 3:1–4:1 (up to 10:1 single-wafer), 100–130 °C, 5–15 min (batch) or 60–120 s (single-wafer)",
+        "tip": "Never immerse wafers with exposed metal layers in SPM; for high-dose implanted resist, always run O₂ plasma ashing first to crack the carbonized crust, and follow SPM with a thorough hot DI water rinse before SC-1 to prevent sulfate haze defects."
+      }
+    },
+    "hf_dip": {
+      "zh": {
+        "summary": "HF 稀释漂洗利用低浓度氢氟酸水溶液高选择性地剥离硅表面自然氧化层或化学氧化层，获得氢终端化的洁净裸硅表面。",
+        "principle": "裸硅暴露于洁净室空气中会在数小时内自发生长 0.8–2 nm 厚的自然氧化层（Native Oxide），阻碍外延晶格匹配或形成高阻界面层。室温下的稀释氢氟酸（DHF，通常为 0.5%–2% 质量分数，如 49% HF 按 1:100 稀释）依据总反应 SiO₂ + 6 HF → H₂SiF₆(aq) + 2 H₂O 将二氧化硅转化为可溶性氟硅酸，其中起主导刻蚀作用的是 HF₂⁻ 与未解离的 HF 分子。由于氢氟酸对单晶硅的刻蚀速率近乎为零，刻蚀会在 Si/SiO₂ 界面精确自停止，同时氟-硅键迅速被去离子水或 HF 中的氢取代，最终形成化学钝化的硅-氢键（Si–H）疏水表面（水接触角 >70°）。",
+        "steps": [
+          "在常温（20–25 °C）DHF 槽液中浸泡或单片喷淋 15–120 s 剥离氧化层",
+          "监测疏水态转变并控制过刻蚀量以防损伤邻近场氧化层",
+          "高纯去离子水短时溢流漂洗（避免水中溶解氧导致再生氧化）",
+          "异丙醇（IPA）/ 马兰戈尼（Marangoni）低氧干燥，防止水渍（watermark）生成"
+        ],
+        "pros": [
+          "对 SiO₂/Si 刻蚀选择比近乎无穷大，实现原子级自停止",
+          "室温操作，刻蚀速率可通过浓度（1:50–1:500）精确控制在 1–10 nm/min",
+          "同步去除嵌在自然氧化层或化学氧化层中的痕量金属杂质",
+          "形成的 Si–H 终端可在短时间内抑制空气氧化，满足外延与硅化界面要求"
+        ],
+        "cons": [
+          "疏水裸硅表面极易在干燥时产生硅酸水渍（watermark）缺陷并吸附空气颗粒与有机物",
+          "Si–H 钝化仅维持数十分钟至数小时，对后续入炉等待时间（Q-time）限制极为严格",
+          "会各向同性侧向钻蚀同一晶圆上暴露的浅槽隔离（STI）或侧墙氧化硅",
+          "在深宽比高、间距 <20 nm 的纳米图形中，液相表面张力易引发图形倒塌"
+        ],
+        "history": "HF 去氧化工艺自 1960–1970 年代平面硅器件早期即成为基础步骤，并在 1970 年代末至 1980 年代正式融入“改良 RCA（SC-1/DHF/SC-2 或 HF-last）”流程，以适配薄栅氧化层和选择性外延需求。进入 28 nm 以下 FinFET 与 3D NAND 节点后，为消除液体毛细力引起的图形倒塌并实现更高选择比，产线在关键界面处已逐步引入无水气相 HF（Vapor HF）及基于 NF₃/NH₃ 等离子体的干法化学氧化层去除（如 SiCoNi/COR）来补充或替代湿法 HF 漂洗。",
+        "applications": "用于高质量栅氧化前、硅/硅锗外延生长前、自对准金属硅化物（Salicide）沉积前以及接触孔底部的自然氧化层清除。",
+        "params": "0.5%–2% DHF（49% HF:H₂O = 1:100–1:50），20–25 °C，热氧化硅刻蚀速率 2–10 nm/min，时间 15–120 s",
+        "tip": "HF 漂洗后得到的是疏水裸硅，极易在空气中重新长出自然氧化层并沾污有机物，因此必须严格控制到下道氧化/外延/溅射设备的等待时间（Q-time，通常 1–4 小时以内），且干燥时必须采用低氧马兰戈尼或 IPA 干燥以避免水渍缺陷。"
+      },
+      "en": {
+        "summary": "An HF dip uses dilute hydrofluoric acid at room temperature to selectively strip native or chemical silicon dioxide, exposing a clean, hydrogen-terminated bare silicon surface.",
+        "principle": "Bare silicon rapidly forms a 0.8–2 nm native oxide in cleanroom air, which degrades epitaxial crystal quality and increases contact resistance. Dilute HF (DHF, typically 0.5–2 wt% HF, such as 1:100 of 49% HF in DI water) dissolves SiO₂ at 20–25 °C via SiO₂ + 6 HF → H₂SiF₆(aq) + 2 H₂O, driven primarily by HF₂⁻ and undissociated HF species. Because HF does not etch elemental silicon, etching self-stops cleanly at the Si/SiO₂ interface, leaving a hydrophobic, hydrogen-passivated (Si–H) surface with a water contact angle above 70°.",
+        "steps": [
+          "Immerse or spin-dispense room-temperature DHF (20–25 °C) for 15–120 s to strip native oxide",
+          "Limit over-etch to avoid recessing adjacent isolation or spacer oxides",
+          "Perform brief low-dissolved-oxygen UPW rinse",
+          "Dry immediately using IPA/Marangoni drying to prevent silicic acid watermarks"
+        ],
+        "pros": [
+          "Virtually infinite etch selectivity of SiO₂ over crystalline silicon",
+          "Room-temperature process with easily tuned etch rates (1–10 nm/min via dilution)",
+          "Simultaneously lifts out metallic impurities trapped inside the native or chemical oxide",
+          "Produces a clean Si–H terminated surface required for epitaxy and silicidation"
+        ],
+        "cons": [
+          "Hydrophobic bare silicon is prone to watermarks during drying and attracts airborne particles/organics",
+          "Hydrogen passivation lasts only minutes to hours, imposing strict queue-time (Q-time) limits",
+          "Isotropically recesses exposed STI or spacer SiO₂ elsewhere on the wafer",
+          "Liquid surface tension can cause pattern collapse in sub-20 nm high-aspect-ratio features"
+        ],
+        "history": "Dilute HF dips have been used since early planar silicon fabrication (~1960s–1970s) and were codified into HF-last and modified RCA sequences in the 1970s–1980s as ultra-thin gate oxides and epitaxy demanded oxide-free interfaces. At sub-28 nm FinFET and 3D NAND nodes, anhydrous vapor HF and dry plasma-assisted chemical oxide removal (COR/SiCoNi using NF₃/NH₃) increasingly supplement wet HF dips to prevent capillary pattern collapse.",
+        "applications": "Essential immediately before gate oxidation, Si/SiGe selective epitaxy, metal silicidation (NiSi/TiSi₂), and metal contact plug fill.",
+        "params": "0.5–2% DHF (49% HF:H₂O = 1:100 to 1:50), 20–25 °C, thermal SiO₂ etch rate 2–10 nm/min, 15–120 s",
+        "tip": "An HF-last wafer is hydrophobic and re-oxidizes quickly in air, so it must enter the next oxidation, epitaxy, or metal deposition tool within a strict Q-time (typically 1–4 hours) and must be dried via low-oxygen Marangoni/IPA drying rather than simple spin-drying."
+      }
+    },
+    "megasonic_clean": {
+      "zh": {
+        "summary": "单片兆声/喷淋清洗在高速旋转单片腔室内将兆赫兹级高频声波与稀释清洗药液结合，高效剥离晶圆表面亚百纳米微粒而不损伤硅衬底。",
+        "principle": "与易引发剧烈空化爆裂并打伤微细图形的传统超声波（20–100 kHz）不同，兆声清洗采用 0.7–3 MHz（典型约 0.8–1 MHz）高频压电换能器，在药液中产生极薄的声学边界层（约 0.5 µm）与稳定微空化及强劲的声流（acoustic streaming）。声流作用力可直接穿透边界层，克服小颗粒与晶圆间的范德华粘附力，将低至 20–50 nm 的微粒剥离；配合同步喷淋的稀释 SC-1、功能水（如溶氢水 H₂-DIW 或溶二氧化碳水 CO₂-DIW），借静电排斥防止微粒再沉积。由于单片腔室每次仅处理一片新鲜药液覆盖的晶圆，彻底消除了批次槽洗中的交叉污染。",
+        "steps": [
+          "晶圆真空或机械卡盘夹持并在单片腔室内以 300–1000 rpm 旋转",
+          "同步喷淋稀释 SC-1 或功能去离子水（H₂-DIW / CO₂-DIW）形成均匀液膜",
+          "扫描式棒状或喷嘴式兆声换能器（0.8–1 MHz）低功率扫过全片剥离微粒",
+          "超纯水旋转漂洗并切换高速甩干或 IPA 蒸气辅助干燥"
+        ],
+        "pros": [
+          "对亚 100 nm 微粒去除效率（PRE）高，远优于纯化学浸泡清洗",
+          "单片新鲜药液处理，杜绝晶圆间交叉污染且易于精准控制每片刻蚀量",
+          "相比传统超声波空化冲击柔和，不产生硅衬底微裂纹",
+          "可与 CO₂-DIW 联用抑制静电放电（ESD）及图形腐蚀"
+        ],
+        "cons": [
+          "若声功率密度控制不当，仍会击断高深宽比精细图形（如 FinFET 鳍片、DRAM 深电容）",
+          "单腔产能低于传统 50 片批次槽式机台，设备占地与单机成本较高",
+          "纯物理清洗无法去除金属离子与重度有机物，必须配合化学药液",
+          "对晶圆中心与边缘的声场均匀性及驻波控制要求极高"
+        ],
+        "history": "兆声清洗由 RCA 实验室的 Alan Mayer 与 Stanley Shwartzman 于 1979 年发明，最初用于批次槽式清洗以配合 SC-1 去除微米级颗粒。进入 1990 年代末至 2000 年代，随 200 mm 向 300 mm 晶圆过渡，DNS（现 Screen）、TEL 与 SEZ 等设备商将棒状/喷嘴式兆声技术集成进单片旋转清洗平台，大幅提升了颗粒控制与工艺灵活性。在 20 nm 以下 FinFET 与 GAA 节点，为保护极脆弱的纳米鳍片，产线常采用脉冲低功率兆声，或改用二流体微雾喷淋（two-fluid spray）与低温气溶胶清洗。",
+        "applications": "广泛用于 200/300 mm 产线中 CMP 化学机械平坦化后清洗、光刻前背面/正面颗粒清除、干法刻蚀后残渣清除及前段单片 RCA 清洗。",
+        "params": "频率 0.7–3 MHz（常用 0.8–1 MHz），功率密度 0.5–3 W/cm²，转速 300–1000 rpm，时间 30–90 s，介质为稀释 SC-1 或 H₂/CO₂-DIW",
+        "tip": "兆声清洗提供的是物理剥离能量而非独立化学刻蚀，必须与防再吸附药液（如稀释 SC-1 或溶氢水）协同使用；且在含高深宽比脆弱图形的工艺步骤上务必严格校准兆声功率与溶气含量，切忌盲目加大功率导致图形倒塌。"
+      },
+      "en": {
+        "summary": "Single-wafer megasonic and spray cleaning combines megahertz acoustic waves with fresh dilute chemistry on a spinning wafer to dislodge sub-100 nm particles without damaging the silicon substrate.",
+        "principle": "Unlike conventional ultrasonic cleaning (20–100 kHz), whose violent transient cavitation pits silicon and destroys device patterns, megasonic transducers operate at 0.7–3 MHz (typically ~0.8–1 MHz) to generate a thin (~0.5 µm) acoustic boundary layer, strong acoustic streaming, and gentle stable micro-cavitation. This localized fluid shear overcomes van der Waals adhesion to lift particles down to 20–50 nm off the wafer surface. Simultaneously dispensed dilute SC-1 or gasified DI water (H₂-DIW or CO₂-DIW) maintains electrostatic repulsion so detached particles flush away cleanly, while single-wafer spin processing eliminates batch-to-batch cross-contamination.",
+        "steps": [
+          "Mount and spin the wafer at 300–1000 rpm in a single-wafer process chamber",
+          "Dispense fresh dilute SC-1 or gasified UPW (H₂-DIW / CO₂-DIW) across the wafer",
+          "Sweep a rod or nozzle megasonic transducer (0.8–1 MHz) across the wafer to dislodge particles",
+          "Rinse with UPW and perform high-speed spin or IPA-assisted drying"
+        ],
+        "pros": [
+          "High particle removal efficiency (PRE) for sub-100 nm particles compared to static wet baths",
+          "Single-wafer fresh chemical dispense eliminates cross-contamination and improves uniformity",
+          "Far gentler than ultrasonic cavitation, avoiding substrate pitting",
+          "CO₂-DIW integration suppresses electrostatic discharge (ESD) during spinning"
+        ],
+        "cons": [
+          "Excess acoustic power can still fracture fragile high-aspect-ratio structures (FinFETs, DRAM pillars)",
+          "Lower per-chamber throughput and higher tool cost than 50-wafer batch benches",
+          "Provides physical detachment only; must be paired with chemistry for organics or metals",
+          "Requires tight control of dissolved gas and acoustic field uniformity from center to edge"
+        ],
+        "history": "Megasonic cleaning was invented by Alan Mayer and Stanley Shwartzman at RCA Laboratories in 1979 for batch quartz tanks. During the 1990s and the 200 mm-to-300 mm transition, equipment leaders such as DNS (Screen), TEL, and SEZ pioneered single-wafer spin cleaners with scanning rod and nozzle megasonic transducers to eliminate batch cross-contamination. At sub-20 nm FinFET and GAA nodes, pulsed low-power megasonics, two-fluid aerosol sprays, and cryogenic aerosols are used to prevent pattern damage.",
+        "applications": "Widely deployed on 200 mm and 300 mm lines for post-CMP cleaning, pre-lithography defect reduction, post-etch residue removal, and single-wafer FEOL RCA cleans.",
+        "params": "Frequency 0.7–3 MHz (typical 0.8–1 MHz), power density 0.5–3 W/cm², spin 300–1000 rpm, 30–90 s with dilute SC-1 or H₂/CO₂-DIW",
+        "tip": "Megasonics is a physical assist rather than a standalone etchant—it must be paired with dilute SC-1 or H₂-DIW to stop particles from re-attaching, and power must be carefully qualified on patterned high-aspect-ratio wafers to avoid knocking down fine lines."
+      }
+    },
+    "dry_oxidation": {
+      "zh": {
+        "summary": "干氧热氧化在 800–1150 °C 高温纯氧环境中使硅表面热生长出极致密、界面态密度极低的二氧化硅（SiO₂）薄膜。",
+        "principle": "干氧热氧化遵循化学反应 Si(s) + O₂(g) → SiO₂(s)，其动力学由经典的 Deal-Grove 模型描述。气态 O₂ 分子扩散穿过已生成的 SiO₂ 层到达 Si/SiO₂ 界面并与硅发生氧化反应：在薄膜初期受界面反应速率控制，厚度随时间呈线性增长；当膜厚增厚后转为受 O₂ 扩散控制，厚度与时间平方根（√t）成正比。由于每生成 1 nm 厚的 SiO₂ 需消耗约 0.44 nm 的衬底硅（体积膨胀约 2.27 倍），氧化界面持续向硅体内部推进，从而天然获得原子级洁净、无损伤的 Si/SiO₂ 界面。",
+        "steps": [
+          "硅片完成 RCA 清洗与 HF 去自然氧化层后装入石英舟",
+          "炉管在惰性 N₂（含微量 O₂ 防点蚀）中以 5–10 °C/min 升温至 850–1050 °C",
+          "切换高纯干 O₂（常掺 1–3% HCl 或 DCE 钝化钠离子）恒温氧化",
+          "切换高纯 N₂ 原位高温退火 15–30 min 以降低固定电荷与界面态密度",
+          "程序降温至 600–700 °C 后出舟"
+        ],
+        "pros": [
+          "氧化膜结构最致密，击穿电场强度高达 10–15 MV/cm",
+          "Si/SiO₂ 界面态密度（Dᵢₜ）极低（<10¹⁰ cm⁻²·eV⁻¹），电学可靠性最佳",
+          "生长速率较慢且可控，非常适合 5–50 nm 精密薄氧化层",
+          "几乎不引入羟基（–OH）缺陷，抗热载流子与偏压温度不稳定性强"
+        ],
+        "cons": [
+          "生长速率比湿氧氧化慢 5–10 倍（1000 °C 下仅约 20–50 nm/h），不适合制备微米级厚膜",
+          "高温长时工艺热预算大，会引发已有掺杂区显著再扩散",
+          "厚膜生长对不同晶面（(111) 快于 (100)）及凸凹拐角处易产生氧化应力",
+          "极薄氧化层（<3 nm）在传统炉管中受升降温与装片时间影响，均匀性难控"
+        ],
+        "history": "1957 年，贝尔实验室的 Carl Frosch 与 Lincoln Derick 发现热生长 SiO₂ 可作为杂质扩散掩膜；1959 年，Mohamed Atalla 进一步证明干氧热氧化可有效钝化硅表面悬挂键，直接促成了仙童半导体 Jean Hoerni 的平面工艺（1959）及首只硅 MOSFET（Kahng 与 Atalla，1959–1960）。1965 年，仙童实验室的 Bruce Deal 与 Andy Grove 建立了定量描述热氧化规律的 Deal-Grove 模型。在 45 nm 以下先进逻辑栅极中，干氧栅氧已被氮氧化硅（SiON）、ISSG 与 HfO₂ 高 k 介质取代，但仍在模拟/高压器件、衬垫氧化层和 SiC 栅氧中广泛应用。",
+        "applications": "主要用于经典 MOSFET 栅氧化层、EEPROM/Flash 隧穿氧化层、高可靠性电容介质以及氮化硅沉积前的缓冲衬垫氧化层（Pad Oxide）。",
+        "params": "纯 O₂（可选 1–3% HCl），850–1050 °C，常压 1 atm，典型速率 15–50 nm/h（1000 °C），膜厚 5–100 nm，击穿场强 10–15 MV/cm",
+        "tip": "干氧氧化前务必执行 RCA 清洗和 HF 去自然氧化层，且要牢记 SiO₂ 并非“堆”在硅表面上，而是有 44% 的厚度向下吃进了硅衬底；切勿用干氧去生长 1 µm 厚的场氧化层，耗时过长且热预算过高。"
+      },
+      "en": {
+        "summary": "Dry thermal oxidation grows an ultra-dense, low-defect silicon dioxide (SiO₂) film by reacting silicon with pure oxygen gas at 800–1150 °C.",
+        "principle": "Dry oxidation follows Si(s) + O₂(g) → SiO₂(s) and is governed by the Deal-Grove model. Molecular O₂ diffuses through the existing SiO₂ layer to react at the Si/SiO₂ interface, producing linear growth in the thin reaction-limited regime and parabolic (∝ √t) growth in the thick diffusion-limited regime. Every 1.0 nm of SiO₂ formed consumes 0.44 nm of silicon (a ~2.27× volume expansion), continuously burying the original surface to yield an atomically clean, low-trap Si/SiO₂ interface.",
+        "steps": [
+          "Perform RCA clean and HF native-oxide strip, then load wafers into quartz boats",
+          "Ramp furnace in N₂ (with trace O₂ to prevent silicon pitting) at 5–10 °C/min to 850–1050 °C",
+          "Switch to ultrapure dry O₂ (often with 1–3% HCl or DCE to getter Na⁺) for target thickness",
+          "Perform in-situ N₂ post-oxidation anneal (15–30 min) to lower fixed oxide charge and interface traps",
+          "Cool down controllably to 600–700 °C and unload"
+        ],
+        "pros": [
+          "Highest film density and dielectric breakdown field (10–15 MV/cm)",
+          "Exceptionally low Si/SiO₂ interface trap density (Dᵢₜ <10¹⁰ cm⁻²·eV⁻¹)",
+          "Slow, highly controllable growth rate ideal for thin 5–50 nm precision oxides",
+          "Virtually free of hydroxyl (–OH) impurities for superior electrical reliability"
+        ],
+        "cons": [
+          "5–10× slower than wet oxidation (~20–50 nm/h at 1000 °C), impractical for >0.3 µm films",
+          "Large thermal budget when growing thicker films, driving unwanted dopant diffusion",
+          "Crystal-orientation dependent ((111) grows faster than (100)) and builds stress at sharp corners",
+          "Furnace ramp times limit thickness uniformity for sub-3 nm ultra-thin gate oxides"
+        ],
+        "history": "In 1957, Carl Frosch and Lincoln Derick at Bell Labs discovered that thermal SiO₂ masks dopant diffusion, and Mohamed Atalla (1959) showed dry thermal oxide passivates silicon surface states—directly enabling Jean Hoerni's planar process (1959) and the first MOSFET (Kahng & Atalla, 1959–1960). Bruce Deal and Andy Grove at Fairchild formulated the quantitative Deal-Grove kinetics in 1965. Replaced as the main logic gate dielectric below 45 nm by SiON/ISSG and HfO₂ high-k stacks, dry oxidation remains vital for pad oxides, tunnel oxides, analog/high-voltage MOSFETs, and SiC devices.",
+        "applications": "Used for high-reliability MOSFET gate oxides, Flash tunnel oxides, sacrificial/pad oxides beneath Si₃N₄ masks, and high-voltage or MEMS dielectric layers.",
+        "params": "Pure O₂ (optional 1–3% HCl), 850–1050 °C, 1 atm, growth rate ~15–50 nm/h at 1000 °C, thickness 5–100 nm, E_bd 10–15 MV/cm",
+        "tip": "Always precede dry oxidation with an RCA clean and HF dip, and remember that 44% of the oxide grows downward into the silicon substrate; never choose dry oxidation for micron-thick isolation oxides where wet oxidation or CVD is far more practical."
+      }
+    },
+    "wet_oxidation": {
+      "zh": {
+        "summary": "湿氧热氧化在 850–1150 °C 高温水汽环境中快速生长较厚的二氧化硅膜层，生长速率可达干氧氧化的 5–10 倍。",
+        "principle": "湿氧氧化按反应 Si(s) + 2 H₂O(g) → SiO₂(s) + 2 H₂(g) 进行，现代炉管通常采用高纯氢气与氧气在炉口高温燃烧（氢氧合成/Pyrogenic）原位产生超纯水蒸气。水分子在 SiO₂ 中的平衡固溶度（约 3×10¹⁹ cm⁻³）比 O₂（约 5×10¹⁶ cm⁻³）高出近三个数量级，且 H₂O 能打断 Si–O–Si 桥氧键形成硅醇基（Si–OH），使氧化网络变得相对疏松、扩散系数大幅提升。因此，在相同温度下湿氧氧化的抛物线速率常数远高于干氧，可在数小时内轻松生长出 0.2–2 µm 的厚氧化层。",
+        "steps": [
+          "完成 RCA 清洗后装舟并在 N₂ 中升温至 900–1100 °C",
+          "先通短时干 O₂ 形成致密界面层（常用干-湿-干三段式工艺）",
+          "点燃氢氧合成炬（过量 O₂，典型 H₂:O₂ ≈ 1.6–1.8:1）通入高温水汽快速生长厚氧化膜",
+          "关闭 H₂ 切回干 O₂ 短时致密化并在 N₂ 中退火驱氢",
+          "程序降温出舟"
+        ],
+        "pros": [
+          "氧化速率快（1000 °C 下可达 200–400 nm/h），适合制备 0.2–2 µm 厚膜",
+          "相同膜厚下所需热预算远低于干氧氧化",
+          "氢氧合成水汽纯度极高，消除了早期水鼓泡法的金属污染",
+          "Si–OH 降低氧化层高温黏滞系数，有助缓解隔离拐角处的机械应力"
+        ],
+        "cons": [
+          "氧化层密度略低于干氧氧化膜，折射率与击穿场强稍差",
+          "膜内残留羟基（–OH）与较高界面态密度，不宜直接用作高性能超薄栅氧",
+          "消耗大量衬底硅（1 µm 氧化层消耗 0.44 µm 硅），易引起鸟嘴效应（如 LOCOS）",
+          "氢气通入需严格的防爆联锁控制（须在 >700 °C 且富氧条件下点火）"
+        ],
+        "history": "湿氧热氧化同样源自 1957 年贝尔实验室 Frosch 与 Derick 的水蒸气氧化发现，并被 1965 年的 Deal-Grove 模型完整刻画。1970–1980 年代，超高纯氢氧合成炉（Pyrogenic Torch）取代了早期易带入杂质的液态水鼓泡器，支撑了整个 LOCOS（硅局部氧化）隔离时代。尽管 0.25 µm 以下工艺改用化学气相沉积填充的浅槽隔离（STI）替代了 LOCOS，湿氧氧化仍在 STI 内衬氧化、厚掩膜氧化、功率半导体与 MEMS 牺牲层中发挥重要作用。",
+        "applications": "主要用于厚场氧化层（LOCOS/高压隔离）、离子注入或扩散掩膜氧化层、牺牲氧化层、MEMS 结构层以及 CVD 氧化膜的湿法致密化退火。",
+        "params": "氢氧合成水汽（H₂+O₂，O₂ 过量），850–1150 °C，1 atm，1000 °C 速率约 200–400 nm/h，典型膜厚 0.2–2 µm",
+        "tip": "切忌直接用湿氧工艺生长薄栅氧化层，因为残留 –OH 会劣化栅氧击穿寿命；生产中常用“干-湿-干”三段工艺兼顾快速生长与优良界面，同时记住在氢氧合成炉中必须先达到 700 °C 以上并通足量 O₂ 后才允许通入 H₂。"
+      },
+      "en": {
+        "summary": "Wet thermal oxidation grows thick silicon dioxide layers in water vapor at 850–1150 °C at 5–10× the growth rate of dry oxidation.",
+        "principle": "Wet oxidation proceeds via Si(s) + 2 H₂O(g) → SiO₂(s) + 2 H₂(g), typically using ultrapure steam generated in a pyrogenic torch by burning H₂ in excess O₂. Water exhibits ~1000× higher equilibrium solubility in SiO₂ (~3×10¹⁹ cm⁻³ vs. ~5×10¹⁶ cm⁻³ for O₂) and breaks Si–O–Si bridging bonds into silanol (Si–OH) groups, opening the oxide network and accelerating oxidant transport. Consequently, wet oxidation reaches thicknesses of 0.2–2 µm within hours at temperatures where dry oxidation would be impractically slow.",
+        "steps": [
+          "Clean wafers (RCA), load into quartz boats, and ramp in N₂ to 900–1100 °C",
+          "Run a brief dry O₂ step to establish a high-quality initial interface (dry-wet-dry cycle)",
+          "Ignite pyrogenic H₂/O₂ torch (O₂-rich, H₂:O₂ ≈ 1.6–1.8:1) to grow the bulk oxide in steam",
+          "Shut off H₂ and run a short dry O₂ cap plus N₂ anneal to drive out residual –OH",
+          "Ramp down temperature and unload"
+        ],
+        "pros": [
+          "High growth rate (~200–400 nm/h at 1000 °C), practical for 0.2–2 µm thick oxides",
+          "Much lower thermal budget than dry oxidation for a given target thickness",
+          "Pyrogenic steam achieves ultra-high purity without liquid bubbler contamination",
+          "Lower oxide viscosity at high temperature helps relax mechanical stress at trench corners"
+        ],
+        "cons": [
+          "Slightly lower film density and breakdown strength than pure dry thermal SiO₂",
+          "Residual –OH groups and higher interface trap density make it unsuitable for thin gate oxides",
+          "Consumes substantial silicon (0.44 µm Si per 1 µm SiO₂) and causes bird's beak encroachment in LOCOS",
+          "Requires strict hydrogen safety interlocks (torch ignition only above ~700 °C in excess O₂)"
+        ],
+        "history": "Originating alongside Frosch and Derick's 1957 Bell Labs steam-oxidation work and quantified by Deal and Grove in 1965, wet oxidation became the backbone of field isolation (LOCOS) throughout the 1970s–1990s. Ultra-pure pyrogenic torches replaced liquid-water bubblers in the 1970s–1980s to eliminate metal and particle contamination. While CVD-filled STI replaced LOCOS below 0.25 µm, wet oxidation remains essential for STI densification, masking oxides, power MOSFETs, and MEMS.",
+        "applications": "Used for thick field/isolation oxides, ion-implant and diffusion masking layers, sacrificial oxides, MEMS structural films, and wet densification of CVD oxides.",
+        "params": "Pyrogenic steam (H₂ + excess O₂), 850–1150 °C, 1 atm, growth rate ~200–400 nm/h at 1000 °C, thickness 0.2–2 µm",
+        "tip": "Never use wet oxidation alone for thin MOSFET gate dielectrics due to –OH incorporation; use a dry-wet-dry sequence when thick oxides still need clean interfaces, and remember pyrogenic H₂ is only introduced above ~700 °C in excess O₂ for safety."
+      }
+    },
+    "rto_issg": {
+      "zh": {
+        "summary": "快速热氧化（RTO）与原位水汽生成（ISSG）是在单片卤素灯腔室中于数秒至数十秒内生长 1–10 nm 超薄高质量氧化层的低热预算氧化工艺。",
+        "principle": "RTO 利用高功率钨丝卤素灯阵列以 50–150 °C/s 的速率将单片硅加热至 850–1100 °C，实现极短时间内的精确氧化。原位水汽生成（ISSG）在此基础上将低比例 H₂/O₂ 混合气（典型含氢 1%–33%）直接通入 5–15 Torr 的低压腔室中：无需外部点火炬，高温硅片表面本身即催化氢氧剧烈反应，在近表面产生高活性原子氧（O*）与羟基（OH*）自由基。由于活性氧自由基反应势垒极低，ISSG 不仅生长速率快于干氧 RTO、氧化膜致密且界面态极低，还几乎消除了传统热氧化对硅晶面取向的依赖性，可在三维沟槽和鳍片侧壁均匀生长。",
+        "steps": [
+          "单片晶圆送入真空快速热处理腔室并抽真空至 5–15 Torr",
+          "在高速旋转（60–240 rpm）下由多区卤素灯快速升温至 850–1100 °C 并由高温计闭环控温",
+          "通入高纯 O₂（RTO）或精准配比的 H₂/O₂ 混合气（ISSG）原位生成活性氧自由基氧化 10–90 s",
+          "切断反应气、惰性气体吹扫并在数秒内快速降温至出片温度"
+        ],
+        "pros": [
+          "热预算极低，避免先进节点浅结与沟道掺杂发生明显再扩散",
+          "ISSG 氧化速率与硅晶面（(100)/(110)/(111)）几乎无关，三维侧壁保形性优异",
+          "氧化膜致密、可靠性高，能圆化浅槽隔离（STI）顶角并抑制漏电",
+          "单片精确控厚（1–10 nm，片内均匀性 <1% 3σ）"
+        ],
+        "cons": [
+          "单片处理成本高于批量炉管，不适合生长 >30 nm 的厚氧化层",
+          "高温计测温易受硅片背面膜层与图形发射率（emissivity）差异影响",
+          "ISSG 需精确维持低压（<20 Torr）与 H₂ 比例，确保始终处于安全防爆区间",
+          "极速升降温若控温不均，可能在 300 mm 硅片边缘引发热滑移位错（slip lines）"
+        ],
+        "history": "RTO 于 1980 年代末至 1990 年代出现，用于替代炉管控制 10 nm 以下超薄栅氧。1999 年前后，应用材料公司（Applied Materials）商业化推出原位水汽生成（ISSG）技术，在 130 nm 与 90 nm 节点成功解决了超薄栅氧均匀性与浅槽隔离拐角氧化难题。至今，ISSG 仍是先进逻辑器件高 k 栅介质下的界面氧化层、STI 内衬以及 DRAM/3D NAND 沟槽与隧穿氧化层的核心主力工艺。",
+        "applications": "广泛用于先进 CMOS 的 STI 内衬氧化与顶角圆化、高 k 金属栅（HKMG）的约 0.8–1.2 nm 界面 SiO₂ 层、以及 DRAM 与 NAND 闪存超薄栅/隧穿氧化层。",
+        "params": "850–1100 °C，升温速率 50–150 °C/s，压力 5–15 Torr（ISSG，1%–33% H₂ in O₂），时间 10–90 s，膜厚 1–10 nm",
+        "tip": "与传统湿氧氧化在 (111) 和 (100) 晶面上生长速率差异悬殊不同，ISSG 依靠原子氧自由基（O*）实现近乎各向同性的氧化，因此在三维沟槽与 FinFET 侧壁中不可用普通湿氧替代；工艺前同样必须经过洁净清洗并严格控制低压防爆窗口。"
+      },
+      "en": {
+        "summary": "Rapid Thermal Oxidation (RTO) and In-Situ Steam Generation (ISSG) are single-wafer lamp-heated processes that grow ultra-thin (1–10 nm), high-density oxides in seconds with minimal thermal budget.",
+        "principle": "RTO heats a single spinning wafer at 50–150 °C/s to 850–1100 °C using multi-zone tungsten-halogen lamps for tightly controlled short oxidations. In ISSG, a dilute H₂/O₂ gas mixture (typically 1–33% H₂ in O₂) is introduced directly into a low-pressure chamber (5–15 Torr) with no external torch; the hot wafer surface itself catalyzes the H₂ + O₂ reaction, generating highly reactive atomic oxygen (O*) and hydroxyl (OH*) radicals right at the surface. Because O* radicals react with a very low activation barrier, ISSG grows dense, low-interface-state oxides faster than dry RTO and almost independently of silicon crystal orientation—providing uniform coverage across 3D trench and fin sidewalls.",
+        "steps": [
+          "Load a single wafer into the RTP chamber and pump down to 5–15 Torr",
+          "Rotate wafer (60–240 rpm) and ramp rapidly (50–150 °C/s) to 850–1100 °C with closed-loop pyrometry",
+          "Introduce pure O₂ (RTO) or metered H₂/O₂ (ISSG) for 10–90 s to grow 1–10 nm oxide",
+          "Purge reactive gases with N₂ and cool rapidly before unloading"
+        ],
+        "pros": [
+          "Ultra-low thermal budget preserves shallow junctions and channel dopant profiles",
+          "ISSG growth is nearly crystal-orientation independent ((100) ≈ (110) ≈ (111)), ideal for 3D sidewalls",
+          "Produces dense, high-reliability films and smoothly rounds STI trench corners",
+          "Single-wafer closed-loop control achieves <1% (3σ) thickness uniformity down to ~1 nm"
+        ],
+        "cons": [
+          "Higher cost per wafer than batch furnaces; uneconomical for oxides thicker than ~30 nm",
+          "Optical pyrometry requires careful emissivity compensation across patterned/backside films",
+          "ISSG must operate strictly at low pressure (<20 Torr) to remain well below H₂/O₂ detonation limits",
+          "Radial temperature gradients during fast ramps can induce crystalline slip lines on 300 mm wafers"
+        ],
+        "history": "RTO emerged in the late 1980s and 1990s to control sub-10 nm gate oxides beyond furnace limits. Around 1999, Applied Materials commercialized ISSG for the 130 nm and 90 nm nodes, solving ultra-thin oxide reliability and STI corner-rounding challenges. Today, ISSG remains indispensable for STI liners, the ~1 nm SiO₂ interfacial layer beneath high-k dielectrics, and thin DRAM/NAND gate and tunnel oxides.",
+        "applications": "Used for STI liner oxidation and corner rounding, high-k metal gate (HKMG) interfacial SiO₂ layers, and ultra-thin DRAM/NAND tunnel and gate oxides.",
+        "params": "850–1100 °C, ramp 50–150 °C/s, 5–15 Torr (ISSG with 1–33% H₂ in O₂), 10–90 s, thickness 1–10 nm",
+        "tip": "Unlike conventional steam oxidation—which grows much faster on (111) than (100) planes—ISSG uses O* radicals for nearly isotropic growth across 3D trench and fin sidewalls; always maintain low pressure (<20 Torr) for H₂/O₂ safety and precede it with a clean surface prep."
+      }
+    },
+    "thermal_diffusion": {
+      "zh": {
+        "summary": "热扩散掺杂是在高温炉管中通过“预淀积+高温推进”两步法，使 III 族（p 型）或 V 族（n 型）杂质原子在浓度梯度驱动下渗入硅晶格的经典掺杂工艺。",
+        "principle": "热扩散受菲克第一与第二定律（J = -D·∂C/∂x，∂C/∂t = D·∂²C/∂x²）支配，杂质扩散系数 D = D₀·exp(-Eₐ/kT) 随温度呈指数上升，硼（p 型）与磷/砷（n 型）主要借助硅晶格中的空位和自间隙原子机制迁移。工艺分为两步：第一步“预淀积”（850–1000 °C）将硅片暴露于恒定杂质源（如液态 POCl₃ 掺磷、BBr₃ 或氮化硼片掺硼），使表面浓度锁定在该温度下的固溶度极限，形成补余误差函数（erfc）浅分布；剥离表面生成的磷/硼硅玻璃（PSG/BSG）后，第二步“推进”（1000–1200 °C，N₂ 或 O₂ 气氛）在总杂质剂量 Q 守恒条件下将其向深处推展为高斯（Gaussian）分布，以独立设定结深与表面浓度。",
+        "steps": [
+          "光刻刻蚀氧化层窗口，露出需掺杂的硅区（SiO₂ 作扩散掩膜）",
+          "预淀积：850–1000 °C 通入 POCl₃（n 型）或 BBr₃（p 型）在表层引入定量杂质",
+          "HF 湿法漂洗彻底剥离表面生成的磷硅玻璃（PSG）或硼硅玻璃（BSG）",
+          "高温推进：1000–1200 °C 在 N₂/O₂ 中推展至目标结深并同时生长钝化氧化层"
+        ],
+        "pros": [
+          "批量炉管一次处理 100–200 片，设备简单、单片成本极低",
+          "杂质在高温下直接占据晶格替位，几乎不产生晶格轰击损伤，无需额外晶格修复退火",
+          "非常适合制备微米级至数十微米级的深结与重掺杂区（如功率器件与太阳电池）",
+          "同一炉管可轻松实现双面或三维深槽表面的共形掺杂"
+        ],
+        "cons": [
+          "杂质呈各向同性扩散，横向扩撒距离约为纵向结深的 75%–85%，严重限制器件微缩",
+          "表面浓度受限于固溶度，极难精准控制 <10¹³ cm⁻² 的低剂量掺杂（无法精准调阈值电压）",
+          "无法穿透掩膜层形成峰值位于硅内部深处的埋层或逆向掺杂分布",
+          "热预算极高，且易出现硼穿透或磷发射极推入效应（emitter-push effect）"
+        ],
+        "history": "1954–1956 年，贝尔实验室的 Calvin Fuller、Gerald Pearson 与 Daryl Chapin 开发出硅固态热扩散技术并制成了首个硅太阳电池与扩散基区晶体管；1957 年 Frosch 与 Derick 结合 SiO₂ 掩膜，使其成为早期平面集成电路的核心掺杂手段。1970 年代起，随着 MOS 器件要求精确低剂量阈值调节与短沟道控制，热扩散在主流 CMOS 逻辑中被离子注入取代，但至今仍是晶硅太阳电池（POCl₃ 扩散发射极）、功率 IGBT/超结 MOSFET 以及高压深阱工艺的主力。",
+        "applications": "主要用于晶硅光伏电池发射极扩散、功率半导体（IGBT、晶闸管、高压二极管）深结制备、以及部分模拟与 MEMS 器件的重掺杂区。",
+        "params": "预淀积 850–1000 °C（POCl₃/BBr₃，15–60 min）；推进 1000–1200 °C（N₂/O₂，0.5–10 h）；结深 0.5–50 µm，表面浓度 10¹⁶–10²¹ cm⁻³",
+        "tip": "预淀积与推进之间必须用 HF 彻底剥离表面生成的 PSG/BSG 玻璃层，否则推进期间玻璃层会继续向硅内供杂，彻底破坏恒定总剂量的高斯分布模型；此外设计版图时必须预留约 0.8 倍结深的横向扩散余量。"
+      },
+      "en": {
+        "summary": "Thermal diffusion is a two-step high-temperature furnace process (pre-deposition and drive-in) that introduces p-type or n-type dopants into silicon via thermally activated concentration-gradient transport.",
+        "principle": "Governed by Fick's first and second laws (J = -D ∂C/∂x and ∂C/∂t = D ∂²C/∂x²), dopant diffusivity follows an Arrhenius dependence D = D₀ exp(-Eₐ/kT) mediated by silicon vacancies and self-interstitials. In pre-deposition (850–1000 °C), wafers are exposed to a continuous chemical source (e.g., POCl₃ for n-type P or BBr₃/BN for p-type B), pinning the surface concentration at the solid solubility limit to produce a shallow complementary error function (erfc) profile. After stripping the resulting phosphosilicate or borosilicate glass (PSG/BSG), a drive-in step (1000–1200 °C in N₂/O₂) redistributes the fixed total dose Q into a deeper Gaussian profile with independent control over junction depth and surface concentration.",
+        "steps": [
+          "Pattern windows in thermal SiO₂ to serve as a diffusion mask",
+          "Pre-deposition at 850–1000 °C using POCl₃ (n-type) or BBr₃ (p-type) to set total dopant dose",
+          "Strip surface PSG or BSG dopant glass cleanly in dilute HF",
+          "Drive-in at 1000–1200 °C in N₂/O₂ to reach target junction depth and regrow passivating oxide"
+        ],
+        "pros": [
+          "High-throughput batch furnace processing (100–200 wafers/run) with very low cost",
+          "Introduces substitutional dopants directly with virtually no crystal lattice damage",
+          "Well suited for deep junctions (1–50 µm) and heavily doped emitters",
+          "Naturally conformal across double-sided wafers and deep 3D trenches"
+        ],
+        "cons": [
+          "Isotropic lateral diffusion (~75–85% of vertical junction depth) severely limits device scaling",
+          "Poor control over low doses (<10¹³ cm⁻²) needed for MOS threshold-voltage tuning",
+          "Concentration always peaks at the surface; cannot form buried or retrograde profiles",
+          "Very high thermal budget and anomalous interactions such as the phosphorus emitter-push effect"
+        ],
+        "history": "Pioneered by Calvin Fuller, Gerald Pearson, and Daryl Chapin at Bell Labs (1954–1956) for the first silicon solar cell and diffused-base transistor, thermal diffusion paired with Frosch and Derick's oxide masking (1957) enabled the planar IC era. In mainstream CMOS, it was displaced by ion implantation in the 1970s because diffusion could not deliver precise low doses or tight lateral control. Today it remains a workhorse in crystalline silicon solar cells (POCl₃ emitters), power IGBTs/thyristors, and deep high-voltage wells.",
+        "applications": "Widely used for silicon solar-cell emitter diffusion, deep junctions in power devices (IGBTs, high-voltage rectifiers), and heavily doped regions in analog and MEMS chips.",
+        "params": "Predep: 850–1000 °C (POCl₃/BBr₃, 15–60 min); Drive-in: 1000–1200 °C (N₂/O₂, 0.5–10 h); junction depth 0.5–50 µm; C_s 10¹⁶–10²¹ cm⁻³",
+        "tip": "Always strip the PSG or BSG glass in HF between pre-deposition and drive-in—leaving it on keeps feeding dopants during drive-in and breaks the constant-dose Gaussian model; also account for lateral diffusion (~0.8× junction depth) under the oxide mask edge."
+      }
+    },
+    "ion_implant": {
+      "zh": {
+        "summary": "离子注入是在高真空中将电离并经质量分析筛选的 n 型或 p 型杂质离子经电场加速后直接射入硅晶圆内部，以实现高精度剂量与深度分布控制的现代核心掺杂技术。",
+        "principle": "掺杂气体（如 BF₃、B₂H₆、PH₃、AsH₃）在离子源中电离后，通过强磁场质量分析器按荷质比（m/q）精确筛选出单一纯度离子束（如 B⁺、BF₂⁺、P⁺、As⁺），再经 0.2 keV 至 >2 MeV 的加速电场注入处于 10⁻⁶–10⁻⁷ Torr 高真空中的硅片。高速离子在硅内通过与硅原子核的弹性碰撞（核阻挡，造成晶格损伤甚至非晶化）及与核外电子的非弹性碰撞（电子阻挡）损失能量，最终按 LSS 理论在投影射程 Rₚ 附近形成近似高斯分布（标准偏差 ΔRₚ）。由于注入总剂量（10¹¹–10¹⁶ cm⁻²）通过法拉第杯实时积分束流直接测量，剂量控制精度与片内均匀性均可优于 1%。",
+        "steps": [
+          "光刻形成光刻胶或硬掩膜阻挡图形（可直接在室温下阻挡离子）",
+          "高真空腔室中将晶圆倾斜约 7° 倾角并旋转（twist）以抑制晶格沟道效应",
+          "质量分析纯化并加速离子束扫描注入至目标剂量与能量",
+          "去胶清洗（高剂量注入须先 O₂ 等离子体灰化再 SPM）",
+          "必须衔接后续退火（RTA/激光退火）以修复晶格损伤并电学激活杂质"
+        ],
+        "pros": [
+          "剂量范围极宽（10¹¹–10¹⁶ cm⁻²）且精度 <1%，可精准调节阈值电压",
+          "能量与剂量完全独立可控，可形成埋层、逆向阱及浅结等任意纵向分布",
+          "室温工艺，直接以光刻胶作掩膜且横向离散远小于热扩散",
+          "磁场质谱筛选确保极高元素纯度，无热扩散的固溶度引入限制"
+        ],
+        "cons": [
+          "高能核碰撞会严重破坏单晶硅晶格甚至形成非晶层，必须经高温退火修复与激活",
+          "沿晶轴方向易发生沟道效应（channeling），造成杂质拖尾过深",
+          "极低能量（<1 keV）下空间电荷效应导致束流发散、产能骤降",
+          "视线（line-of-sight）定向注入在深宽比高的 3D 鳍片/沟槽侧壁上存在阴影效应"
+        ],
+        "history": "离子注入概念由贝尔实验室 William Shockley 于 1954 年申请专利，1963 年丹麦物理学家 Lindhard、Scharff 与 Schiøtt 建立了预测离子射程的 LSS 理论。约 1973 年起，伴随 Extrion/Varian 与 Applied Materials 等商用机台成熟以及 MOS 器件对低剂量阈值调节的刚性需求，离子注入迅速取代热扩散成为半导体掺杂绝对主力。至今它仍是几乎所有集成电路芯片的必备工艺，仅在极浅 3D 侧壁掺杂中由等离子体掺杂（PLAD）和原位掺杂外延加以补充。",
+        "applications": "几乎涵盖现代 CMOS 的全部掺杂环节，包括深/浅 n 阱与 p 阱、沟道阈值电压调节、晕环（Halo）、轻掺杂漏（LDD）以及源漏重掺杂。",
+        "params": "离子：B⁺/BF₂⁺（p）、P⁺/As⁺/Sb⁺（n）；能量 0.2 keV–3 MeV；剂量 10¹¹–10¹⁶ cm⁻²；真空 10⁻⁶–10⁻⁷ Torr；倾角 7°",
+        "tip": "刚注入完的杂质大多停留在晶格间隙位置且周围晶格已受损，此时并不导电——离子注入后必须进行激活退火（如 RTA 或激光退火）；此外注入前通常需保留一层薄屏蔽氧化层（screen oxide）并将晶圆倾斜约 7° 以抑制沟道效应。"
+      },
+      "en": {
+        "summary": "Ion implantation accelerates mass-selected n-type or p-type dopant ions in high vacuum directly into a silicon wafer, providing sub-percent dose accuracy and independent depth control.",
+        "principle": "Dopant gases (BF₃, B₂H₆, PH₃, AsH₃) are ionized in an ion source, purified by a magnetic mass analyzer according to mass-to-charge ratio (m/q) to select a single species (e.g., B⁺, BF₂⁺, P⁺, As⁺), and accelerated across 0.2 keV to >2 MeV into wafers held at 10⁻⁶–10⁻⁷ Torr. Inside silicon, ions lose energy through nuclear stopping (elastic collisions with Si nuclei that displace atoms and can amorphize the lattice) and electronic stopping, coming to rest in an approximately Gaussian depth distribution defined by projected range Rₚ and straggle ΔRₚ (LSS theory). Integrating the ion beam current in a Faraday cup meters total dose across five orders of magnitude (10¹¹–10¹⁶ cm⁻²) to better than 1% repeatability.",
+        "steps": [
+          "Pattern photoresist or hardmask to block ions in unselected regions",
+          "Load wafer into high vacuum and tilt ~7° (with twist angle) to suppress axial channeling",
+          "Scan mass-analyzed ion beam at target energy and integrated dose across the wafer",
+          "Strip resist (O₂ plasma ash + SPM for high-dose carbonized crusts)",
+          "Follow with an activation anneal (RTA or laser) to recrystallize silicon and activate dopants"
+        ],
+        "pros": [
+          "Extreme dose control (<1% accuracy) from 10¹¹ to 10¹⁶ cm⁻², ideal for threshold-voltage tuning",
+          "Independent control of depth (energy) and dose enables buried, retrograde, and shallow profiles",
+          "Room-temperature process compatible with photoresist masks and far less lateral spread than diffusion",
+          "Magnetic mass separation guarantees isotopic purity and bypasses solid-solubility introduction limits"
+        ],
+        "cons": [
+          "Nuclear collisions cause severe lattice damage or amorphization, mandating a subsequent anneal",
+          "Ion channeling along crystal axes can produce undesired deep concentration tails",
+          "Space-charge blowup severely limits beam current and throughput at ultra-low energies (<1 keV)",
+          "Line-of-sight beam geometry causes shadowing on closely spaced 3D fin and trench sidewalls"
+        ],
+        "history": "Patented by William Shockley at Bell Labs in 1954 and modeled by Lindhard, Scharff, and Schiøtt (LSS theory, 1963), ion implantation became a fab production standard around 1973 (led by commercial implanters from Extrion/Varian and Applied Materials) when MOS threshold-voltage adjustment demanded ultra-low doses impossible by diffusion. It remains the universal doping workhorse of IC manufacturing, supplemented at extreme 3D and ultra-shallow nodes by plasma doping (PLAD) and in-situ doped epitaxy.",
+        "applications": "Used across virtually every CMOS doping step: deep and retrograde wells, threshold-voltage adjust, halo/pocket implants, LDD extensions, and heavily doped source/drain regions.",
+        "params": "Species: B⁺/BF₂⁺ (p), P⁺/As⁺/Sb⁺ (n); energy 0.2 keV–3 MeV; dose 10¹¹–10¹⁶ cm⁻²; vacuum 10⁻⁶–10⁻⁷ Torr; tilt ~7°",
+        "tip": "As-implanted dopants sit mostly on electrically inactive interstitial sites within damaged silicon, so ion implantation must always be followed by an activation anneal; also tilt the wafer (~7°) and often keep a thin screen oxide to suppress channeling."
+      }
+    },
+    "plasma_doping": {
+      "zh": {
+        "summary": "等离子体浸没掺杂（PLAD）将硅片直接浸没在低压掺杂等离子体中并施加负高压脉冲，一次性实现全片超低能、高剂量及三维侧壁共形掺杂。",
+        "principle": "PLAD（又称等离子体浸没离子注入，PIII）取消了传统束线注入机的离子源提取、磁质量分析与扫描系统，直接向 1–50 mTorr 腔室通入稀释的含杂气体（如 B₂H₆、BF₃、PH₃、AsH₃ 混合 H₂/He）并射频激发成等离子体。在硅片卡盘上施加微秒级负高压脉冲（-0.1 至 -15 kV）时，硅片表面形成高电场等离子体鞘层，鞘层内的正离子沿垂直于局部表面的方向被同时加速射入整片晶圆。由于不受低能束流空间电荷发散限制，PLAD 可在数秒内以 <1 keV 能量完成 >10¹⁵ cm⁻² 的高剂量注入，并借助离子角度分布与散射均匀掺杂高深宽比三维鳍片与深槽侧壁。",
+        "steps": [
+          "晶圆送入低压等离子体腔室并通入掺杂工艺气体（如 B₂H₆/H₂ 或 AsH₃/He）",
+          "射频电源起辉建立均匀低气压掺杂等离子体",
+          "向晶圆卡盘施加周期性负高压脉冲（-0.1 至 -15 kV，脉宽数微秒）同步加速离子注入",
+          "关停等离子体、吹扫并清除表面可能附着的轻微沉积膜后送入毫秒或尖峰退火激活"
+        ],
+        "pros": [
+          "超低能（<1 keV）大剂量注入产能极高，比传统束线注入机快数倍",
+          "极佳的三维保形性，可均匀掺杂 FinFET 鳍片、纳米线和 DRAM 深沟槽侧壁",
+          "设备结构紧凑、占地小且低能运行成本低",
+          "支持极浅结（USJ，<15 nm）的高表面浓度重掺杂"
+        ],
+        "cons": [
+          "无磁场质量分析器，等离子体中所有离子（含 H⁺、F⁺ 及分子离子团）会同时共注入",
+          "纵向杂质呈表面峰值指数衰减分布，无法像束线注入那样形成可控深埋高斯峰",
+          "工艺气体可能同时引发表面化学刻蚀或非晶碳/硼沉积，需精密平衡脉冲占空比",
+          "剂量实时监测易受二次电子发射干扰，校准难度高于法拉第杯束线测量"
+        ],
+        "history": "等离子体浸没离子注入（PIII）由威斯康星大学麦迪逊分校的 John Conrad 于 1987 年发明（最初用于金属表面硬化），1990 年代加州大学伯克利分校的 Nathan Cheung 等人将其拓展至半导体超浅结掺杂。2005 年前后，Varian（VIISta PLAD，后并入应用材料）将该技术推向 65/45 nm 逻辑超浅结与 DRAM 存储器量产。PLAD 并未全面取代束线离子注入，而是作为其在超低能高剂量与 3D 共形掺杂场景下的关键互补工艺。",
+        "applications": "主要用于先进逻辑 FinFET 鳍片共形掺杂、超浅源漏扩展区（USJ）、DRAM 多晶硅栅/电容电极重掺杂以及先进图像传感器背照式浅结。",
+        "params": "气压 1–50 mTorr；脉冲偏压 -0.1 至 -15 kV（脉宽 5–50 µs）；气体 B₂H₆/BF₃/PH₃/AsH₃；剂量 10¹⁴–10¹⁶ cm⁻²；结深 5–30 nm",
+        "tip": "PLAD 没有质量分析磁铁，所有等离子体离子（包括大量 H⁺、F⁺ 和多原子团簇）都会一并注入硅表层并呈指数型表面分布；因此在衔接后续毫秒/RTA 退火前，必须评估共注入氢/氟对瞬态扩散及表面刻蚀或沉积残留的影响。"
+      },
+      "en": {
+        "summary": "Plasma Doping (PLAD) immerses the wafer directly in a low-pressure dopant plasma and applies negative high-voltage pulses to achieve ultra-low-energy, high-dose, conformal 3D doping across the entire wafer simultaneously.",
+        "principle": "PLAD (also called Plasma Immersion Ion Implantation, PIII) eliminates the ion beamline and mass-analyzing magnet of conventional implanters. A dilute dopant gas (such as B₂H₆, BF₃, PH₃, or AsH₃ in H₂/He at 1–50 mTorr) is ignited into an RF plasma, and microsecond negative voltage pulses (-0.1 to -15 kV) are applied to the wafer chuck. Positive ions accelerate across the resulting plasma sheath straight into the entire wafer simultaneously, overcoming the space-charge current limits of sub-keV beamlines and conformally doping high-aspect-ratio 3D fins and trench sidewalls within seconds.",
+        "steps": [
+          "Load wafer into a low-pressure chamber and stabilize dopant gas flow (e.g., B₂H₆/H₂ or AsH₃/He)",
+          "Strike RF plasma to generate uniform dopant-bearing ions above the wafer",
+          "Apply pulsed negative bias (-0.1 to -15 kV, 5–50 µs pulses) to accelerate ions across the sheath",
+          "Extinguish plasma, strip any light surface deposition, and proceed to spike or millisecond anneal"
+        ],
+        "pros": [
+          "Very high throughput for ultra-low-energy (<1 keV), high-dose (>10¹⁵ cm⁻²) implants",
+          "Superior conformal doping on 3D FinFET sidewalls and high-aspect-ratio DRAM trenches",
+          "Compact chamber footprint and lower operating cost than ultra-low-energy beamline implanters",
+          "Achieves high surface dopant concentrations suited for sub-15 nm ultra-shallow junctions"
+        ],
+        "cons": [
+          "No mass separation: all plasma species (H⁺, F⁺, molecular fragments) co-implant simultaneously",
+          "Produces a surface-peaked exponential depth profile rather than a tunable buried Gaussian peak",
+          "Risk of concurrent plasma etching or surface film deposition if gas chemistry is not balanced",
+          "Secondary-electron emission complicates real-time dose dosimetry compared to beamline Faraday cups"
+        ],
+        "history": "Plasma immersion ion implantation was invented by John Conrad at the University of Wisconsin–Madison in 1987 for metallurgical surface hardening and adapted to semiconductor shallow junctions by Nathan Cheung at UC Berkeley in the 1990s. Around 2005, Varian (VIISta PLAD, later Applied Materials) commercialized PLAD for 65/45 nm ultra-shallow junctions and DRAM doping. Rather than replacing beamline implanters, PLAD complements them wherever extreme low-energy dose rate or 3D conformality is critical.",
+        "applications": "Used for conformal 3D FinFET and trench sidewall doping, ultra-shallow source/drain extensions, heavily doped DRAM gate/capacitor electrodes, and CMOS image sensor shallow junctions.",
+        "params": "Pressure 1–50 mTorr; pulsed bias -0.1 to -15 kV (5–50 µs); gases B₂H₆/BF₃/PH₃/AsH₃; dose 10¹⁴–10¹⁶ cm⁻²; junction depth 5–30 nm",
+        "tip": "Because PLAD lacks a mass-analyzing magnet, co-implanted hydrogen, fluorine, and molecular ions enter the wafer together in a surface-peaked exponential profile; account for potential surface deposition/etching and co-implant effects before the subsequent activation anneal."
+      }
+    },
+    "furnace_anneal": {
+      "zh": {
+        "summary": "炉管退火是在石英管式炉中对整批晶圆进行数十分钟至数小时恒温热处理，用于修复晶格损伤、致密化介质膜、激活深阱杂质或钝化界面态的经典热工艺。",
+        "principle": "炉管退火通过电阻加热丝在常压惰性气体（N₂、Ar）或合成气（N₂ 含 4%–10% H₂）环境中提供持续热能（400–1100 °C）。在中低温段（550–650 °C），离子注入形成的非晶硅层以单晶衬底为籽晶沿固相外延（SPE）重新结晶；在高温段（850–1100 °C），杂质原子迁移到晶格替位实现电学激活，同时 CVD 沉积的疏松氧化硅发生缩合致密化；而在后段低温合成气退火（FGA，400–450 °C）中，H₂ 分子扩散穿过金属与钝化层到达 Si/SiO₂ 界面，中和硅悬挂键（P_b 中心）以大幅降低界面态密度。",
+        "steps": [
+          "晶圆经前清洗后批量装入立式石英舟（100–200 片/炉）",
+          "惰性气体充分置换吹扫腔体，排除残氧以防非预期氧化",
+          "按设定速率（3–10 °C/min）升温并恒温保持 15–120 min",
+          "控速降温至安全温度（300–600 °C）后出舟冷却"
+        ],
+        "pros": [
+          "单炉批量处理上百片晶圆，产能高且单片成本低",
+          "炉膛温场稳定均匀（±1 °C），无高速升温引起的热应力滑移",
+          "适合需要长时扩散或充分结构弛豫的氧化膜致密化与低温合成气退火",
+          "可实现深注入损伤的彻底固相外延恢复"
+        ],
+        "cons": [
+          "高温段（>900 °C）热预算极大，导致浅结杂质严重扩散展宽",
+          "无法抑制离子注入后的瞬态增强扩散（TED），不能满足亚微米以下浅结激活需求",
+          "升温与降温周期长，单炉耗时常达 2–4 小时",
+          "高温退火严禁用于铝或铜金属布线之后，否则引发熔融或互连失效"
+        ],
+        "history": "炉管退火自 1960 年代平面硅晶体管诞生起便与扩散/氧化炉共用设备。1980 年代末至 1990 年代，随晶圆迈向 200 mm 和 300 mm，立式炉管取代传统卧式炉管以改善温场均匀性并减少颗粒掉落。尽管 0.5 µm 以下源漏激活已全面改用快速热退火（RTA）和激光退火，炉管退火在 STI 氧化膜致密化、注入损伤固相外延恢复以及芯片完工前的 400–450 °C 合成气合金退火（FGA）中仍不可替代。",
+        "applications": "广泛用于浅槽隔离（STI）CVD 氧化膜致密化、深阱驱动与固相外延再结晶，以及后段金属化完成后的 400–450 °C 合成气界面钝化退火（FGA）。",
+        "params": "高温退火 850–1100 °C（N₂/Ar，30–120 min）；合成气退火（FGA）400–450 °C（N₂+4%–10% H₂，20–40 min）；100–200 片/炉",
+        "tip": "绝对不能在铝或铜互连（BEOL）完成后进行 >500 °C 的高温炉管退火——铝在 660 °C 熔化（Al-Si 共晶点仅 577 °C），铜与低 k 介质在 >400 °C 也会劣化；后段合成气钝化退火（FGA）必须严格控制在 400–450 °C。"
+      },
+      "en": {
+        "summary": "Furnace annealing thermally treats batches of wafers in quartz tubes for minutes to hours to repair crystal damage, densify dielectrics, drive deep wells, or passivate interface states.",
+        "principle": "Resistively heated furnaces supply steady thermal energy (400–1100 °C) in inert (N₂, Ar) or forming-gas (N₂ + 4–10% H₂) ambients. At 550–650 °C, implant-amorphized silicon regrows epitaxially from the crystalline substrate via solid-phase epitaxy (SPE); at 850–1100 °C, dopants move onto active substitutional sites and porous CVD oxides densify by expelling hydrogen and closing voids. In low-temperature forming-gas annealing (FGA, 400–450 °C), molecular hydrogen diffuses down to the Si/SiO₂ interface to passivate silicon dangling bonds (P_b centers) and reduce interface trap density.",
+        "steps": [
+          "Load cleaned wafers (100–200 per batch) into vertical quartz boats",
+          "Purge tube thoroughly with inert N₂ or Ar to prevent unwanted oxidation",
+          "Ramp at 3–10 °C/min to target temperature and soak for 15–120 min",
+          "Cool controllably to 300–600 °C before unloading"
+        ],
+        "pros": [
+          "Very high batch throughput (100–200 wafers/run) and low cost per wafer",
+          "Highly uniform, gentle heating (±1 °C) without thermal-shock slip defects",
+          "Ideal for slow processes such as CVD oxide densification and hydrogen interface passivation",
+          "Thoroughly drives solid-phase epitaxy and deep-well diffusion"
+        ],
+        "cons": [
+          "Massive thermal budget above 900 °C causes unacceptable dopant broadening in shallow junctions",
+          "Cannot suppress transient enhanced diffusion (TED) after ion implantation",
+          "Long ramp-up and cool-down cycles (typically 2–4 hours per run)",
+          "High-temperature anneals are strictly forbidden after Al or Cu metallization"
+        ],
+        "history": "Furnace annealing has been used since ~1960 alongside diffusion and oxidation tubes, shifting from horizontal to vertical furnaces in the late 1980s–1990s for 200/300 mm uniformity and lower particle fallout. For sub-0.5 µm CMOS dopant activation, furnaces were superseded by RTA and laser annealing to curb diffusion. Nevertheless, batch furnaces remain essential for STI oxide densification, low-temperature SPE, and final 400–450 °C forming-gas anneals.",
+        "applications": "Used for STI CVD oxide densification, deep-well anneals, solid-phase epitaxial regrowth, and post-metallization forming-gas annealing (FGA) at 400–450 °C.",
+        "params": "High-T anneal: 850–1100 °C (N₂/Ar, 30–120 min); FGA: 400–450 °C (N₂ + 4–10% H₂, 20–40 min); 100–200 wafers/batch",
+        "tip": "Never run a furnace anneal above ~500 °C after BEOL metallization—aluminum melts at 660 °C (Al–Si eutectic at 577 °C) and Cu/low-k stacks degrade above 400 °C; post-metallization forming-gas anneals are strictly capped at 400–450 °C."
+      }
+    },
+    "rta": {
+      "zh": {
+        "summary": "快速热退火（RTA）及尖峰退火利用单片卤素灯阵列的极速升降温在 1 至数十秒内完成高温杂质激活与硅化物形成，大幅压低热预算。",
+        "principle": "RTA 将单片晶圆置于冷壁反射腔内，以 50–250 °C/s 的高速率加热至 900–1100 °C，并在峰值温度保温 1–30 s（恒温 RTA）或仅停留 <1–2 s 即刻骤冷（尖峰退火，Spike Anneal）。其核心物理在于利用激活能差异：杂质替位电学激活的激活能（约 4–5 eV）高于瞬态增强扩散（TED，约 3.5 eV）的激活能，因此“更高峰值温度 + 极短停留时间”能在充分激活杂质、修复晶格的同时，将扩散长度 √(Dt) 压缩至几纳米量级。此外，在 300–550 °C 低温区间，RTA 也被用于精确控制金属与硅反应生成低阻自对准硅化物（如 CoSi₂、NiSi）。",
+        "steps": [
+          "单片晶圆进入冷壁 RTP 腔室并充入高纯惰性气体（N₂、Ar 或含微量 O₂）",
+          "多区钨丝卤素灯配合多点高温计闭环控温，以 50–250 °C/s 飙升至目标温度",
+          "在峰值温度短时保温（1–30 s）或立即关灯完成尖峰退火（<2 s）",
+          "依靠腔壁辐射与冷气体对流以 >70 °C/s 快速冷却后出片"
+        ],
+        "pros": [
+          "相比炉管退火热预算骤降 2–3 个数量级，显著抑制硼等轻杂质的瞬态增强扩散",
+          "高温短时激活率高，有效降低源漏方块电阻",
+          "升降温快、单腔换片灵活，兼顾高温激活与低温两步硅化物（Salicide）工艺",
+          "洁净度高，冷壁结构避免石英管长期高温析出污染"
+        ],
+        "cons": [
+          "不同芯片图形区域的光学发射率差异会引发“图形效应”温度不均",
+          "在 45 nm 以下节点，即便秒级尖峰退火的扩散量仍过大，需引入毫秒级激光退火",
+          "超高升温速率若多区控温失衡，容易在晶圆边缘诱导热滑移线（slip）",
+          "单片串行处理导致单腔吞吐量低于批量炉管"
+        ],
+        "history": "商用 RTA 设备于 1981 年由 AG Associates（Heatpulse）率先推出，约 1985 年起随 1 µm–0.5 µm CMOS 浅结需求进入主流晶圆厂，随后 Mattson 与 Applied Materials 等公司持续提升灯阵多区控温与无发射率依赖测温技术。2000 年前后进入 130 nm–65 nm 节点时，恒温 RTA 演进为峰值停留不足 1–2 秒的尖峰退火以进一步压制硼扩散。如今，高温尖峰 RTA 常与毫秒激光退火联用以兼顾损伤修复与无扩散激活，同时仍是 NiSi/TiSi₂ 硅化物形成的标准工艺。",
+        "applications": "广泛用于源漏离子注入激活与晶格修复（950–1080 °C）、自对准金属硅化物（NiSi/CoSi₂）两步退火（300–550 °C）以及高 k 介质沉积后退火（PDA）。",
+        "params": "激活/尖峰：950–1080 °C，升温 100–250 °C/s，峰值 <1–2 s（恒温 RTA 5–30 s）；硅化物：300–550 °C，30–60 s；N₂/Ar 气氛",
+        "tip": "高温源漏激活 RTA（>950 °C）必须安排在离子注入之后、金属硅化物和互连形成之前；而低温 RTA（300–550 °C）用于硅化物反应时，若温度过高会使低阻 NiSi 恶化为高阻 NiSi₂，因此须严格控制峰值温度与高温计发射率校准。"
+      },
+      "en": {
+        "summary": "Rapid Thermal Annealing (RTA) and Spike Annealing use single-wafer tungsten-halogen lamp arrays to heat wafers to 900–1100 °C for seconds or less, activating implanted dopants while sharply cutting thermal budget.",
+        "principle": "In a cold-wall RTP chamber, multi-zone halogen lamps ramp a spinning wafer at 50–250 °C/s to 900–1100 °C under closed-loop pyrometer control, soaking for 1–30 s (soak RTA) or cooling immediately within <1–2 s of peak temperature (spike anneal). This exploits an activation-energy advantage: substitutional dopant activation (~4–5 eV) has a higher activation energy than transient enhanced diffusion (TED, ~3.5 eV), so higher peak temperatures for much shorter times maximize electrical activation while minimizing diffusion length √(Dt). At lower temperatures (300–550 °C), RTA also tightly controls metal-silicon reactions for self-aligned silicide (salicide) formation.",
+        "steps": [
+          "Load a single wafer into the cold-wall RTP chamber and purge with ultrapure N₂ or Ar",
+          "Ramp at 50–250 °C/s using multi-zone halogen lamps with closed-loop pyrometry",
+          "Hold at peak temperature for 1–30 s (soak) or shut off lamps immediately (<2 s spike)",
+          "Cool rapidly (>70 °C/s) via radiative and gas-assisted cooling before unloading"
+        ],
+        "pros": [
+          "Cuts thermal budget by 2–3 orders of magnitude versus furnaces, curbing boron TED",
+          "Achieves high substitutional dopant activation and low source/drain sheet resistance",
+          "Versatile single-wafer platform serving both high-T activation and low-T salicide steps",
+          "Cold-wall chamber reduces furnace-tube contamination"
+        ],
+        "cons": [
+          "Pattern-dependent emissivity variations can create local temperature non-uniformities",
+          "At sub-45 nm nodes, even 1–2 s spike anneals allow too much dopant diffusion alone",
+          "Fast ramps can generate crystal slip lines if radial lamp zones are not precisely balanced",
+          "Lower per-chamber throughput than batch furnaces"
+        ],
+        "history": "Introduced commercially by AG Associates (Heatpulse, 1981) and adopted widely in fabs around 1985 for 1 µm–0.5 µm CMOS shallow junctions, RTA matured through multi-zone lamp control and emissivity-compensated pyrometry from Applied Materials and Mattson. Around 2000 (130 nm–65 nm nodes), soak RTA evolved into spike RTA (<2 s peak) to suppress boron TED. Today, spike RTA is often paired with millisecond laser annealing to heal end-of-range defects while remaining the standard tool for NiSi/CoSi₂ silicidation.",
+        "applications": "Used for source/drain implant activation (950–1080 °C), two-step self-aligned silicidation (NiSi/CoSi₂ at 300–550 °C), and post-deposition annealing (PDA) of high-k dielectrics.",
+        "params": "Activation/spike: 950–1080 °C, ramp 100–250 °C/s, <1–2 s peak (soak 5–30 s); salicide: 300–550 °C, 30–60 s; N₂/Ar",
+        "tip": "High-temperature dopant-activation RTA (>950 °C) must follow ion implantation and precede silicidation/metallization; during low-temperature NiSi salicide RTA, overshooting ~550–650 °C transforms low-resistance NiSi into high-resistance NiSi₂, so emissivity-calibrated temperature control is critical."
+      }
+    },
+    "laser_anneal": {
+      "zh": {
+        "summary": "激光/毫秒退火通过扫描激光束或闪光灯在 0.2–5 毫秒内将硅片表层瞬间加热至 1150–1350 °C（非熔融），实现近乎零扩散的超高浓度杂质电学激活。",
+        "principle": "激光尖峰退火（LSA/DSA）利用聚焦成细长线状的连续 CO₂ 激光（波长 10.6 µm）或半导体二极管激光（约 808 nm）高速扫过预先加热至 300–450 °C 的硅片表面（闪光灯退火 FLA 则用氙灯毫秒脉冲整片照射）。在 0.2–5 ms 的极短驻留时间内，热量仅渗透至表层约 10–100 µm，使器件区瞬间跃升至接近但不超过硅熔点（1414 °C）的 1150–1350 °C，随后未受热的衬底硅体充当天然散热片，以 >10⁵ °C/s 的速率极速淬冷。这种“无扩散退火”打破了传统激活率与结深之间的权衡，可获得突破平衡固溶度的亚稳态超高激活浓度（>10²⁰ cm⁻³），同时杂质扩散位移小于 1 nm。",
+        "steps": [
+          "硅片置于热卡盘上预热至 300–450 °C 以降低激光热冲击应力并增强自由载流子吸收",
+          "采用布鲁斯特角（Brewster angle）p 偏振 CO₂ 激光或二极管激光线光斑高速步进扫描全片",
+          "表层器件区在 0.2–5 ms 内达峰 1150–1350 °C（非熔融）完成杂质瞬间替位激活",
+          "衬底热传导在数毫秒内自然骤冷并出片"
+        ],
+        "pros": [
+          "近乎“零扩散”（扩散位移 <1 nm），完美维持 10 nm 级超浅结与纳米片陡峭结边界",
+          "超高峰值温度突破平衡固溶度限制，激活浓度达 >10²⁰ cm⁻³，显著降低源漏接触电阻",
+          "单晶硅未发生熔融，避免熔融再结晶引起的表面起伏与图形变形",
+          "大幅抑制短沟道效应与寄生外阻，是先进 FinFET/GAA 器件提速的关键"
+        ],
+        "cons": [
+          "毫秒时间过短，无法充分消除离子注入深处的端程（EOR）晶格缺陷，常需配合低温或尖峰 RTA",
+          "芯片不同区域（金属/多晶硅/氧化硅）对激光反射率与吸收率不同，易导致严重的光学图形效应（pattern effect）",
+          "极高瞬态温度梯度可能在晶圆局部诱发热应力或导致金属栅提前退化",
+          "设备光学系统复杂，单机资本支出高"
+        ],
+        "history": "脉冲激光退火早在 1970 年代末即于苏联、贝尔实验室与橡树岭国家实验室开展研究，但早期纳秒熔融激光易引发图形坍塌与缺陷，未能进入主流产线。2005 年前后，Ultratech（现 Veeco）、Applied Materials 与 Screen 商业化推出非熔融毫秒级激光尖峰退火（LSA/DSA）及闪光灯退火（FLA），在 65 nm 与 45 nm 节点成功量产。如今，它已成为 FinFET、全环绕栅极（GAA）先进逻辑及高端 DRAM 降低寄生接触电阻的标配工艺。",
+        "applications": "主要用于 45 nm 至 2 nm 先进逻辑（FinFET/GAA）源漏超浅结激活、接触区超重掺杂激活，以及先进 DRAM 晶体管与存储节点低漏电浅结激活。",
+        "params": "峰值 1150–1350 °C（<1414 °C 硅熔点），驻留 0.2–5 ms，预热 300–450 °C，波长 10.6 µm（CO₂）或 808 nm，扩散位移 <1 nm",
+        "tip": "毫秒激光退火处于“无扩散”区间——杂质在哪就在哪激活，但它单独使用时难以完全消除注入深处的端程（EOR）晶格缺陷，因此产线常采用“低温/尖峰 RTA + 毫秒激光退火”的组合；此外用布鲁斯特角入射的 p 偏振 10.6 µm CO₂ 激光是缓解金属/介质图形吸收差异的关键。"
+      },
+      "en": {
+        "summary": "Laser and millisecond annealing heats only the top surface of a silicon wafer to 1150–1350 °C (sub-melt) for 0.2–5 milliseconds, achieving ultra-high dopant activation with virtually zero dopant diffusion.",
+        "principle": "In Laser Spike Annealing (LSA/DSA), a line-focused continuous-wave CO₂ (10.6 µm) or diode (~808 nm) laser scans across a wafer preheated to 300–450 °C, while Flash Lamp Annealing (FLA) illuminates the full wafer with millisecond xenon flash pulses. During the 0.2–5 ms dwell time, heat penetrates only ~10–100 µm deep, driving device junctions to 1150–1350 °C (just below silicon's 1414 °C melting point) before the cool bulk wafer acts as a built-in heat sink, quenching at >10⁵ °C/s. This diffusionless regime breaks the classic activation-versus-diffusion trade-off, achieving metastable active concentrations above 10²⁰ cm⁻³ with less than 1 nm of dopant movement.",
+        "steps": [
+          "Preheat the wafer on a chuck to 300–450 °C to reduce thermal shock and boost free-carrier absorption",
+          "Scan a Brewster-angle p-polarized CO₂ or diode laser line beam across the wafer (or fire millisecond Xe flash)",
+          "Heat top device layer to 1150–1350 °C (sub-melt) for 0.2–5 ms to maximize substitutional activation",
+          "Allow instantaneous self-quenching (>10⁵ °C/s) into the cool silicon bulk and unload"
+        ],
+        "pros": [
+          "Virtually diffusionless (<1 nm movement), preserving abrupt ultra-shallow and nanosheet junctions",
+          "Ultra-high peak temperature pushes active dopant concentrations above 10²⁰ cm⁻³, cutting contact resistance",
+          "Sub-melt operation avoids liquid-phase pattern distortion and surface roughening",
+          "Crucial for suppressing short-channel effects in advanced FinFET and GAA transistors"
+        ],
+        "cons": [
+          "Millisecond dwell is too brief to fully dissolve deep end-of-range (EOR) implant defects on its own",
+          "Reflectivity and absorption differences across circuit patterns cause optical pattern-loading effects",
+          "Steep transient thermal gradients can induce local stress or degrade temperature-sensitive metal gates",
+          "Complex high-power optics and high capital cost"
+        ],
+        "history": "Pulsed laser annealing was investigated in the late 1970s (USSR, Bell Labs, Oak Ridge), but melt-induced pattern damage prevented fab adoption. Around 2005, Ultratech (now Veeco), Applied Materials, and Screen commercialized non-melt millisecond LSA/DSA and FLA for 65 nm and 45 nm CMOS ultra-shallow junctions. Today, millisecond laser annealing is indispensable in FinFET, GAA nanosheet logic, and advanced DRAM to minimize source/drain contact resistance without blurring nanometer channels.",
+        "applications": "Used for sub-45 nm to 2 nm logic (FinFET/GAA) source/drain and contact activation, and low-leakage shallow-junction activation in advanced DRAM.",
+        "params": "Peak 1150–1350 °C (sub-melt <1414 °C), dwell 0.2–5 ms, preheat 300–450 °C, 10.6 µm CO₂ or 808 nm diode laser, diffusion <1 nm",
+        "tip": "Millisecond laser annealing activates dopants right where they sit without moving them, so it often cannot heal deep end-of-range (EOR) implant defects alone and is commonly paired with a moderate soak or spike RTA; Brewster-angle p-polarized 10.6 µm CO₂ lasers are specifically used to suppress pattern-dependent optical heating variations."
+      }
+    }
+  },
+  "cat": {
+    "clean": {
+      "zh": "清洗工艺在每一道高温、光刻或薄膜沉积步骤前去除晶圆表面的有机物、微纳颗粒、自然氧化层及痕量金属离子，约占整个集成电路制造总步数的 20%–30%。哪怕单颗亚百纳米微粒或 10¹⁰ atoms/cm² 级金属残留，都足以引发栅氧击穿、结漏电或图形短路等致命良率损失。六十余年来，晶圆清洗已从经典的 RCA、SPM 批次湿法槽洗，演进为面向脆弱三维纳米结构的单片兆声、功能水及干法气相清洗体系。",
+      "en": "Cleaning and surface preparation remove organic residues, microscopic particles, native oxides, and trace metallic impurities before critical thermal, lithography, and deposition steps, accounting for roughly 20–30% of all wafer fabrication steps. Even a single sub-100 nm particle or 10¹⁰ atoms/cm² of trace metal can trigger catastrophic yield loss through gate-oxide breakdown, junction leakage, or electrical shorts. Over six decades, fab cleaning has evolved from batch wet benches (RCA, SPM) to single-wafer megasonic, gasified-water, and dry vapor processes tailored for fragile 3D nanostructures."
+    },
+    "oxid": {
+      "zh": "热氧化工艺在高温含氧或水汽环境中直接消耗硅片表层，生长出结构致密、电学绝缘优异且界面态极低的二氧化硅（SiO₂）薄膜。正是热氧化 SiO₂ 兼具扩散掩膜、表面钝化与高质量栅介质三重能力，才奠定了 1959 年以来的平面集成电路革命。受 Deal-Grove 动力学支配，现代晶圆厂的氧化工艺涵盖用于厚隔离/掩膜层的常压干湿氧炉管，以及用于纳米级界面层与三维侧壁的低压快速热氧化/原位水汽生成（RTO/ISSG）。",
+      "en": "Thermal oxidation reacts the silicon wafer surface at elevated temperatures to grow a dense, electrically insulating silicon dioxide (SiO₂) film with an exceptionally clean Si/SiO₂ interface. Serving simultaneously as a dopant diffusion mask, surface passivant, and reliable gate dielectric, thermal SiO₂ enabled the planar IC revolution starting in 1959. Guided by Deal-Grove kinetics, modern fabs span atmospheric dry and wet furnaces for thick isolation or masking oxides alongside low-pressure rapid thermal ISSG for nanometer-scale interfacial layers and 3D sidewalls."
+    },
+    "doping": {
+      "zh": "掺杂工艺有控制地向硅晶格引入浓度跨度达 10¹⁴–10²¹ cm⁻³ 的 III 族受主（如硼）或 V 族施主（如磷、砷），借此构建 p 型区、n 型区、p–n 结与晶体管导电沟道。虽然早期集成电路依赖高温热扩散炉管，但现代产线已普遍以剂量精度优于 1%、深度独立可控的离子注入为核心主力，并在三维鳍片与超浅结中辅以等离子体浸没掺杂（PLAD）和原位掺杂外延。对掺杂剂量、纵向分布与横向展宽的精准掌控，直接决定了晶体管的阈值电压、驱动电流与抗短沟道效应能力。",
+      "en": "Doping intentionally introduces controlled concentrations (10¹⁴–10²¹ cm⁻³) of Group III acceptors (e.g., B) or Group V donors (e.g., P, As) into silicon to form p-type and n-type regions, p–n junctions, and transistor channels. While early ICs relied on high-temperature furnace diffusion, modern fabs depend primarily on ion implantation for sub-percent dose accuracy and independent depth control, supplemented by plasma doping (PLAD) and in-situ doped epitaxy for 3D FinFET and GAA structures. Precise control over dopant dose, depth, and lateral spread directly governs threshold voltage, drive current, and short-channel immunity."
+    },
+    "anneal": {
+      "zh": "退火工艺通过施加精确受控的热能，修复离子注入造成的晶格损伤、促使杂质原子跃迁至电学激活的替位位置，并实现介质致密化、硅化物反应或界面悬挂键钝化。由于杂质激活始终与不期望的杂质扩散（热预算）相互博弈，退火技术的时间尺度已跨越六个数量级——从小时级石英炉管压缩至秒级快速热尖峰退火，再推向毫秒级激光退火。在不同工序阶段准确匹配退火模式与热预算上限，是贯通前段结区形成与后段金属互连的关键工艺功底。",
+      "en": "Annealing delivers controlled thermal energy to repair implant-induced crystal lattice damage, move dopants onto electrically active substitutional sites, densify dielectrics, form silicides, or passivate interface states. Because dopant activation competes directly with unwanted dopant diffusion (thermal budget), annealing timescales have shrunk across six orders of magnitude—from hour-long batch furnaces to second-scale rapid thermal spike anneals and millisecond laser anneals. Matching the right annealing regime to each step's thermal budget is vital from front-end junction formation through back-end metallization."
+    }
+  }
+}

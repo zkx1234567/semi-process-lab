@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>FabPath 芯路</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#detail-title" data-i18n="skip">跳到工艺内容</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="wafer-mark" aria-hidden="true"></span>
+        <span data-i18n="brand">FabPath 芯路</span>
+      </div>
+      <div class="masthead-controls">
+        <button id="open-about" type="button" aria-haspopup="dialog" data-i18n="about">关于</button>
+        <div class="segmented language" role="group" data-label="language">
+          <button type="button" data-language="zh" lang="zh-CN">中文</button>
+          <button type="button" data-language="en" lang="en">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="intro">
+      <h1 data-i18n="intro">半导体工艺实验室</h1>
+      <p data-i18n="subtitle">从 1947 年的点接触晶体管到纳米片环栅。探索单道工艺，搭建流程并检查每一步的材料与顺序。</p>
+    </div>
+
+    <div class="lab-grid">
+      <nav class="panel library-panel" data-label="libraryNav">
+        <div class="panel-heading">
+          <h2 data-i18n="library">工艺库</h2>
+          <span id="result-count" class="quiet-count"></span>
+        </div>
+        <div class="library-tools">
+          <input id="search" type="search" data-label="search" data-placeholder="searchPlaceholder" autocomplete="off">
+          <div class="segmented sort" role="group" data-label="sort">
+            <button id="sort-category" type="button" data-i18n="byCategory">按类别</button>
+            <button id="sort-year" type="button" data-i18n="byYear">按年代</button>
+          </div>
+        </div>
+        <div id="library-list" class="library-list"></div>
+      </nav>
+
+      <section class="panel detail-panel" aria-labelledby="detail-title">
+        <div class="detail-heading">
+          <div id="detail-meta" class="detail-meta"></div>
+          <h2 id="detail-title" tabindex="-1">工艺详解</h2>
+        </div>
+        <div class="viewfinder">
+          <canvas id="process-canvas" data-label="detailCanvas" role="img" hidden></canvas>
+          <p id="process-placeholder" class="canvas-placeholder" data-i18n="animationPending">工艺动画制作中</p>
+        </div>
+        <div class="toolbar animation-controls">
+          <button id="process-play" type="button" data-i18n="play" disabled>播放</button>
+          <button id="process-pause" type="button" data-i18n="pause" disabled>暂停</button>
+          <button id="process-restart" type="button" data-i18n="restart" disabled>重播</button>
+          <label class="speed-control">
+            <span data-i18n="speed">倍速</span>
+            <select id="process-speed" disabled>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+        </div>
+        <p id="process-caption" class="caption" data-label="caption" aria-live="polite" hidden></p>
+        <div class="detail-actions">
+          <div id="detail-params" class="parameter-options"></div>
+          <button id="add-step" type="button" class="primary" data-i18n="add">＋ 加入工艺链</button>
+        </div>
+        <div id="process-text" class="process-text"></div>
+      </section>
+
+      <section class="panel chain-panel" aria-labelledby="chain-title">
+        <div class="panel-heading">
+          <h2 id="chain-title" data-i18n="chain">工艺链搭建</h2>
+          <div class="chain-status">
+            <span id="step-count" class="quiet-count"></span>
+            <span id="chain-badge" class="validation-badge" role="status"></span>
+          </div>
+        </div>
+        <div class="chain-tools">
+          <select id="presets" data-label="choosePreset"></select>
+          <p id="preset-description" class="preset-description" hidden></p>
+          <div class="toolbar">
+            <button id="clear-chain" type="button" data-i18n="clear">清空</button>
+            <button id="import-chain" type="button" data-i18n="import">导入 JSON</button>
+            <button id="export-chain" type="button" data-i18n="export">导出 JSON</button>
+            <button id="share-chain" type="button" data-i18n="share">分享链接</button>
+            <input id="import-file" type="file" accept=".json,application/json" hidden>
+          </div>
+          <div id="insert-banner" class="insert-banner" hidden>
+            <span id="insert-status"></span>
+            <button id="cancel-insert" type="button" data-i18n="cancelInsert">取消插入</button>
+          </div>
+          <p id="chain-notice" class="notice" role="status" hidden></p>
+        </div>
+        <p id="empty-steps" class="empty-steps" data-i18n="listEmpty">从左侧工艺库选一道工艺加入此处，或载入一条预设。</p>
+        <ol id="chain-steps" class="chain-steps" data-label="chainList"></ol>
+        <div class="diagnostics">
+          <h3 data-i18n="validation">流程诊断</h3>
+          <ul id="issues" class="issue-list"></ul>
+        </div>
+      </section>
+
+      <section class="panel cross-panel" aria-labelledby="cross-title">
+        <div class="panel-heading">
+          <h2 id="cross-title" data-i18n="crossSection">工艺链截面</h2>
+          <span id="cross-step" class="cross-step" hidden></span>
+        </div>
+        <div class="viewfinder cross-view">
+          <canvas id="chain-canvas" data-label="chainCanvas" role="img" hidden></canvas>
+          <p id="cross-placeholder" class="canvas-placeholder">加入工艺后可逐步查看截面。</p>
+        </div>
+        <div class="toolbar animation-controls">
+          <button id="chain-play" type="button" data-i18n="chainPlay" disabled>播放整条工艺链</button>
+          <button id="chain-pause" type="button" data-i18n="pause" disabled>暂停</button>
+          <button id="chain-restart" type="button" data-i18n="restart" disabled>重播</button>
+        </div>
+        <div id="snapshots" class="snapshots" role="group" data-label="snapshots" hidden></div>
+        <div id="material-legend" class="material-legend" role="group" data-label="legend" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span data-i18n="footer">动画 Claude · 代码 Codex · 文字 Antigravity</span>
+    <span data-i18n="license">MIT 许可</span>
+  </footer>
+
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <form method="dialog">
+      <h2 id="share-title" data-i18n="shareTitle">分享工艺链</h2>
+      <p data-i18n="shareHelp">复制完整地址。离线使用时，接收者需要同一份网页文件。</p>
+      <input id="share-url" type="text" data-label="linkLabel" readonly spellcheck="false">
+      <p id="copy-status" class="notice" role="status" hidden></p>
+      <div class="toolbar dialog-actions">
+        <button id="copy-link" type="button" class="primary" data-i18n="copy">复制链接</button>
+        <button data-i18n="close">关闭</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <form method="dialog">
+      <h2 id="about-title" data-i18n="about">关于</h2>
+      <p data-i18n="aboutPurpose"></p>
+      <p data-i18n="aboutBuilder"></p>
+      <ul class="diagnostic-key">
+        <li data-severity="error" data-i18n="aboutError"></li>
+        <li data-severity="warning" data-i18n="aboutWarning"></li>
+        <li data-severity="info" data-i18n="aboutInfo"></li>
+      </ul>
+      <p data-i18n="aboutSchematic"></p>
+      <p data-i18n="aboutCredits"></p>
+      <div class="toolbar dialog-actions">
+        <button data-i18n="close" autofocus>关闭</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="data/catalog.js"></script>
+  <script src="data/text.zh.js"></script>
+  <script src="data/text.en.js"></script>
+  <script src="js/ui-strings.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/anim/sim.js"></script>
+  <script src="js/anim/render.js"></script>
+  <script src="js/anim/processes.js"></script>
+  <script src="js/anim/scenes.js"></script>
+  <script src="js/anim/player.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

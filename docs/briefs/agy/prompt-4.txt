@@ -1,0 +1,25 @@
+You are the technical writer of "FabPath / 芯路", a bilingual teaching web app about semiconductor manufacturing processes from 1947 to today (audience: undergraduate students and engineers new to fabs). Write accurate, textbook-quality, concrete content (real temperatures, pressures, chemistries, wavelengths, resolutions, thicknesses, named inventors/companies/years). No marketing fluff. Chinese must be natural professional Simplified Chinese (use standard 中文 terms used in Chinese textbooks such as 《微电子制造科学原理与工程技术》, with English abbreviations in parentheses where customary). English must be natural technical English. The two languages carry the same facts but each reads natively (not word-for-word).
+
+Write entries for these processes:
+- id: wet_etch | 湿法各向同性刻蚀 (BOE/HF) / Isotropic Wet Etch (BOE/HF) | ~1957
+- id: koh_etch | KOH 各向异性湿法刻蚀 / KOH Anisotropic Wet Etch | ~1967
+- id: barrel_plasma | 桶式等离子体刻蚀 / Barrel Plasma Etch | ~1971
+- id: rie | 反应离子刻蚀 (RIE) / Reactive Ion Etching | ~1976
+- id: icp_etch | 高密度等离子体刻蚀 (ICP) / High-Density Plasma Etch (ICP) | ~1993
+- id: drie_bosch | 深反应离子刻蚀 (Bosch) / Deep RIE (Bosch Process) | ~1994
+- id: ale | 原子层刻蚀 (ALE) / Atomic Layer Etching | ~2015
+- id: bpsg_reflow | BPSG 高温回流 / BPSG Reflow | ~1980
+- id: sog_etchback | SOG 回刻平坦化 / SOG Etch-back | ~1985
+- id: cmp | 化学机械抛光 (CMP) / Chemical-Mechanical Polishing | ~1990
+- id: salicide | 自对准硅化物 (Salicide) / Self-Aligned Silicide | ~1985 | params: {"material":["co","ti","ni"]}
+- id: sintering | 合金化烧结 (Forming-gas) / Contact Sintering (Forming Gas) | ~1965
+
+And one-paragraph (2-3 sentences) introductions for these categories:
+- etch: 刻蚀 / Etching
+- planar: 平坦化 / Planarization
+- metal: 金属化 / Metallization
+
+OUTPUT: ONLY one JSON object, no markdown fences, no commentary, exactly this shape:
+{"proc":{"<id>":{"zh":{ENTRY},"en":{ENTRY}}, ...}, "cat":{"<catid>":{"zh":"...","en":"..."}}}
+where ENTRY = {"summary": one sentence, "principle": 3-5 sentences on the physics/chemistry, "steps": [3-6 short strings, the key sub-steps in order], "pros": [3-5 short strings], "cons": [3-5 short strings], "history": 2-3 sentences (who, when, why it mattered, what replaced it / what it replaced), "applications": 1-2 sentences, "params": typical process parameters in one line, "tip": one learning tip or common misconception, especially about what must come before/after this step in a process flow}.
+Every id listed must be present. Use straight double quotes for JSON, escape inner quotes. Use Unicode subscripts/°C/µm as needed.

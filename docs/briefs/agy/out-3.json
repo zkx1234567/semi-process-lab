@@ -1,0 +1,1020 @@
+{
+  "proc": {
+    "hmds_prime": {
+      "zh": {
+        "summary": "利用六甲基二硅氮烷（HMDS）气相表面改性，将晶圆表面的亲水硅醇基转化为疏水三甲基硅基，以增强光刻胶附着力。",
+        "principle": "裸硅自然氧化层及热氧化 SiO₂ 表面富含极性硅醇基（Si-OH），极易吸附空气中的水分子形成亲水膜，而有机光刻胶多为非极性体系，直接涂胶易在湿法腐蚀或显影时发生漂胶和底切。HMDS 化学式为 (CH₃)₃Si-NH-Si(CH₃)₃，在加热和低压条件下与表面 Si-OH 发生硅烷化反应，生成致密疏水的三甲基硅氧基单分子层 Si-O-Si(CH₃)₃，同时释放副产物氨气（NH₃）。由于水分子会与 HMDS 反应生成无活性的六甲基二硅氧烷（HMDSO），增粘前必须先进行高温脱水烘烤。改性后晶圆表面水接触角由小于 10° 提升至 60°–75°，显著改善光刻胶浸润与界面结合力。",
+        "steps": [
+          "高温脱水烘烤（150–200 °C）并抽真空去除物理吸附水",
+          "充入氮气与 HMDS 混合蒸汽，在 110–150 °C 下气相反应 30–60 s",
+          "再次抽真空并以高纯 N₂ 吹扫，彻底排尽副产物 NH₃ 及残余蒸汽",
+          "将晶圆移至冷板冷却至室温（约 21–23 °C）以备旋涂"
+        ],
+        "pros": [
+          "气相处理形成单分子层，覆盖均匀且化学液消耗极低",
+          "有效防止显影及湿法刻蚀过程中的光刻胶剥落与侧蚀",
+          "工艺成熟且易于集成到自动涂胶显影机（Track）模块中",
+          "相比液态浸涂显著减少颗粒污染与废液排放"
+        ],
+        "cons": [
+          "副产物 NH₃ 残留会中和化学放大胶（CAR）中的光生酸，引发 T-top 畸变",
+          "对金属或氮化硅等无 Si-OH 表面改性效果有限",
+          "处理后疏水效果随存放时间衰减，需尽快进入旋涂工序",
+          "HMDS 易燃且遇湿水解，对管路密闭性与尾气处理要求较高"
+        ],
+        "history": "1960 年代末至 1970 年代初，IBM 的 Collins 与 Deverse 等人率先将 HMDS 引入半导体光刻，解决了湿法 HF 刻蚀氧化层时严重的光刻胶起皮问题。早期晶圆厂采用液态旋涂或浸泡增粘，存在耗液大与颗粒缺陷多的弊端；1980 年代起逐步过渡到真空烘箱（如 YES 气相增粘炉）及在线 Track 气相增粘模块，至今仍是常规氧化硅/硅表面光刻的标准前处理。",
+        "applications": "广泛用于 SiO₂、多晶硅及裸硅表面的常规 g 线、i 线与部分 KrF 光刻前处理；在先进 ArF/EUV 节点中，由于底层普遍采用旋涂底部抗反射层（BARC）或旋涂碳（SOC），HMDS 主要保留在非关键层及 MEMS、分立器件工艺中。",
+        "params": "脱水烘烤 150–200 °C；气相增粘 110–150 °C、1–10 Torr、30–60 s；接触角目标 60°–75°；冷板回温 23 °C",
+        "tip": "常见误区是认为增粘越久越好或可在未冷却时直接旋涂；实际上残余 NH₃ 会毒化 DUV 化学放大胶，且热晶圆直接涂胶会导致膜厚严重不均，因此 HMDS 后必须充分吹扫并冷却至室温再旋涂。"
+      },
+      "en": {
+        "summary": "Vapor-phase surface treatment using hexamethyldisilazane (HMDS) converts hydrophilic wafer silanol groups into a hydrophobic trimethylsilyl monolayer to promote photoresist adhesion.",
+        "principle": "Native and thermal SiO₂ surfaces terminate in polar silanol groups (Si-OH) that readily adsorb ambient moisture, preventing nonpolar organic photoresists from bonding tightly and causing resist lifting during aqueous development or wet etching. Under heat and reduced pressure, HMDS—(CH₃)₃Si-NH-Si(CH₃)₃—reacts with surface Si-OH sites to form covalent, hydrophobic Si-O-Si(CH₃)₃ groups while releasing ammonia (NH₃) as a byproduct. Because physisorbed water hydrolyzes HMDS into inactive hexamethyldisiloxane (HMDSO), a dehydration bake must precede vapor exposure. Proper priming raises the water contact angle from <10° to roughly 60°–75°, providing uniform wetting and strong interfacial adhesion.",
+        "steps": [
+          "Dehydration bake (150–200 °C) under vacuum or dry N₂ to remove physisorbed water",
+          "Expose wafer to HMDS/N₂ vapor at 110–150 °C for 30–60 s",
+          "Evacuate and purge with dry N₂ to remove residual vapor and NH₃ byproduct",
+          "Cool wafer on a chill plate to ~21–23 °C prior to resist coating"
+        ],
+        "pros": [
+          "Self-limiting monolayer coverage with minimal chemical consumption",
+          "Dramatically reduces resist peeling and undercut in wet etch and develop",
+          "Easily integrated inline within automated coat/develop wafer tracks",
+          "Lower particle generation and waste compared to liquid puddle priming"
+        ],
+        "cons": [
+          "Residual NH₃ can neutralize photoacid in chemically amplified resists (T-topping)",
+          "Less effective on metals or substrates lacking surface hydroxyl groups",
+          "Hydrophobic effect degrades over queue time if exposed to humid air",
+          "Flammable, moisture-sensitive chemical requiring sealed delivery and exhaust"
+        ],
+        "history": "Introduced around 1969–1971 (patented by Collins and Deverse at IBM) to eliminate catastrophic photoresist lifting during HF oxide etching. Early fabs applied liquid HMDS by spin-puddle, which suffered from high chemical usage and defects; by the 1980s, vacuum vapor-prime ovens (such as YES systems) and inline track prime modules replaced liquid priming as the industry standard.",
+        "applications": "Standard adhesion promoter for g-line, i-line, and many KrF layers on SiO₂ and silicon substrates, as well as MEMS and compound semiconductor lines. In advanced ArF/EUV nodes, spin-on bottom anti-reflective coatings (BARC) or spin-on carbon (SOC) underlayers often supersede HMDS.",
+        "params": "Dehydration 150–200 °C; vapor prime 110–150 °C, 1–10 Torr, 30–60 s; target contact angle 60°–75°; chill plate 23 °C",
+        "tip": "Always run a dehydration bake before HMDS and cool the wafer to ~23 °C before spin coating—and verify thorough N₂ purging when using chemically amplified DUV resists, because trace NH₃ causes severe T-topping."
+      }
+    },
+    "spin_coat": {
+      "zh": {
+        "summary": "通过高速旋转产生的离心力将液态光刻胶均匀铺展在晶圆表面，形成纳米至微米级高均匀性感光薄膜。",
+        "principle": "晶圆由真空吸盘固定在旋涂腔内，定量滴加由成膜树脂、感光剂（PAC/PAG）与溶剂（如 PGMEA、乳酸乙酯）配制的液态光刻胶后高速旋转。在旋转初期，离心力克服液体黏滞阻力将多余胶液甩出，随后溶剂快速挥发使黏度急剧上升，最终膜厚由离心力、黏度与蒸发速率的动态平衡决定，经验上满足膜厚与转速平方根成反比（t ∝ η^a / √ω）。晶圆边缘因表面张力易形成较厚的胶边（Edge Bead），需通过正反面边缘溶剂清洗（EBR/BBR）去除，以防后续机械搬运产生碎屑污染或造成曝光焦平面倾斜。",
+        "steps": [
+          "晶圆冷却定位并吸附于真空吸盘（对中精度亚毫米级）",
+          "静态或低速动态滴胶（常规 300 mm 晶圆用量约 0.5–2 mL）",
+          "高速主旋（1500–5000 rpm，20–40 s）定型至目标膜厚",
+          "正背面边缘去胶边（EBR/BBR）冲洗，消除边缘厚胶与背面沾污"
+        ],
+        "pros": [
+          "膜厚均匀性极佳（300 mm 晶圆片内标准差可控制在 1 nm 以内）",
+          "通过调节黏度与转速可覆盖 15 nm（EUV）至百微米（MEMS）极宽膜厚范围",
+          "单晶圆工艺周期短，易于在全自动涂胶显影机中实现高产能串联",
+          "设备结构紧凑、重复性高，可兼容 BARC、SOC 等多种旋涂材料"
+        ],
+        "cons": [
+          "材料利用率极低，超过 90%–95% 的光刻胶在高速旋转中被甩出浪费",
+          "在高深宽比台阶或深沟槽形貌上难以实现共形覆盖，易产生条纹（Striation）",
+          "对排风气流、环境温湿度及滴胶气泡高度敏感",
+          "超大尺寸或方形面板基板上边缘效应显著，难以适用"
+        ],
+        "history": "离心旋涂法由传统漆膜涂覆工艺演变而来，1950 年代末至 1960 年代初被贝尔实验室、仙童半导体等引入平面硅片光刻，配合柯达 KTFR/KPR 光刻胶奠定了批量 IC 涂胶基础。1970 至 1980 年代，东京电子（TEL）、DNS 与 SVG 将其自动化并整合为闭环涂胶显影机（Track），近年来通过预润湿（Pre-wet）与动态滴胶将昂贵 EUV/ArF 光刻胶单次用量压缩至 0.5 mL 以下。",
+        "applications": "几乎所有集成电路光刻层、抗反射涂层（BARC/TARC）、旋涂介质（SOD/SOC）及先进封装重布线层（RDL）均采用旋涂成膜。",
+        "params": "转速 1500–5000 rpm；时间 20–40 s；膜厚 15–40 nm（EUV）、100–300 nm（DUV）、0.5–2 µm（i/g 线）；均匀性 <1% (3σ)",
+        "tip": "旋涂前晶圆必须已完成增粘（或 BARC 涂布）并冷却至室温，旋涂后不可直接曝光——此时胶膜仍含大量溶剂，必须立即进行前烘（软烘）。"
+      },
+      "en": {
+        "summary": "Centrifugal spinning spreads liquid photoresist across a wafer into a highly uniform photosensitive film ranging from tens of nanometers to tens of micrometers thick.",
+        "principle": "A vacuum chuck holds the wafer while a metered volume of liquid resist—comprising polymer resin, photoactive compound or photoacid generator, and casting solvent (typically PGMEA or ethyl lactate)—is dispensed at the center. Rapid acceleration drives radial outward flow by centrifugal force against viscous drag while simultaneous solvent evaporation raises viscosity until the film solidifies. Final thickness scales roughly inversely with the square root of spin speed (t ∝ η^a / √ω) and increases with solids content and viscosity. Because surface tension creates a thicker rim at the wafer perimeter, solvent edge-bead removal (EBR) and backside rinse (BBR) are applied to prevent flaking and chuck contamination.",
+        "steps": [
+          "Center and vacuum-chuck the room-temperature wafer inside the spin bowl",
+          "Dispense metered resist statically or dynamically (typically 0.5–2 mL on 300 mm)",
+          "Ramp to final spin speed (1500–5000 rpm for 20–40 s) to set target thickness",
+          "Perform solvent edge-bead removal (EBR) and backside rinse (BBR)"
+        ],
+        "pros": [
+          "Exceptional film uniformity (sub-1 nm 3σ across 300 mm wafers)",
+          "Covers huge thickness range from ~15 nm (EUV) to >100 µm (MEMS/packaging)",
+          "Fast single-wafer cycle time easily integrated into inline tracks",
+          "Versatile platform shared by BARC, spin-on carbon, and dielectric coatings"
+        ],
+        "cons": [
+          "Over 90–95% of dispensed resist is spun off as chemical waste",
+          "Poor conformality over tall topography or deep trenches; prone to striations",
+          "Sensitive to bowl exhaust airflow, ambient humidity, temperature, and microbubbles",
+          "Unsuitable for large rectangular panels or non-axisymmetric substrates"
+        ],
+        "history": "Adapted from industrial lacquer spin coating to planar silicon wafers in the late 1950s and 1960s by Bell Labs and Fairchild Semiconductor alongside Kodak KTFR/KPR resists. During the 1970s–1980s, companies such as Tokyo Electron (TEL), DNS, and SVG automated spin coaters into closed-loop wafer tracks, later introducing solvent pre-wetting to slash expensive DUV and EUV resist consumption below 0.5 mL per wafer.",
+        "applications": "Universal film-deposition step for IC photoresists, bottom/top anti-reflective coatings (BARC/TARC), spin-on hardmasks, and thick resists in advanced packaging and MEMS.",
+        "params": "Spin speed 1500–5000 rpm; time 20–40 s; thickness 15–40 nm (EUV), 100–300 nm (DUV), 0.5–2 µm (i/g-line); uniformity <1% (3σ)",
+        "tip": "Never send a freshly spun wafer straight to exposure—the film still holds 10–30% solvent and must immediately undergo a soft bake, while ensuring the wafer was cooled to ~23 °C before spin coating."
+      }
+    },
+    "soft_bake": {
+      "zh": {
+        "summary": "旋涂后对光刻胶进行低温烘烤以挥发残留溶剂、致密化胶膜并消除旋涂内应力，使薄膜处于稳定可曝光状态。",
+        "principle": "刚完成旋涂的光刻胶仍含有约 10%–30% 的铸膜溶剂（如 PGMEA），质地偏软且存在高速剪切带来的残余应力。前烘（亦称涂后烘烤，PAB）通过在精密近接式热板上加热至 90–120 °C（约 60–90 s），将残留溶剂降至 1%–5%，显著减少胶膜自由体积、增强与衬底界面结合力，并防止接触曝光粘版或真空/投影曝光腔体放气污染。烘烤温度窗口十分关键：温度过低会因残余溶剂过多导致显影暗蚀（未曝光区膜厚损失）与线宽漂移；温度过高则会使重氮萘醌（DNQ）感光剂热分解（>125 °C）或引起化学放大胶组分失效，降低感光灵敏度。",
+        "steps": [
+          "旋涂完成后将晶圆迅速传输至热板模块",
+          "采用微间隙近接式（Proximity Pin，间隙约 0.1–0.2 mm）自下而上加热",
+          "恒温烘烤 90–120 °C（60–90 s），使溶剂由内向外均匀逸出",
+          "转移至冷板冷却至约 21–23 °C，稳定膜厚与热膨胀尺寸"
+        ],
+        "pros": [
+          "显著降低残余溶剂，避免曝光腔体有机放气与接触粘胶",
+          "致密化光刻胶膜层，减少显影暗蚀并稳定关键尺寸（CD）",
+          "释放旋涂剪切应力，提升光刻胶附着力与工艺重复性",
+          "近接热板自下而上加热避免表面结皮，单晶圆周期不足 2 分钟"
+        ],
+        "cons": [
+          "温度控制偏差（超过 ±0.5 °C）会直接改变光刻胶留膜率与灵敏度",
+          "过烘会导致感光剂热解失效，降低光刻胶对比度与分辨率",
+          "对流烘箱式旧工艺耗时极长（20–30 分钟）且易产生表层结壳锁溶剂"
+        ],
+        "history": "自 1960 年代平面光刻诞生起前烘便是必备步骤，早期晶圆厂使用批量对流烘箱加热 20–30 分钟，因由外向内受热易形成表层硬壳而困住内部溶剂。1980 年代起，由热板传导与近接销支撑结合的单片热板（Hotplate）配合冷板全面取代对流烘箱，在 300 mm 产线中实现了 ±0.1 °C 级面内温控均匀性。",
+        "applications": "适用于从微米级 g/i 线厚胶到先进 ArF、EUV 超薄化学放大胶在内的几乎全部湿法旋涂光刻流程，在旋涂后与曝光前必经执行。",
+        "params": "热板温度 90–120 °C（厚胶可达 115 °C 分段烘烤）；时间 60–90 s；温控均匀性 ±0.1–0.2 °C；冷板 23 °C",
+        "tip": "初学者常混淆三次烘烤：前烘（Soft Bake / PAB）在曝光前驱除溶剂，曝光后烘（PEB）在曝光后显影前驱动酸扩散/化学放大，坚膜（Hard Bake）则在显影后刻蚀前硬化图形，三者位置与目的完全不同。"
+      },
+      "en": {
+        "summary": "A low-temperature post-apply bake drives off residual casting solvent, densifies the spun photoresist film, and relieves coating stress prior to exposure.",
+        "principle": "Immediately after spin coating, photoresist still retains 10–30% casting solvent (such as PGMEA), leaving the film soft and mechanically stressed. Soft baking (also called post-apply bake, PAB) on a precision proximity hotplate at 90–120 °C for 60–90 s reduces solvent content to roughly 1–5%, densifies the polymer matrix, improves substrate adhesion, and prevents mask sticking or outgassing inside exposure optics. Temperature control is critical: under-baking leaves excess solvent that increases unexposed film loss (dark erosion) and causes CD drift, whereas over-baking thermally decomposes DNQ photoactive compounds (above ~125 °C) or degrades chemically amplified resist components, cutting photosensitivity.",
+        "steps": [
+          "Transfer freshly coated wafer immediately to the hotplate module",
+          "Heat bottom-up on proximity pins (0.1–0.2 mm gap) to prevent skinning",
+          "Bake at 90–120 °C for 60–90 s to evaporate residual solvent uniformly",
+          "Cool wafer on a precision chill plate to ~21–23 °C before exposure"
+        ],
+        "pros": [
+          "Prevents organic outgassing in exposure optics and sticking in contact aligners",
+          "Densifies resist to minimize dark erosion and stabilize critical dimensions",
+          "Relieves spin-induced shear stress and improves substrate adhesion",
+          "Bottom-up hotplate baking finishes in ~1 minute without surface skin formation"
+        ],
+        "cons": [
+          "Temperature non-uniformity (>±0.5 °C) directly shifts resist sensitivity and CD",
+          "Over-baking thermally degrades photoactive compounds and reduces contrast",
+          "Legacy convection ovens required 20–30 min and trapped solvent under a dried crust"
+        ],
+        "history": "Soft baking has accompanied spin coating since the 1960s, originally performed for 20–30 minutes in batch convection ovens that heated outside-in and often trapped solvent beneath a crusted surface. In the 1980s, inline single-wafer proximity hotplates paired with chill plates replaced convection ovens, achieving ±0.1 °C uniformity across modern 300 mm wafers.",
+        "applications": "Mandatory step between spin coating and exposure for virtually all optical, EUV, e-beam, and thick-film photoresists across logic, memory, and MEMS fabrication.",
+        "params": "Hotplate 90–120 °C; duration 60–90 s; temperature uniformity ±0.1–0.2 °C; chill plate ~23 °C",
+        "tip": "Do not mix up the three bakes: Soft Bake (PAB) comes before exposure to drive off solvent, PEB sits between exposure and develop to drive diffusion/deprotection, and Hard Bake comes after develop to harden resist before etch."
+      }
+    },
+    "contact_aligner": {
+      "zh": {
+        "summary": "将 1:1 掩模版与晶圆直接贴合或保持微米级近间距，用宽谱汞灯紫外光整片曝光转移图形。",
+        "principle": "接触/接近式曝光机采用高压汞灯（波长 350–450 nm，含 g/h/i 线）经准直光学系统形成平行光，透过与晶圆尺寸相同的 1:1 铬版掩模直接照射光刻胶，本质上属于近场菲涅耳衍射阴影成像。接触模式（Contact）下掩模版与光刻胶直接压合（间隙 g ≈ 0），衍射展宽极小，分辨率受胶厚限制约为 R ≈ √(λ·t_resist)，可达 0.5–1 µm；接近模式（Proximity）则在掩模与晶圆间维持 10–30 µm 空气隙以保护掩模，但菲涅耳衍射加剧，分辨率退化为 R ≈ √(λ·g)（约 2–5 µm）。套刻对准依靠双目显微镜手动或半自动观察对准标记实现。",
+        "steps": [
+          "装夹 1:1 掩模版与涂胶晶圆，执行楔形误差补偿（WEC）使两者平行",
+          "在显微镜下微调晶圆台 X/Y/θ，完成掩模与前层图形对准",
+          "接触模式抽真空/气囊压紧贴合，或接近模式设定 10–30 µm 间隙",
+          "开启汞灯快门执行整片宽谱紫外曝光，完成后分离掩模与晶圆"
+        ],
+        "pros": [
+          "无需复杂昂贵的投影物镜系统，设备购置与维护成本极低",
+          "整片晶圆单次曝光完成，工艺简单直观，适合快速打样",
+          "接触模式下可获得高达约 0.5–1 µm 的近场分辨率",
+          "易于兼容碎片、异形片及双面对准（如 MEMS 背腔加工）"
+        ],
+        "cons": [
+          "硬接触会划伤掩模铬层并粘附光刻胶碎屑，掩模寿命仅数十至数百片",
+          "缺陷会随接触在多片晶圆间反复传递，良率随芯片面积增大而骤降",
+          "1:1 掩模制造公差严苛，难以补偿晶圆热翘曲导致的全局套刻误差",
+          "接近模式下分辨率迅速劣化至 2–5 µm，无法满足微米以下节点"
+        ],
+        "history": "1960 年代初随仙童半导体平面工艺兴起，接触/接近式对准曝光机（代表厂商包括 Kasper、Cobilt 及 Karl Süss / SUSS MicroTec）统治了早期中小规模集成电路量产十余年。由于接触缺陷严重制约大规模集成电路良率，1973 年起主流 IC 晶圆厂开始转向非接触式 1:1 投影扫描机，而接触/接近式机台至今仍广泛活跃于高校洁净室、MEMS 及化合物半导体产线。",
+        "applications": "目前主要用于高校与科研院所微纳加工、MEMS 双面对准工艺、LED/功率器件及小批量原型验证，不再用于主流 CMOS 逻辑或存储量产。",
+        "params": "光源：高压汞灯（365–436 nm 宽谱）；倍率 1×；间隙 0 µm（接触）或 10–30 µm（接近）；分辨率 0.5–5 µm；套刻 ±0.5–2 µm",
+        "tip": "接触曝光中掩模上的任何微小缺陷都会 1:1 印在晶圆上，而且前烘不充分会导致光刻胶直接粘在昂贵的掩模版上，务必确认前烘到位并优先评估接近模式。"
+      },
+      "en": {
+        "summary": "A 1:1 shadow-printing tool exposes an entire wafer at once using collimated UV light with the photomask pressed directly against or held micrometers above the resist.",
+        "principle": "Contact and proximity aligners collimate broadband UV emission (350–450 nm, combining g-, h-, and i-lines) from a high-pressure mercury arc lamp through a full-wafer 1:1 chrome photomask onto photoresist. Imaging is governed by near-field Fresnel diffraction: in hard or vacuum contact mode (gap g ≈ 0), diffraction spreading is minimized and resolution scales as R ≈ √(λ·t_resist), reaching ~0.5–1 µm. In proximity mode, a 10–30 µm air gap protects the mask from physical contact, but diffraction broadens features to R ≈ √(λ·g), limiting resolution to ~2–5 µm. Alignment is performed manually or semi-automatically using split-field microscopes viewing wafer and mask fiducials.",
+        "steps": [
+          "Load 1:1 mask and wafer, then run wedge-error compensation (WEC) for parallelism",
+          "Align wafer stage in X/Y/θ to previous-layer marks via split-field optics",
+          "Engage vacuum/hard contact (0 µm) or set a controlled 10–30 µm proximity gap",
+          "Open UV shutter for full-wafer exposure, then separate mask and wafer"
+        ],
+        "pros": [
+          "No complex projection lens, yielding very low equipment and maintenance cost",
+          "Single full-wafer flash exposure with simple, flexible setup",
+          "Hard contact achieves ~0.5–1 µm resolution without high-NA optics",
+          "Handles wafer pieces, non-standard substrates, and backside alignment easily"
+        ],
+        "cons": [
+          "Physical contact scratches chrome masks and picks up resist debris, slashing mask life",
+          "Defects propagate from wafer to wafer, causing severe yield loss on large dies",
+          "1× full-wafer masks impose tight mask-making tolerances and poor global overlay",
+          "Proximity gaps degrade resolution rapidly to 2–5 µm"
+        ],
+        "history": "Contact and proximity aligners (built by Kasper, Cobilt, and Karl Süss / SUSS MicroTec) powered the dawn of planar IC manufacturing from ~1960 through the early 1970s. Severe contact-induced defectivity capped LSI yields and drove mainstream fabs to switch to non-contact 1× projection scanners in 1973, though aligners remain workhorses for university labs, MEMS, and compound semiconductors.",
+        "applications": "Used today for MEMS (especially double-sided alignment), compound semiconductor devices, microfluidics, and university R&D prototyping, rather than mainstream silicon CMOS.",
+        "params": "Hg arc lamp (365–436 nm broadband); 1× mask; gap 0 µm (contact) or 10–30 µm (proximity); resolution 0.5–5 µm; overlay ±0.5–2 µm",
+        "tip": "Because mask particles print 1:1 and under-baked resist sticks directly to the mask in contact mode, always verify soft bake completion and use proximity mode whenever feature sizes allow."
+      }
+    },
+    "projection_1x": {
+      "zh": {
+        "summary": "利用全反射环形视场光学系统同步扫描 1:1 掩模与晶圆，首次在工业量产中实现了无接触式整片投影光刻。",
+        "principle": "1:1 投影扫描机核心采用由 Perkin-Elmer 光学大师 Abe Offner 发明的同心球面全反射镜组（Offner 环场光学系统），在特定圆弧狭缝区域内同时消除球差、彗差与像散。高压汞灯宽谱紫外光（365–436 nm）通过弧形狭缝仅照明掩模的极窄条带，经三面反射镜无色差成像到晶圆表面；由于主副镜全为反射式结构，宽谱光不会产生折射色差，保证了高光强与高产能。曝光时，固定在刚性扫描架上的 1:1 掩模与晶圆同步匀速扫过光缝，在几秒内完成整片 100 mm 晶圆的非接触式图形转移，分辨率约 1.5–3 µm（NA ≈ 0.16）。",
+        "steps": [
+          "装入 1:1 全晶圆掩模版与涂胶晶圆至同步扫描工件台",
+          "利用光学显微镜与全局对准标记完成整片套刻对准",
+          "打开宽谱汞灯弧形光缝，通过刚性扫描臂同步扫描掩模与晶圆",
+          "单次扫掠完成整片曝光后卸片进入显影工序"
+        ],
+        "pros": [
+          "彻底消除掩模与晶圆物理接触，良率大幅跃升且掩模几乎无限寿命",
+          "全反射式 Offner 光学系统无色差，可充分利用宽谱汞灯光强",
+          "单次扫描整片曝光，产能极高（每小时可达 60–100 片）",
+          "结构相对简洁，大幅降低了 1970 年代 LSI 芯片单颗制造成本"
+        ],
+        "cons": [
+          "1:1 等倍掩模对掩模缺陷与尺寸精度要求严苛，掩模制造成本高",
+          "受限于反射光学数值孔径（NA ~0.16–0.20），分辨率难以突破 1.5 µm",
+          "仅支持全局对准，晶圆迈向 150 mm 以上时难以补偿非线性热畸变与翘曲"
+        ],
+        "history": "1973 年，Perkin-Elmer 的 David Markle 与 Abe Offner 等人推出里程碑式的 Micralign 100 投影扫描机，将当时 IC 制造良率从不足 10% 推升至 50% 以上，直接催生了 1970 年代 LSI 与早期 VLSI 爆发（如 Intel 8086 与 64 Kb DRAM）。随着 1980 年代特征尺寸跨入 1.25 µm 以下且晶圆扩大至 150–200 mm，其逐步被具备缩小倍率与逐场对准能力的步进式光刻机（Stepper）取代。",
+        "applications": "历史上主导了 1970 年代至 1980 年代中期 3 µm–1.5 µm 节点 IC 量产，后期及现今仅偶见于老旧功率器件或特殊封装产线。",
+        "params": "光源：宽谱汞灯（365–436 nm）；Offner 全反射环场光学；倍率 1×；NA ~0.16–0.20；分辨率 1.5–3 µm；套刻 ±0.5–1 µm",
+        "tip": "1:1 投影扫描机解决了“接触损伤”问题，却受限于 1× 掩模精度与整片全局对准——理解这一瓶颈，就能明白为何下一代技术必须转向“5× 缩小 + 逐场步进”。"
+      },
+      "en": {
+        "summary": "A non-contact full-wafer scanner uses an all-reflective ring-field mirror system to synchronously scan a 1:1 mask and wafer, revolutionizing IC yield in the 1970s.",
+        "principle": "Built around the concentric spherical mirror relay invented by Abe Offner at Perkin-Elmer, a 1× projection scanner illuminates only a narrow curved slit where spherical aberration, coma, and astigmatism cancel simultaneously. Because the optics are purely reflective, broadband mercury UV light (365–436 nm) is imaged without chromatic aberration, delivering high illumination intensity. A rigid carriage translates the full-wafer 1× mask and the wafer together across the stationary arc slit in a single smooth pass. With a numerical aperture around 0.16–0.20, the system achieved ~1.5–3 µm resolution while completely eliminating mask-wafer contact.",
+        "steps": [
+          "Load the 1× full-wafer photomask and wafer onto the linked scan carriage",
+          "Perform global wafer-to-mask alignment using optical alignment targets",
+          "Open the broadband UV arc slit and scan mask and wafer synchronously",
+          "Complete full-wafer exposure in a single pass and unload to develop"
+        ],
+        "pros": [
+          "Non-contact imaging ended mask wear and boosted early IC yields dramatically",
+          "All-reflective Offner optics eliminated chromatic aberration across broadband UV",
+          "High throughput (60–100 wafers/hour) from single-pass full-wafer scanning",
+          "Cost-effective workhorse that enabled commercial LSI mass production"
+        ],
+        "cons": [
+          "1× full-wafer masks required tight defect and dimensional control",
+          "Low NA (~0.16–0.20) capped practical resolution near 1.5 µm",
+          "Global-only alignment could not correct die-level distortion on ≥150 mm wafers"
+        ],
+        "history": "Introduced in 1973 by Perkin-Elmer (Micralign 100, engineered by David Markle, Abe Offner, and colleagues), 1× projection scanning lifted fab yields from ~10% to >50% and powered LSI/early VLSI chips like the Intel 8086 and 64 Kb DRAM. As linewidths dropped below 1.5 µm and wafer diameters grew to 150–200 mm in the 1980s, it was superseded by reduction steppers.",
+        "applications": "Dominated 3 µm–1.5 µm IC volume manufacturing through the mid-1980s; today largely historical, surviving only in legacy discrete or specialized packaging lines.",
+        "params": "Broadband Hg lamp (365–436 nm); Offner reflective ring-field; 1× magnification; NA 0.16–0.20; resolution 1.5–3 µm; overlay ±0.5–1 µm",
+        "tip": "1× projection solved contact-induced defects, but its 1× mask tolerances and global-only alignment became the exact bottlenecks that drove the industry to 5× reduction steppers."
+      }
+    },
+    "g_line_stepper": {
+      "zh": {
+        "summary": "采用汞灯 436 nm 单色 g 线与 5×/10× 折射缩小投影物镜，通过“步进-重复”逐场曝光将集成电路带入亚微米时代。",
+        "principle": "g 线步进式光刻机通过窄带滤光片从高压汞灯光谱中截取 436 nm 蓝紫光，经复杂的多片式高精度玻璃折射投影物镜（通常为 5× 或 10× 缩小倍率，NA 约 0.28–0.54），将掩模版（Reticle，含单颗或数颗芯片图形）缩小成像到晶圆上的单个曝光场（约 15×15 mm）。精密激光干涉仪控制晶圆台按步距平移（Step），每步停稳后闪光曝光（Repeat），逐场覆盖整片晶圆。其成像分辨率遵循瑞利判据 CD = k₁·λ/NA，配合正性酚醛树脂/重氮萘醌（Novolac/DNQ）光刻胶，量产分辨率从约 1.25 µm 一路推进至 0.5 µm。",
+        "steps": [
+          "装入 5×/10× 缩小掩模版（Reticle）并校准光学焦面与基准",
+          "晶圆进片执行全局对准及逐场/增强全局对准（EGA）与调平调焦",
+          "激光干涉仪驱动工件台步进至目标曝光场，待振动稳定后开快门曝光",
+          "重复“步进-稳定-曝光”循环直至覆盖整片晶圆所有芯片场"
+        ],
+        "pros": [
+          "5×/10× 缩小投影使掩模图形尺寸放大 5–10 倍，大幅降低制版难度与缺陷敏感度",
+          "逐场对准与自动调焦有效补偿大尺寸晶圆的翘曲与局部热畸变",
+          "数值孔径可达 0.54，成功将量产工艺推向 0.5 µm 临界尺寸",
+          "成熟稳定的正性 DNQ 光刻胶体系，工艺窗口宽、维护简便"
+        ],
+        "cons": [
+          "逐场启停步进导致吞吐量低于整片投影扫描机",
+          "436 nm 波长较长，接近 0.5 µm 以下时焦深（DOF = k₂·λ/NA²）急剧缩窄",
+          "单一曝光场尺寸受限于圆形投影镜视场（早期仅 10×10 至 15×15 mm）",
+          "大型多片式高精度光学玻璃物镜制造成本高且对气压温度变化敏感"
+        ],
+        "history": "1978 年，美国 GCA 公司基于 David Mann 步进重复相机技术推出首台商用晶圆步进机 DSW 4800，正式开启步进光刻时代；1980 年代 Nikon（NSR 系列）、Canon 与新成立的 ASML（PAS 2000/2500）相继崛起并主导市场。g 线步进机取代 1× 投影扫描机支撑了 1.25 µm 至 0.5 µm VLSI 时代，随后在 1990 年代初被更短波长的 365 nm i 线步进机取代。",
+        "applications": "历史主导了 1980 年代 1 Mb/4 Mb DRAM 及 386/486 处理器制造；如今仍少量用于低成本功率半导体、分立器件及厚胶封装层。",
+        "params": "波长 436 nm（Hg g 线）；倍率 5×（早期 10×）；NA 0.28–0.54；分辨率 0.5–1.25 µm；曝光场 ~15×15 mm；套刻 ±100–250 nm",
+        "tip": "记住步进机（Stepper）引入的两大范式转变：一是掩模从 1× Mask 变成 5× 缩小 Reticle，二是套刻从整片对准变成逐场/局部拟合对准。"
+      },
+      "en": {
+        "summary": "A step-and-repeat refractive projection tool using the 436 nm mercury g-line and a 5×/10× reduction lens ushered IC manufacturing into the sub-micron VLSI era.",
+        "principle": "A g-line stepper isolates the 436 nm emission line from a high-pressure mercury arc lamp and projects a single die pattern (or small die array) from a 5× or 10× reticle through a multi-element glass reduction lens (NA 0.28–0.54) onto a ~15×15 mm field on the wafer. Guided by laser interferometers, the wafer stage steps to the next site, settles, and flashes repeatedly across the entire wafer. Resolution follows the Rayleigh criterion, CD = k₁·λ/NA; paired with positive novolac/DNQ photoresists, g-line steppers scaled production features from ~1.25 µm down to ~0.5 µm.",
+        "steps": [
+          "Load 5×/10× reticle and calibrate focus and reticle-to-stage fiducials",
+          "Align wafer globally or site-by-site and level each exposure field",
+          "Step the laser-interferometer stage to a die site, settle, and expose",
+          "Repeat step-and-flash across all die fields on the wafer"
+        ],
+        "pros": [
+          "5×/10× reduction eases mask fabrication tolerances and reduces defect printability",
+          "Die-by-die alignment and autofocus compensate for wafer bow and distortion",
+          "Higher NA (up to 0.54) extended volume production to 0.5 µm features",
+          "Mature, forgiving positive novolac/DNQ resist chemistry with wide process latitude"
+        ],
+        "cons": [
+          "Stop-and-go stepping lowers throughput versus full-wafer scanners",
+          "At 436 nm, pushing below 0.5 µm severely collapses depth of focus (DOF ∝ λ/NA²)",
+          "Exposure field size is constrained by the circular projection lens image circle",
+          "Complex multi-element refractive lenses are expensive and barometrically sensitive"
+        ],
+        "history": "Commercialized by GCA Corporation with the DSW 4800 in 1978, g-line steppers quickly displaced 1× projection scanners as Nikon (NSR series), Canon, and ASML (PAS 2000/2500) entered the field in the 1980s. They powered the 1.25 µm–0.5 µm VLSI boom (e.g., 1 Mb/4 Mb DRAM, Intel 386/486) before yielding to shorter-wavelength 365 nm i-line steppers around 1990.",
+        "applications": "Historically built 1980s VLSI logic and memory; today retained mainly in legacy discrete, power device, and coarse thick-resist packaging fabs.",
+        "params": "λ = 436 nm (Hg g-line); 5× (early 10×) reduction; NA 0.28–0.54; resolution 0.5–1.25 µm; field ~15×15 mm; overlay ±100–250 nm",
+        "tip": "Steppers introduced two lasting breakthroughs: 5× reduction reticles (making mask errors 5× smaller on the wafer) and per-field focus/alignment to overcome wafer warpage."
+      }
+    },
+    "i_line_stepper": {
+      "zh": {
+        "summary": "利用高压汞灯 365 nm 紫外 i 线进行 5× 步进缩小曝光，曾主导 0.35 µm 节点并至今作为晶圆厂非关键层的主力机台。",
+        "principle": "i 线步进光刻机以高压汞灯 365 nm 谱线为光源，在瑞利公式 CD = k₁·λ/NA 中将波长较 g 线缩短约 16%，同时结合高数值孔径石英/特种光学玻璃物镜（NA 0.45–0.65），将常规量产分辨率推进至 0.35 µm，配合相移掩模（PSM）与离轴照明（OAI）等分辨率增强技术甚至可延伸至 0.25 µm。为克服传统酚醛树脂在 365 nm 处的强光吸收，i 线催生了高透光率、高对比度的改性酚醛/DNQ 光刻胶体系，并常在曝光后配合后烘（PEB）以平滑衬底反射引起的垂直驻波效应。",
+        "steps": [
+          "装入 5× 石英掩模版并设定照明模式（常规或离轴照明）",
+          "执行增强型全局对准（EGA）与多点自动调焦调平",
+          "工件台高速步进至目标场并采用 365 nm 紫外光精确剂量曝光",
+          "逐场完成整片曝光后送入轨道模块进行 PEB 与显影"
+        ],
+        "pros": [
+          "单晶圆光刻成本极低，产能高达每小时 100–200 片以上",
+          "继续沿用可靠廉价的汞灯光源与非化学放大 DNQ 光刻胶，无需严苛防氨环境",
+          "焦深较深且兼容数微米至数十微米厚胶，非常适合离子注入与金属厚层",
+          "设备与掩模生态极其成熟，维护简单且稼动率极高"
+        ],
+        "cons": [
+          "365 nm 衍射极限决定了常规量产分辨率止步于约 0.25–0.35 µm",
+          "汞灯电光效率有限且需定期更换灯管，宽场均匀性依赖精密照明整形",
+          "步进式镜头静态曝光场面积仍小于后续 4× 步进扫描机"
+        ],
+        "history": "1990 年前后，Nikon、Canon 与 ASML（如经典的 PAS 5500 系列）将高 NA i 线步进机大规模推向 0.5 µm 与 0.35 µm CMOS 量产（支撑了 Intel Pentium 处理器与 16 Mb/64 Mb DRAM），全面接替 g 线步进机。尽管 1995 年后 248 nm KrF 接管了关键图形层，但凭借无可匹敌的性价比，i 线至今仍是所有现代晶圆厂中装机量最大的非关键层主力机台。",
+        "applications": "现今广泛用于先进逻辑与存储芯片的离子注入掩蔽层、厚金属布线、钝化层开孔（Pad）、以及 MEMS、模拟/功率芯片和先进封装（RDL/凸点）制造。",
+        "params": "波长 365 nm（Hg i 线）；倍率 5×；NA 0.45–0.65；分辨率 0.25–0.35 µm；曝光场 ~22×22 mm；套刻 ±35–80 nm",
+        "tip": "真实晶圆厂绝不会用最贵的 EUV 去曝光所有层——采用“混搭光刻（Mix-and-Match）”策略，把注入层、大尺寸焊盘等非关键层交给便宜高效的 i 线机台，是控制芯片成本的核心原则。"
+      },
+      "en": {
+        "summary": "A 5× reduction stepper using the 365 nm mercury i-line drove the 0.35 µm CMOS era and remains the high-throughput workhorse for non-critical layers in modern fabs.",
+        "principle": "Filtering the 365 nm emission line from a high-pressure mercury lamp shortens λ by ~16% relative to g-line. Combined with high-NA quartz/specialty-glass lenses (NA 0.45–0.65), i-line steppers pushed Rayleigh resolution (CD = k₁·λ/NA) to 0.35 µm—and down to ~0.25 µm with phase-shift masks (PSM) and off-axis illumination (OAI). To counter higher UV absorption in standard novolac polymers at 365 nm, i-line drove the development of transparent, high-contrast DNQ/novolac resists and routine post-exposure bakes (PEB) to smooth substrate standing waves.",
+        "steps": [
+          "Load 5× reticle and configure illumination aperture (conventional or OAI)",
+          "Run enhanced global alignment (EGA) and multi-point autofocus/leveling",
+          "Step wafer stage field-by-field and expose metered 365 nm UV dose",
+          "Unload exposed wafer to inline track for PEB and TMAH development"
+        ],
+        "pros": [
+          "Very low cost per wafer pass with high throughput (>100–200 wafers/hour)",
+          "Uses reliable Hg lamps and robust DNQ resists immune to amine poisoning",
+          "Large depth of focus suits thick resists for implants, power, and packaging",
+          "Mature tooling ecosystem with high uptime and inexpensive reticles"
+        ],
+        "cons": [
+          "Diffraction at 365 nm caps practical production resolution near 0.25–0.35 µm",
+          "Hg arc lamps require periodic replacement and careful intensity stabilization",
+          "Static stepper lens field is smaller than later 4× step-and-scan fields"
+        ],
+        "history": "Entering volume production around 1990 (Nikon, Canon, and ASML's iconic PAS 5500 platform), i-line steppers succeeded g-line for 0.5 µm and 0.35 µm nodes such as the Intel Pentium and 16 Mb/64 Mb DRAM. Although 248 nm KrF took over critical layers around 1995, i-line's unbeatable cost of ownership keeps it indispensable in modern fabs for non-critical layers.",
+        "applications": "Workhorse for ion-implant masks, thick backend metals, passivation pad openings, power/analog ICs, MEMS, and advanced packaging redistribution layers (RDL).",
+        "params": "λ = 365 nm (Hg i-line); 5× reduction; NA 0.45–0.65; resolution 0.25–0.35 µm; field ~22×22 mm; overlay ±35–80 nm",
+        "tip": "Even a cutting-edge 3 nm fab uses 'mix-and-match' lithography—running non-critical implant and pad layers on cheap, fast i-line steppers rather than burning expensive EUV capacity."
+      }
+    },
+    "krf_scanner": {
+      "zh": {
+        "summary": "采用 248 nm 氟化氪（KrF）准分子激光器与“步进扫描”架构，并全面引入化学放大光刻胶，推动芯片进入深紫外与百纳米时代。",
+        "principle": "高压汞灯在 248 nm 处发光极弱且光学玻璃强烈吸收深紫外（DUV）光，因此 KrF 光刻改用脉冲氟化氪准分子激光器（λ = 248 nm）与全合成熔融石英投影镜头。为在不无限增大镜头口径的前提下扩大芯片曝光面积（至 26×33 mm），机台从静态步进演进为“步进扫描（Step-and-Scan）”：掩模台与晶圆台按 4:1 速度比反向同步扫过窄长矩形光缝（约 26×8 mm），同时动态调焦调平。由于 248 nm 光子通量低且传统 DNQ 胶不透明，KrF 强制引入基于聚羟基苯乙烯（PHS）的化学放大胶（CAR）：单个光子分解产酸剂（PAG）释放强酸，在随后的 PEB 中催化裂解数百个聚合物保护基团，实现灵敏度百倍放大。",
+        "steps": [
+          "激光器输出窄线宽 248 nm 脉冲光，经照明光学整形为矩形狭缝（可选环形/偶极照明）",
+          "晶圆完成全局对准与表面形貌测绘，工件台步进至首曝光场",
+          "4× 掩模台与晶圆台以 4:1 速度反向同步扫描光缝，动态追踪焦面完成单场曝光",
+          "逐场重复步进扫描，完成后立即送入热板执行严格控温的 PEB"
+        ],
+        "pros": [
+          "4× 步进扫描支持高达 26×33 mm 大视场，同时仅利用镜头中心像差最小的区域",
+          "248 nm 波长与最高 0.93 NA 结合 RET，将量产分辨率推进至 110–90 nm",
+          "化学放大胶提供极高感光灵敏度，使 DUV 扫描机产能突破 150–250 片/小时",
+          "至今仍是中关键层（如接触孔、中层金属与 3D NAND 通道层）的高性价比主力"
+        ],
+        "cons": [
+          "化学放大胶对空气中 ppb 级碱性胺类污染高度敏感，易出现延迟 T-top 失效",
+          "准分子激光器需充注含氟混合气体并定期维护腔体与线宽稳定模块",
+          "高 NA 下焦深变窄，需引入底部抗反射层（BARC）与光学邻近效应修正（OPC）"
+        ],
+        "history": "依托 IBM 的 Hiroshi Ito、C. Grant Willson 与 Jean Fréchet 于 1980 年代初发明的化学放大光刻胶，以及 Cymer/Gigaphoton 成熟的准分子激光器，SVG Micrascan、ASML、Nikon 与 Canon 于 1995 年前后将 248 nm KrF 步进扫描机推向 250 nm–130 nm 节点量产。虽然 193 nm ArF 在 2001 年后接管最前端关键层，但 KrF 扫描机在当代成熟制程与先进制程次关键层中依然用量庞大。",
+        "applications": "历史上支撑了 250 nm、180 nm 与 130 nm 关键层量产；现广泛用于 28 nm 以上成熟制程关键层，以及先进逻辑与 3D NAND/DRAM 的中层互连与高深宽比厚胶层。",
+        "params": "波长 248 nm（KrF 激光）；倍率 4× 步进扫描；NA 0.50–0.93；分辨率 90–250 nm；曝光场 26×33 mm；套刻 ±10–35 nm",
+        "tip": "KrF 是光刻进入“化学放大时代”的转折点：曝光后必须严格控制至 PEB 的排队延迟（PED），并确保洁净室与涂胶机配备化学过滤装置以防胺类污染。"
+      },
+      "en": {
+        "summary": "A 248 nm KrF excimer-laser step-and-scan system paired with chemically amplified resists launched deep-UV lithography and scaled IC features down toward 100 nm.",
+        "principle": "Because mercury lamps emit negligible energy at 248 nm and optical glass absorbs DUV light, KrF lithography switches to a pulsed krypton fluoride excimer laser (λ = 248 nm) and all-fused-silica optics. To expose large 26×33 mm fields without impossibly huge lenses, tools evolved from static steppers to step-and-scan: a 4× reticle and the wafer scan synchronously in opposite directions at a 4:1 velocity ratio across a narrow illumination slit (~26×8 mm) while leveling dynamically. Because traditional DNQ resists are opaque at 248 nm, KrF required polyhydroxystyrene-based chemically amplified resists (CAR), in which one photon generates a strong acid from a photoacid generator (PAG) that catalytically deprotects hundreds of polymer sites during post-exposure bake.",
+        "steps": [
+          "Shape narrow-band 248 nm laser pulses into a slit with conventional or off-axis illumination",
+          "Align wafer globally and map surface topography before stepping to the first field",
+          "Synchronously scan 4× reticle and wafer (4:1 speed ratio) across the slit with dynamic focus",
+          "Step-and-scan all fields, then transfer promptly to tightly controlled PEB"
+        ],
+        "pros": [
+          "4× step-and-scan prints large 26×33 mm fields using only the lens's best-corrected central slit",
+          "248 nm wavelength and NA up to 0.93 with RET reached ~90–110 nm resolution",
+          "Chemically amplified resists enabled high throughput (150–250+ wafers/hour)",
+          "Remains a cost-effective high-volume workhorse for mid-critical layers"
+        ],
+        "cons": [
+          "CAR films are vulnerable to ppb-level airborne amines, causing T-topping if delayed",
+          "Excimer lasers require fluorine gas handling, line-narrowing optics, and chamber service",
+          "Shrinking DOF demands bottom anti-reflective coatings (BARC) and optical proximity correction (OPC)"
+        ],
+        "history": "Enabled by IBM's invention of chemically amplified resists (Hiroshi Ito, C. Grant Willson, and Jean Fréchet in the early 1980s) and industrial Cymer/Gigaphoton lasers, KrF scanners (SVG Micrascan, ASML, Nikon, Canon) entered volume production around 1995 for the 250 nm–130 nm nodes. While 193 nm ArF took over leading-edge layers after 2001, KrF remains ubiquitous across mature nodes and mid-critical layers in advanced fabs.",
+        "applications": "Critical layers for 250–130 nm legacy nodes, and mid-critical interconnect, contact, and thick-resist memory layers in modern 3D NAND, DRAM, and logic fabs.",
+        "params": "λ = 248 nm (KrF laser); 4× step-and-scan; NA 0.50–0.93; resolution 90–250 nm; field 26×33 mm; overlay ±10–35 nm",
+        "tip": "KrF marks the shift to chemically amplified resists: always pair it with strict post-exposure delay (PED) control, amine air filtration, and precision PEB."
+      }
+    },
+    "arf_dry": {
+      "zh": {
+        "summary": "使用 193 nm 氟化氩（ArF）准分子激光器在空气介质中进行 4× 步进扫描曝光，将干式光学光刻推至空气数值孔径的物理极限。",
+        "principle": "ArF 干式光刻机将光源波长进一步缩短至 193 nm（氟化氩准分子激光），为抑制高能深紫外光子引起的镜片致密化损伤与色差，投影物镜组合使用超高纯合成熔融石英与氟化钙（CaF₂）晶体，并向光路持续吹扫高纯氮气以防氧气吸收 193 nm 射线生成臭氧。由于 KrF 光刻胶中的苯环结构在 193 nm 处极度不透明，ArF 改用含脂环族基团（如金刚烷基）的丙烯酸酯类化学放大胶，在保证透光率的同时维持抗干法刻蚀能力。在空气介质（折射率 n = 1.0）中，数值孔径 NA = n·sinθ 理论上无法超过 1.0，实际工程极限止步于约 0.93，配合 BARC、相移掩模与强 OPC 可实现 65–90 nm 半节距图形。",
+        "steps": [
+          "激光光路与物镜腔体持续通入超纯 N₂，消除 O₂ 对 193 nm 激光的吸收",
+          "晶圆在涂覆 BARC 与 193 nm 脂环族光刻胶后进片，完成高精度对准与平整度测绘",
+          "4× 掩模台与晶圆台高速同步扫描，配合离轴照明与动态调焦完成各场曝光",
+          "曝光后即刻在在线轨道内完成 ±0.1 °C 级精密 PEB 与 TMAH 显影"
+        ],
+        "pros": [
+          "较 KrF 缩短约 22% 波长，单次曝光轻松突破 90 nm 与 65 nm 关键尺寸",
+          "相比后续浸没式机台无水路系统，避免了水印缺陷与光刻胶浸出问题",
+          "双工件台（Twinscan）架构使测绘与曝光并行，大幅提升产能与套刻精度",
+          "至今仍是 65–40 nm 及先进节点次关键层的重要高性价比工具"
+        ],
+        "cons": [
+          "空气折射率 n = 1 锁死了 NA < 0.93 的天花板，无法满足 45 nm 及以下单次曝光",
+          "高 NA（0.85–0.93）下焦深萎缩至百纳米级，对晶圆 CMP 平坦化要求极高",
+          "193 nm 丙烯酸酯胶抗等离子刻蚀能力弱于 KrF 胶，且易出现线边缘粗糙度（LER）",
+          "CaF₂ 镜片加工困难、激光损伤维护成本高于 KrF 机台"
+        ],
+        "history": "2001 至 2002 年间，ASML（TWINSCAN AT 系列）、Nikon（NSR-S306）与 Canon 将 ArF 干式扫描机投入 130 nm/90 nm 节点量产。当时业界原计划下一步转向 157 nm F₂ 激光光刻，但因 CaF₂ 固有双折射与防尘膜（Pellicle）材料难产而受挫；2006 年前后，ArF 干式在达到 NA 0.93 极限后，被引入超纯水的 193 nm ArF 浸没式光刻所超越。",
+        "applications": "曾主导 90 nm 与部分 65 nm 节点关键层，如今广泛用于 65–28 nm 逻辑芯片的非最细层，以及先进节点的次关键接触孔与中层金属曝光。",
+        "params": "波长 193 nm（ArF 激光，空气介质 n = 1.0）；倍率 4×；NA 0.75–0.93；分辨率 65–90 nm 半节距；曝光场 26×33 mm；套刻 ±5–15 nm",
+        "tip": "干式 ArF 的历史意义在于直面空气中 NA < 1.0 的几何极限——高 NA 不仅受限于入射角，更让焦深（DOF ∝ λ/NA²）急剧塌缩，使得前道 CMP 平坦化与底部抗反射层（BARC）成为绝对刚需。"
+      },
+      "en": {
+        "summary": "A 193 nm ArF excimer-laser step-and-scan system operating in air pushed dry optical lithography to the physical NA ceiling of ~0.93.",
+        "principle": "Dry ArF scanners shorten illumination wavelength to 193 nm using an argon fluoride excimer laser and projection optics combining synthetic fused silica with calcium fluoride (CaF₂) elements to control chromatic aberration and UV compaction, all purged with dry N₂ to prevent O₂ absorption and ozone formation. Because aromatic KrF polymers are opaque at 193 nm, ArF switched to alicyclic (meth)acrylate-based chemically amplified resists engineered for both transparency and plasma-etch durability. In air (refractive index n = 1.0), NA = n·sinθ cannot reach 1.0, capping dry ArF lenses at NA ~0.93 and resolving ~65–90 nm half-pitch with BARC, OAI, and aggressive OPC.",
+        "steps": [
+          "Continuously purge beamline and optics with ultra-pure N₂ to prevent 193 nm O₂ absorption",
+          "Align and topography-map wafers coated with BARC and 193 nm acrylate CAR",
+          "Execute 4× step-and-scan exposure using off-axis illumination and dynamic leveling",
+          "Transfer immediately to ±0.1 °C precision PEB and TMAH develop on inline track"
+        ],
+        "pros": [
+          "22% shorter wavelength than KrF enabled 90 nm and 65 nm volume production",
+          "Avoids water-handling hardware, watermark defects, and resist leaching of immersion",
+          "Dual-stage architectures (e.g., Twinscan) decoupled metrology and exposure for high throughput",
+          "Remains an economical tool for 65–28 nm and mid-critical advanced layers"
+        ],
+        "cons": [
+          "Air index (n = 1.0) caps NA near 0.93, blocking single-exposure scaling to 45 nm",
+          "Tiny depth of focus (~100 nm) at NA 0.85–0.93 demands tight CMP planarization",
+          "193 nm acrylate resists show lower etch resistance and higher LER than KrF resists",
+          "CaF₂ optics and 193 nm laser maintenance raise tool cost over KrF"
+        ],
+        "history": "Deployed around 2001–2002 (ASML TWINSCAN AT, Nikon NSR-S306, Canon FPA-5000) for the 130 nm and 90 nm nodes while 157 nm F₂ lithography faltered over CaF₂ birefringence and pellicle failures. By ~2006, dry ArF hit the NA < 1.0 ceiling in air and was leapfrogged at leading-edge nodes by 193 nm ArF water-immersion lithography.",
+        "applications": "Originally printed 90 nm and early 65 nm critical layers; today widely deployed for semi-critical metal and via layers across 65–28 nm and advanced fabs.",
+        "params": "λ = 193 nm (ArF laser, air n = 1.0); 4× step-and-scan; NA 0.75–0.93; resolution 65–90 nm half-pitch; field 26×33 mm; overlay ±5–15 nm",
+        "tip": "Dry ArF exposes the classic optical tradeoff: raising NA toward 1.0 shrinks resolution linearly (∝ 1/NA) but collapses depth of focus quadratically (∝ 1/NA²), making CMP planarization and BARC mandatory."
+      }
+    },
+    "arf_immersion": {
+      "zh": {
+        "summary": "在 193 nm 物镜底部与晶圆之间充入超纯水（折射率 1.44），打破空气 NA < 1 限制并实现最高 1.35 超高数值孔径，成为延续摩尔定律十余年的核心功臣。",
+        "principle": "浸没式光刻（193i）在末片投影物镜与光刻胶之间通过局部浸没头（Immersion Hood）维持一层流动的脱气超纯去离子水。水在 193 nm 处折射率高达 n ≈ 1.44，使进入水中的等效波长缩短为 193/1.44 ≈ 134 nm，并将数值孔径 NA = n·sinθ 突破 1.0 提升至量产极值 1.35；同时在相同有效 NA 下，浸没介质还能将焦深放大约 n 倍。高速扫描中（晶圆台速 >0.5 m/s）水膜必须稳定锁留在浸没头下方，光刻胶表面需涂覆疏水顶层或采用自迁移疏水添加剂，以防残留水滴形成水印（Watermark）缺陷及光致产酸剂（PAG）溶出污染镜头。",
+        "steps": [
+          "在晶圆表面制备多层抗反射底膜（如 SOC/SiARC）与疏水型 193i 光刻胶",
+          "双工件台一侧完成晶圆高精度对准与纳米级面形测绘",
+          "晶圆切换至曝光侧，浸没头注水形成局部无气泡水膜并执行 4× 高速步进扫描",
+          "扫描结束快速回收水膜，送入在线轨道完成 PEB 与显影"
+        ],
+        "pros": [
+          "无需更换光源与全套光刻胶体系，直接将 NA 推高至 1.35，单次曝光达 ~38 nm 半节距",
+          "相比同等分辨率假设干式系统增大焦深，工艺窗口显著改善",
+          "产能极高（ASML NXT 系列可达 250–300+ 片/小时）且套刻精度进入 1–2 nm 级",
+          "结合多重图形化（LELE/SADP/SAQP）成功一路延续至 7 nm 乃至 5 nm 节点"
+        ],
+        "cons": [
+          "单次曝光物理节距极限约 80 nm，更小节距必须叠加昂贵复杂的多重图形工艺",
+          "浸没水膜易引入微气泡、水印及光刻胶组分溶出等特有缺陷，对水控与胶配方要求严苛",
+          "超精密折反式（Catadioptric）高 NA 物镜与磁浮双工件台使单台机台造价高达数千万至近亿美元"
+        ],
+        "history": "2002 年，台积电（TSMC）研发副总裁林本坚（Burn J. Lin）力排众议力推 193 nm 水浸没方案，取代受困于材料瓶颈的 157 nm 路线；ASML（TWINSCAN XT:1700i/1900i 及 NXT 系列）与 Nikon 迅速将其工程化，并于 2006–2007 年在 45 nm 节点实现量产。193i 支撑了从 45 nm 直到 7 nm 的整个先进半导体世代，即便在 EUV 普及后仍是 3 nm/2 nm 产线中大量关键与次关键层的绝对主力。",
+        "applications": "涵盖 45 nm 至 7 nm 节点的全部最关键层（配合多重图形化），以及当代 5 nm/3 nm/2 nm 逻辑、尖端 DRAM 与 3D NAND 产线的绝大多数关键与中层图形曝光。",
+        "params": "波长 193 nm（水浸没 n ≈ 1.44，等效 134 nm）；倍率 4×；NA 1.20–1.35；单次分辨率 ~38 nm 半节距（80 nm 节距）；套刻 ≤1.5–3 nm",
+        "tip": "193i 单次曝光的最小节距墙在 ~80 nm 左右——凡是看到 14 nm、10 nm 或早期 7 nm 芯片用 193i 制造，背后一定搭配了 LELE 或 SADP/SAQP 多重图形技术。"
+      },
+      "en": {
+        "summary": "Filling the lens-to-wafer gap with ultrapure water (n ≈ 1.44) broke the NA < 1 barrier up to NA = 1.35, extending 193 nm lithography across more than a decade of Moore's Law scaling.",
+        "principle": "ArF immersion (193i) replaces air between the final projection lens and wafer with a flowing, degassed puddle of ultrapure deionized water confined by a localized immersion hood. Because water has a refractive index of n ≈ 1.44 at 193 nm, the effective wavelength shrinks to 193/1.44 ≈ 134 nm and NA = n·sinθ surpasses 1.0 up to 1.35 in production, while gaining roughly an n× depth-of-focus advantage over a hypothetical equal-NA dry lens. At wafer scan speeds exceeding 0.5 m/s, hydrophobic topcoats or self-segregating resist additives keep the water meniscus intact to prevent watermark defects and photoacid leaching.",
+        "steps": [
+          "Coat wafer with multilayer underlayer (SOC/SiARC) and hydrophobic 193i resist",
+          "Measure alignment and nanometer-scale wafer topography on the metrology chuck",
+          "Swap to the exposure chuck, establish bubble-free water meniscus, and run 4× scan",
+          "Recover water cleanly via the immersion hood and transfer wafer to PEB and develop"
+        ],
+        "pros": [
+          "Boosts NA to 1.35 without changing 193 nm lasers, resolving ~38 nm half-pitch single-pass",
+          "Provides wider depth of focus than an equivalent-resolution dry optical lens",
+          "Very high throughput (250–300+ wafers/hour on NXT tools) with ~1.5 nm overlay",
+          "Paired with multi-patterning (LELE/SADP/SAQP), scaled production down to 7 nm/5 nm"
+        ],
+        "cons": [
+          "Single-exposure pitch wall near ~80 nm forces complex multi-patterning at ≤20 nm nodes",
+          "Introduces water-specific defects: microbubbles, watermarks, and PAG leaching",
+          "Ultra-precision catadioptric optics and dual magnetic-levitation stages drive high tool cost"
+        ],
+        "history": "Championed in 2002 by Burn J. Lin at TSMC to bypass the stalled 157 nm roadmap, 193i was rapidly commercialized by ASML (TWINSCAN XT:1700i/1900i and NXT series) and Nikon around 2006–2007 for the 45 nm node. It carried leading-edge manufacturing from 45 nm through 7 nm and remains essential for most critical and semi-critical layers in 3 nm/2 nm fabs alongside EUV.",
+        "applications": "All leading-edge layers from 45 nm through 7 nm (with multi-patterning), plus the majority of critical and semi-critical layers in current 5 nm–2 nm logic, DRAM, and NAND fabs.",
+        "params": "λ = 193 nm (water n ≈ 1.44, λ_eff ≈ 134 nm); 4× scan; NA 1.20–1.35; single-exposure ~38 nm half-pitch (80 nm pitch); overlay ≤1.5–3 nm",
+        "tip": "Single-exposure 193i hits a hard pitch wall at ~80 nm—any sub-20 nm node built with 193i must pair it with multi-patterning (LELE, SADP, or SAQP) or transition the tightest layers to EUV."
+      }
+    },
+    "euv": {
+      "zh": {
+        "summary": "利用激光轰击锡液滴产生 13.5 nm 极紫外光，在真空全反射布拉格镜系统中实现单次曝光 13 nm 半节距图形转移。",
+        "principle": "EUV 光刻将波长骤降逾 14 倍至 13.5 nm，光源采用激光产生等离子体（LPP）：高功率 CO₂ 激光（20–40 kW）以每秒 5 万次频率双脉冲（预脉冲压扁+主脉冲电离）轰击微米级熔融锡（Sn）液滴，激发高价锡离子发射 13.5 nm 辐射。由于空气、玻璃及几乎所有材料都强烈吸收极紫外光，整条光路必须在低压氢气环境（1–5 Pa）中运行，全部采用由约 40–50 对钼/硅（Mo/Si，周期 ~6.9 nm）交替镀膜构成的布拉格反射镜（单面反射率仅 ~70%）和反射式掩模版（4× 缩小，6° 斜入射）。在 NA = 0.33 下单次曝光可达 ~13 nm 半节距（26–36 nm 节距）；但单个 13.5 nm 光子能量高达 92 eV，同等曝光剂量下光子数比 193 nm 少 14 倍，光子散粒噪声引发的随机效应（线边缘粗糙度、微桥接、断孔）成为核心挑战。",
+        "steps": [
+          "LPP 光源以 50 kHz 双脉冲 CO₂ 激光轰击锡液滴，经收集镜汇聚 13.5 nm 极紫外光",
+          "在低压 H₂ 真空光路中经多片 Mo/Si 反射镜整形，以 6° 倾角照明 4× 反射式掩模",
+          "蔡司（Zeiss）0.33 NA 全反射物镜将掩模图形缩小 4× 扫描投影至超薄 EUV 光刻胶上",
+          "出真空锁腔送入在线轨道，执行精密 PEB 与显影并监控随机缺陷"
+        ],
+        "pros": [
+          "单次曝光即可替代 3–4 次 193i 多重图形曝光与配套刻蚀，大幅缩短周期并降低套刻误差",
+          "13.5 nm 波长提供卓越的二维任意图形（如复杂金属布线与通孔）打印自由度",
+          "0.33 NA 单次分辨率可达 ~13 nm 半节距，直接支撑 7 nm 至 2 nm 节点量产",
+          "显著减少掩模版数量与光刻-刻蚀循环次数，提升尖端节点良率"
+        ],
+        "cons": [
+          "整机系统极其庞大复杂，单台售价约 1.5–2 亿美元且能耗高达 ~1 MW",
+          "光子散粒噪声带来的随机缺陷（Stochastics）迫使提高曝光剂量，制约吞吐量",
+          "反射式掩模斜入射引发 3D 掩模阴影效应（Mask 3D），且防尘膜（Pellicle）需承受极高热负荷",
+          "必须使用 20–35 nm 超薄光刻胶（CAR 或金属氧化物胶 MOR）以防高深宽比倒塌，抗刻蚀预算紧绷"
+        ],
+        "history": "EUV 源于 1980 年代末至 1990 年代日本 NTT（木下博雄）、贝尔实验室及美国 EUV LLC 联盟（Intel、AMD、Motorola 与 Sandia/LLNL 实验室）的软 X 射线投影研究。历经二十余年攻克 LPP 光源功率、Mo/Si 反射镜与无缺陷掩模难题，ASML 联合蔡司与 Cymer 于 2019 年前后以 NXE:3400B/C 机型在台积电（N7+/N5）与三星（7LPP）率先实现大规模量产，取代 193i SAQP/LELE 成为 5 nm 及以下最关键层标配。",
+        "applications": "专门用于 7 nm+、5 nm、3 nm、2 nm 先进逻辑芯片的最小节距金属层、接触孔/通孔层与栅极切割层，以及 1α/1β/1γ 尖端 DRAM 关键图形层。",
+        "params": "波长 13.5 nm（Sn LPP）；低压 H₂ 真空 1–5 Pa；Mo/Si 反射镜 + 4× 反射掩模；NA 0.33；分辨率 ~13 nm 半节距；套刻 ≤1.1–1.5 nm",
+        "tip": "别把 EUV 当成只是“换了短波长灯泡的 193i”——EUV 全程真空、全反射光学、斜入射反射掩模与光子随机效应（Stochastics）彻底改变了掩模、防尘膜、光刻胶（如金属氧化物胶 MOR）与 OPC 的工程规则。"
+      },
+      "en": {
+        "summary": "Using laser-produced tin plasma at 13.5 nm inside a vacuum all-reflective Bragg-mirror system, EUV resolves ~13 nm half-pitch features in a single exposure.",
+        "principle": "EUV lithography shrinks wavelength more than 14× to 13.5 nm via a laser-produced plasma (LPP) source: a 20–40 kW CO₂ laser fires dual pulses (pre-pulse + main pulse) at 50 kHz onto molten tin droplets (~30 µm) to generate highly ionized Sn plasma. Because air and all refractive materials absorb 13.5 nm radiation, the entire optical train runs in low-pressure H₂ vacuum (1–5 Pa) using reflective Bragg mirrors of ~40–50 alternating Mo/Si bilayers (~6.9 nm period, ~70% reflectivity each) and a reflective 4× photomask illuminated at a 6° chief ray angle. At NA = 0.33, single-exposure resolution reaches ~13 nm half-pitch (26–36 nm pitch); however, each 13.5 nm photon carries 92 eV (14× more energy than 193 nm), yielding 14× fewer photons per unit dose and making stochastic defects (LER, micro-bridging, missing vias) a central engineering challenge.",
+        "steps": [
+          "Fire 50 kHz dual-pulse CO₂ laser at molten Sn droplets to collect 13.5 nm radiation",
+          "Route beam through Mo/Si multilayer mirrors in H₂ vacuum onto a 4× reflective mask at 6°",
+          "Project 4× demagnified image through 0.33 NA Zeiss mirrors onto ultra-thin EUV resist",
+          "Exit vacuum load-lock to inline track for precision PEB, develop, and stochastic inspection"
+        ],
+        "pros": [
+          "Replaces 3–4 193i multi-patterning passes in a single exposure, slashing cycle time and overlay error",
+          "Excels at complex 2D layouts (dense vias and bidirectional metals) infeasible for 1D SADP",
+          "0.33 NA resolves ~13 nm half-pitch single-pass, enabling 7 nm through 2 nm logic and advanced DRAM",
+          "Reduces mask count and cumulative etch-transfer variability at leading-edge nodes"
+        ],
+        "cons": [
+          "Enormous system complexity (~$150–200M per tool) and ~1 MW power consumption",
+          "Photon shot noise causes stochastic failures, requiring higher doses that limit throughput",
+          "6° oblique reflection causes Mask 3D shadowing; ultra-thin pellicles face extreme thermal stress",
+          "Requires ultra-thin resists (20–35 nm CAR or metal-oxide resist) with tight etch budgets"
+        ],
+        "history": "Rooted in late-1980s/1990s soft-X-ray projection research (Hiroo Kinoshita at NTT, Bell Labs, and the U.S. EUV LLC consortium of Intel, AMD, Motorola, Sandia, and LLNL), EUV took over two decades to conquer source power, multilayer optics, and defect-free masks. Commercialized exclusively by ASML (with Carl Zeiss optics and Cymer LPP sources), NXE:3400B/C tools entered high-volume manufacturing around 2019 (TSMC N7+/N5, Samsung 7LPP), replacing 193i multi-patterning on the finest layers.",
+        "applications": "Critical metal, via, contact, and gate-cut layers in 7 nm+ through 2 nm logic nodes, plus leading-edge 1α/1β/1γ DRAM capacitor and bitline layers.",
+        "params": "λ = 13.5 nm (Sn LPP); H₂ vacuum 1–5 Pa; Mo/Si mirrors + 4× reflective mask; NA 0.33; resolution ~13 nm half-pitch; overlay ≤1.1–1.5 nm",
+        "tip": "EUV is not merely shorter-wavelength DUV—vacuum operation, reflective oblique masks (Mask 3D), fragile pellicles, and photon shot-noise stochastics fundamentally reshape resist choice (including metal-oxide resists) and OPC."
+      }
+    },
+    "high_na_euv": {
+      "zh": {
+        "summary": "将 13.5 nm EUV 投影物镜数值孔径由 0.33 提升至 0.55，并采用 4×/8× 非等比缩小光学，实现 ~8 nm 半节距单次曝光。",
+        "principle": "高数值孔径 EUV（High-NA EUV）继续沿用 13.5 nm 锡液滴 LPP 光源，但通过全新设计的蔡司中心遮挡式大口径多镜反射系统，将数值孔径从 0.33 大幅提升至 0.55，按瑞利判据把单次曝光极限分辨率推进至约 8 nm 半节距（16–24 nm 节距），图像对比度（NILS）同步增强以缓解随机缺陷。若沿用传统 4× 等比缩小，0.55 NA 会在掩模侧导致过大入射角，使 Mo/Si 反射镜反射率骤降且 3D 阴影恶化；因此 High-NA 创新性地采用非等比（Anamorphic）放大倍率：扫描方向（Y）缩小 8×，垂直方向（X）仍缩小 4×。由此在兼容现有 6 英寸标准掩模基板的同时，晶圆单次最大曝光场减半为 26×16.5 mm（半场），超大芯片需通过精密场拼接（Stitching）完成。",
+        "steps": [
+          "高功率 Sn LPP 光源产生 13.5 nm 极紫外光并导入高 NA 照明光学系统",
+          "在真空腔内以优化倾角照明标准 6 英寸 4×/8× 非等比反射掩模",
+          "经 0.55 NA 中心遮挡式蔡司反射镜组高速扫描，在超薄光刻胶上曝光 26×16.5 mm 半场",
+          "对超出半场尺寸的大芯片执行纳米级精密拼接曝光，随后完成 PEB 与显影"
+        ],
+        "pros": [
+          "单次曝光分辨率推进至 ~8 nm 半节距，可直接替代复杂的 0.33 NA EUV 双重图形化",
+          "更高对比度（NILS）有助于降低曝光剂量与随机缺陷率，提升特征尺寸均匀性",
+          "非等比 4×/8× 光学保留了标准 6 英寸掩模基础设施，避免全行业重造制版与检测设备",
+          "进一步压缩 2 nm 以下节点的工艺步骤与掩模数量"
+        ],
+        "cons": [
+          "单台设备造价攀升至约 3.5–4 亿美元，体积、重量与耗电再创新高",
+          "焦深按 1/NA² 骤降约 2.8 倍（仅数十纳米），要求极致晶圆平坦度与 ~15–25 nm 超薄光刻胶",
+          "曝光场减半为 26×16.5 mm，大型 AI GPU/SoC 芯片需采用场拼接设计并牺牲部分吞吐量",
+          "中心遮挡光学对特定节距的成像对比度存在特殊限制，需重新优化 OPC 与掩模设计"
+        ],
+        "history": "由 ASML 与 Carl Zeiss 联合攻关近十年研制成 TWINSCAN EXE:5000 与量产型 EXE:5200 系统；首台 EXE:5000 于 2023 年底至 2024 年交付 Intel 俄勒冈州晶圆厂进行研发验证，并自 2025–2026 年起逐步导入 1.4 nm（如 14A/A14）级先进逻辑与未来极微缩 DRAM 产线，旨在取代 0.33 NA EUV 多重图形化。",
+        "applications": "面向 1.4 nm（14A/A14）及以下世代前沿逻辑芯片的最密金属层与通孔层，以及未来亚 10 nm 级尖端 DRAM 关键图形层。",
+        "params": "波长 13.5 nm；NA 0.55；非等比倍率 4×(X)/8×(Y)；半曝光场 26×16.5 mm；分辨率 ~8 nm 半节距；套刻 ≤0.9–1.1 nm",
+        "tip": "学习 High-NA EUV 要抓住两个连锁反应：NA 从 0.33 升至 0.55 不仅为了分辨率，还迫使引入 4×/8× 非等比镜头（导致半场拼接），并让焦深缩水近 3 倍，把光刻胶推向 15–20 nm 超薄极限。"
+      },
+      "en": {
+        "summary": "Raising 13.5 nm EUV optics from 0.33 to 0.55 NA with anamorphic 4×/8× demagnification pushes single-exposure resolution down to ~8 nm half-pitch.",
+        "principle": "High-NA EUV retains the 13.5 nm Sn LPP source but introduces a newly engineered Carl Zeiss central-obscuration multi-mirror lens boosting numerical aperture from 0.33 to 0.55, pushing single-exposure resolution to ~8 nm half-pitch (16–24 nm pitch) with higher image contrast (NILS). Keeping conventional 4× reduction at 0.55 NA would steepen mask-side ray angles enough to collapse Mo/Si reflectivity and worsen 3D mask shadowing; instead, High-NA uses anamorphic magnification—8× demagnification along the scan axis (Y) and 4× across the slit (X). This preserves standard 6-inch photomask blanks while halving the wafer exposure field to 26×16.5 mm, requiring precision field stitching for large dies.",
+        "steps": [
+          "Generate 13.5 nm radiation from high-power Sn LPP source into High-NA illuminator",
+          "Illuminate a standard 6-inch reflective mask designed for 4×/8× anamorphic scaling",
+          "Scan through the 0.55 NA central-obscuration Zeiss optics over a 26×16.5 mm half-field",
+          "Perform nanometer-precision field stitching for large dies, then run PEB and develop"
+        ],
+        "pros": [
+          "Single-exposure ~8 nm half-pitch eliminates complex 0.33 NA EUV double patterning",
+          "Higher image contrast (NILS) improves CD uniformity and eases stochastic limits",
+          "Anamorphic 4×/8× scaling preserves existing 6-inch mask blanks and mask-shop tools",
+          "Cuts process steps and mask count for sub-2 nm logic and next-gen DRAM"
+        ],
+        "cons": [
+          "Extreme capital cost (~$350–400M per scanner) and high facility power/footprint",
+          "Depth of focus drops ~2.8× (DOF ∝ λ/NA²), demanding extreme flatness and ~15–25 nm resists",
+          "Half-field (26×16.5 mm) forces die stitching on large AI GPUs/SoCs, reducing throughput",
+          "Central pupil obscuration introduces pitch-specific imaging constraints requiring new OPC"
+        ],
+        "history": "Co-developed over a decade by ASML and Carl Zeiss as the TWINSCAN EXE:5000 and production EXE:5200 platforms. The first system shipped to Intel's Oregon facility in late 2023–2024, targeting R&D ramp and early production around 2025–2026 for ~1.4 nm-class (14A/A14) logic and future DRAM nodes to replace 0.33 NA EUV multi-patterning.",
+        "applications": "Ultra-dense metal and via layers in sub-2 nm (1.4 nm/A14 and beyond) logic nodes and future sub-10 nm-class DRAM critical layers.",
+        "params": "λ = 13.5 nm; NA 0.55; anamorphic 4×(X)/8×(Y); field 26×16.5 mm; resolution ~8 nm half-pitch; overlay ≤0.9–1.1 nm",
+        "tip": "Remember the two ripple effects of 0.55 NA: anamorphic 4×/8× optics halve the exposure field (requiring stitching on big dies), and depth of focus shrinks ~2.8×, pushing resists down to ~15–25 nm."
+      }
+    },
+    "ebeam_litho": {
+      "zh": {
+        "summary": "利用高能聚焦电子束在真空中直接扫描电子敏感光刻胶，无需物理掩模即可写出亚 10 nm 级任意纳米图形。",
+        "principle": "电子束直写（EBL）将热场发射电子枪产生的电子加速至 50–100 keV（对应德布罗意波长小于 0.005 nm），经电磁透镜聚焦成数纳米束斑，由高速电磁/静电偏转器按数字版图直接扫描曝光电子束胶（如 PMMA、HSQ、ZEP 或化学放大胶）。由于电子波长极短，分辨率不再受光学衍射制约，而是受限于电子在胶膜与衬底中的散射：胶内小角度前向散射使束斑轻微展宽，而进入衬底后大角度反弹的背散射电子会在数微米至数十微米范围内叠加背景剂量，形成邻近效应（Proximity Effect），必须通过软件按图形密度调制局域剂量进行邻近效应校正（PEC）。在工业掩模制造中，可变成形束（VSB）与新一代多束电子束直写机（如 26 万余束并行）极大提升了写版效率。",
+        "steps": [
+          "设计版图并执行邻近效应校正（PEC），生成按局域密度分级的曝光剂量文件",
+          "涂覆电子束胶（绝缘衬底需加涂导电层以防荷电偏转）并装入高真空样品室",
+          "校准束流、焦距、像散及套刻标记，激光干涉台与偏转器协同逐场写入图形",
+          "破真空取片后进行显影（如 MIBK/IPA 或 TMAH）与吹干"
+        ],
+        "pros": [
+          "完全无需预先制造物理掩模版，修改版图即时生效，极其灵活",
+          "空间分辨率极高，高斯细束系统可轻松写出 <10 nm（极限 ~3–5 nm）特征图形",
+          "电子束焦深达数十微米，对衬底微小起伏不敏感",
+          "是制造全球所有光学与 EUV 光刻掩模版不可替代的核心装备"
+        ],
+        "cons": [
+          "串行逐点写入产能极低，单束满片曝光需数小时甚至数天，无法用于硅片批量制造",
+          "背散射引发的邻近效应使致密图形与孤立图形剂量差异显著，依赖复杂 PEC 算法",
+          "绝缘衬底易产生表面电荷积累（Charging），引起电子束偏折与图形畸变",
+          "需高真空环境与严格隔振/防电磁干扰，高端制版机售价高昂"
+        ],
+        "history": "1960 年代末至 1970 年代中期，IBM 与贝尔实验室（Donald Herriott 团队于 1974–1975 年研制出开创性的 EBES 掩模直写系统）奠定了电子束光刻基础，随后 JEOL、Elionix、Raith 及 NuFlare 持续发展。尽管因吞吐量限制从未取代光学光刻成为硅片量产工具，它却是全部光刻掩模版的“母机”；近年来 IMS Nanofabrication 等推出的 26 万束多束直写机（MBM）更成为复杂曲线 OPC 与 EUV 掩模制造的关键支撑。",
+        "applications": "工业上主要用于制造所有 DUV 与 EUV 光刻掩模版及纳米压印模板；科研与小批量领域广泛用于量子器件、硅光子学、纳米电子原型与化合物半导体 T 型栅极制备。",
+        "params": "加速电压 50–100 keV；束斑 2–10 nm；真空 <10⁻⁴ Pa；分辨率 <10 nm（实用 5–20 nm）；多束掩模机可达 262,144 束",
+        "tip": "初学者常以为电子束直写只是“科研实验室的无掩模玩具”，其实它在半导体产业链中最核心的工业地位是“写掩模版的母机”——没有电子束直写，就没有现代光刻机的掩模版。"
+      },
+      "en": {
+        "summary": "Maskless direct-write lithography steers a focused high-energy electron beam in vacuum to pattern arbitrary sub-10 nm features directly in electron-sensitive resist.",
+        "principle": "E-beam lithography (EBL) accelerates electrons from a thermal field-emission source to 50–100 keV (de Broglie wavelength <0.005 nm) and focuses them via magnetic/electrostatic lenses onto resists such as PMMA, HSQ, ZEP, or CAR. Rather than diffraction, resolution is governed by electron scattering: small-angle forward scattering slightly broadens the beam in the resist, while backscattered electrons from the substrate deposit background energy over tens of micrometers. This long-range proximity effect must be compensated by Proximity Effect Correction (PEC) software that modulates local dose. While single Gaussian beams write serially, industrial mask writers use variable-shaped beams (VSB) or massively parallel multi-beam arrays (262,144 programmable beams) to boost throughput.",
+        "steps": [
+          "Run Proximity Effect Correction (PEC) on the layout to compute spatially modulated doses",
+          "Coat e-beam resist (plus a conductive layer on insulators to prevent charging) and load into vacuum",
+          "Calibrate beam current, focus, stigmation, and alignment marks, then write field-by-field",
+          "Unload from vacuum and develop (e.g., MIBK/IPA for PMMA or TMAH for CAR)"
+        ],
+        "pros": [
+          "Completely maskless—layout edits execute immediately without mask cost or lead time",
+          "Ultrahigh resolution (<10 nm routine, down to ~3–5 nm in thin HSQ/PMMA)",
+          "Large depth of focus (tens of micrometers) tolerates modest topography",
+          "Indispensable master tool for writing all optical, EUV, and imprint photomasks"
+        ],
+        "cons": [
+          "Serial writing is orders of magnitude too slow for high-volume wafer manufacturing",
+          "Backscattering proximity effect complicates dense-vs-isolated dose balancing",
+          "Insulating substrates accumulate charge that deflects the beam and distorts patterns",
+          "Requires high vacuum, vibration isolation, and magnetic shielding"
+        ],
+        "history": "Developed in the late 1960s and 1970s by IBM and Bell Labs (where Donald Herriott's team built the landmark EBES mask writer in 1974–1975), and commercialized by JEOL, NuFlare, Raith, and others. Though too slow for mainstream silicon wafer HVM, EBL became the universal engine for photomask fabrication, recently revolutionized by IMS Nanofabrication's multi-beam mask writers (MBM) for curvilinear OPC and EUV masks.",
+        "applications": "Primary industrial use is writing all DUV/EUV photomasks and NIL templates; in R&D and niche production, it fabricates quantum devices, nanophotonics, and III-V T-gates.",
+        "params": "Acceleration 50–100 keV; spot 2–10 nm; vacuum <10⁻⁴ Pa; resolution <10 nm; multi-beam mask writers up to 262,144 beams",
+        "tip": "Do not think of e-beam solely as a maskless lab tool—its biggest industrial role in semiconductor manufacturing is fabricating the photomasks that every optical and EUV scanner depends on."
+      }
+    },
+    "nanoimprint": {
+      "zh": {
+        "summary": "通过微纳米模板直接机械压印液态光固化胶并紫外定型，绕过光学衍射极限实现亚 10 nm 低能耗图形复制。",
+        "principle": "主流半导体纳米压印（紫外步进闪光压印，UV-NIL / J-FIL）彻底摒弃昂贵的折射/反射成像物镜，将图形转移转化为物理模塑过程。设备先用压电喷墨头按版图疏密在晶圆局部精确喷涂皮升级低黏度紫外固化单体液滴，再将电子束刻制的透明 1:1 熔融石英模板轻压贴合，利用毛细力使液态胶迅速充满纳米级凹槽。随后透过石英模板照射紫外光（~365 nm）使单体瞬间交联固化，垂直脱模后即可在晶圆上复制出亚 10 nm（最低约 5 nm）乃至三维阶梯图形。由于模板不会完全触底，凹槽下方总会残留一层 5–15 nm 厚的残余胶层（RLT），需经短时等离子去残胶刻蚀打通后才能转移图形。",
+        "steps": [
+          "喷墨头按局部图形填充率在目标场精确喷涂皮升级紫外固化单体液滴",
+          "对准 1× 透明石英主模板并轻柔下压，依靠毛细填充排尽气体充满型腔",
+          "透过石英模板照射紫外光完成单体光聚合固化",
+          "控制力学曲率精准脱模，随后执行短时突破刻蚀去除 5–15 nm 残余底层"
+        ],
+        "pros": [
+          "不受光学衍射波长限制，分辨率仅受模板制版精度约束，可轻松达 ~5–10 nm 级",
+          "无激光器与超精密投影镜组，设备功耗与购置成本较 EUV 低约一个数量级",
+          "可单步压印出多台阶三维结构（如双大马士革沟槽与通孔一次成型）",
+          "线边缘粗糙度极低，无 EUV 光子随机散粒效应"
+        ],
+        "cons": [
+          "模板与光刻胶直接物理接触，颗粒极易造成永久模板损伤或引入压印缺陷",
+          "1:1 石英模板的制造、缺陷检测与修复极具挑战，且长期压印存在磨损寿命问题",
+          "压印后必然残留底层胶（RLT），增加了额外去残胶刻蚀步骤与关键尺寸控制难度",
+          "毛细填充与脱模时间限制了产能，大尺寸复杂套刻（Overlay）控制难于高端扫描机"
+        ],
+        "history": "1995 年普林斯顿大学周郁（Stephen Chou）教授首次提出热压印纳米压印技术；随后德州大学奥斯汀分校 C. Grant Willson 与 S. V. Sreenivasan 团队发明常温低压紫外步进闪光压印（S-FIL）并创立 Molecular Imprints（2014 年被 Canon 收购）。2023–2024 年 Canon 推出面向半导体量产的 FPA-1200NZ2C 纳米压印机台，正率先在 3D NAND、DRAM 及部分 5 nm 级特色芯片中推进导入。",
+        "applications": "瞄准 3D NAND 闪存、DRAM 等高密度规则存储器件及低成本 5 nm 级特色逻辑芯片，同时也广泛用于 AR 光波导、超透镜与生物芯片等微纳光学器件量产。",
+        "params": "模板 1× 熔融石英；UV 固化 ~365 nm；分辨率 ≤5–14 nm；残余胶厚（RLT）5–15 nm；套刻 ~2–5 nm；功耗约为 EUV 的 1/10",
+        "tip": "纳米压印后图形底部并不是直接露出的衬底——必然存在一层极薄的残余胶层（RLT），流程中必须紧跟一步短时等离子突破刻蚀（Breakthrough/Descum）才能继续刻蚀下层材料。"
+      },
+      "en": {
+        "summary": "Mechanical molding with a 1× transparent quartz template and UV-curable monomer droplets bypasses optical diffraction to replicate sub-10 nm features at low power.",
+        "principle": "Semiconductor-grade UV nanoimprint lithography (UV-NIL / Jet and Flash Imprint Lithography, J-FIL) replaces projection optics with direct nanoscale molding. An inkjet head dispenses picoliter droplets of low-viscosity UV-curable monomer tailored to local pattern density, and a 1× fused-silica template (written by e-beam) lowers gently so capillary action fills the nanocavities without trapping bubbles. UV light (~365 nm) shines through the transparent template to crosslink the polymer before controlled separation, replicating features down to ~5 nm—including multi-tier 3D shapes—in a single pass. Because the template stays slightly above the substrate, a thin 5–15 nm residual layer (RLT) always remains and must be cleared by a brief breakthrough etch.",
+        "steps": [
+          "Inkjet-dispense picoliter UV-monomer droplets matched to local pattern density",
+          "Align and lower the 1× fused-silica template so capillary flow fills cavities",
+          "Cure the monomer rapidly with UV illumination through the transparent template",
+          "Separate template cleanly and run a short plasma breakthrough etch to clear RLT"
+        ],
+        "pros": [
+          "Bypasses optical diffraction completely, resolving down to ~5–10 nm (template-limited)",
+          "No EUV source or complex lenses—tool cost and power are roughly 10× lower than EUV",
+          "Can imprint multi-level 3D structures (e.g., dual-damascene via+trench) in one step",
+          "Very low line-edge roughness without EUV photon shot-noise stochastics"
+        ],
+        "cons": [
+          "Direct template-resist contact causes particle-induced defects and template wear",
+          "Fabricating, inspecting, and repairing defect-free 1× nanoscale templates is very hard",
+          "Always leaves a residual layer (RLT) requiring an extra breakthrough etch step",
+          "Fill-and-release time limits throughput, and overlay control trails top-end scanners"
+        ],
+        "history": "Invented in 1995 by Stephen Chou (University of Minnesota, later Princeton) as thermal NIL, and adapted into room-temperature UV step-and-flash (S-FIL) by C. Grant Willson and S. V. Sreenivasan (UT Austin / Molecular Imprints, acquired by Canon in 2014). Canon launched its commercial FPA-1200NZ2C semiconductor NIL system in 2023–2024 targeting 3D NAND, DRAM, and ~5 nm-class devices.",
+        "applications": "Targeted at 3D NAND, DRAM, and cost-sensitive 5 nm-class logic, while already established in mass production of AR waveguides, metalenses, and photonic nanostructures.",
+        "params": "1× fused-silica template; UV cure ~365 nm; resolution ≤5–14 nm; residual layer 5–15 nm; overlay ~2–5 nm; ~1/10 EUV power",
+        "tip": "Unlike optical lithography, demolding after nanoimprint always leaves a thin residual polymer layer in recessed areas—you must insert a breakthrough descum etch before etching the underlying film."
+      }
+    },
+    "peb": {
+      "zh": {
+        "summary": "曝光后、显影前执行的精密热板烘烤，用于消除传统光刻胶驻波效应，更是驱动深紫外与极紫外化学放大胶脱保护反应的核心步骤。",
+        "principle": "曝光后烘（PEB）在涂胶显影机的高精度热板上进行（通常 90–130 °C、60–90 s）。在常规 g/i 线 DNQ 光刻胶中，PEB 利用热扩散将曝光区因衬底反射形成的波纹状驻波（Standing Wave）浓度梯度抹平，使显影后图形侧壁平直光滑。在 KrF、ArF 及 EUV 采用的化学放大胶（CAR）中，PEB 则是不可或缺的化学反应引擎：曝光仅将产酸剂（PAG）转化为极微量强酸，必须在 PEB 提供热活化能下，酸分子才能在聚合物中短程扩散并催化数百次去保护（Deprotection）反应，使曝光区树脂由疏水变为可溶于 TMAH 显影液的亲水结构。该反应对温度极其敏感，CAR 线宽对温度的灵敏度可达 2–10 nm/°C。",
+        "steps": [
+          "曝光完成后立刻将晶圆通过闭环轨道传至 PEB 热板，严格限制排队延迟（PED）",
+          "在多区温控精密热板上恒温烘烤 90–130 °C（60–90 s），面内温差控制在 ±0.1 °C 内",
+          "迅速移至冷板淬冷至约 21–23 °C，立即终止酸扩散与催化反应",
+          "稳定冷却后直接送入显影单元进行显影"
+        ],
+        "pros": [
+          "在化学放大胶中实现百倍光敏度放大，大幅降低 DUV/EUV 曝光剂量需求",
+          "有效消除常规胶中的垂直驻波条纹，获得陡直光滑的图形侧壁",
+          "通过多区独立控温热板，可微调晶圆径向关键尺寸均匀性（CDU）"
+        ],
+        "cons": [
+          "酸扩散过长会导致潜像模糊（Image Blur），劣化分辨率与对比度",
+          "CAR 对 PEB 温度波动与曝光后延迟（PED）高度敏感，微小偏差即引发 CD 失控",
+          "若未迅速冷却淬灭反应，晶圆移片过程中的余热会造成局部线宽漂移"
+        ],
+        "history": "1975 年 E. J. Walker 提出利用曝光后烘消除驻波效应，该工艺在 1980 年代末至 1990 年代随亚微米 i 线光刻走向普及。1995 年前后 248 nm KrF 与化学放大光刻胶进入量产，使 PEB 从“可选优化项”彻底变成决定图形能否显出的核心强制步骤，并推动光刻机与涂胶显影机（Track）实现物理直连（Inline Interface）。",
+        "applications": "全部 KrF、ArF 干式/浸没式与 EUV 化学放大光刻流程的强制步骤，也常用于高精度 i 线光刻以消除驻波侧壁粗糙度。",
+        "params": "温度 90–130 °C；时间 60–90 s；热板面内均匀性 ≤±0.1 °C；允许曝光后延迟（PED）通常 <5–15 min；冷板快速淬冷至 23 °C",
+        "tip": "使用 KrF/ArF/EUV 化学放大胶时绝不可跳过 PEB，也不可曝光后把晶圆搁置半小时再烘——没有 PEB 就无法完成脱保护反应，而排队过久会导致空气碱中毒与酸过度扩散。"
+      },
+      "en": {
+        "summary": "A tightly controlled hotplate bake between exposure and development smooths standing waves in conventional resists and drives the catalytic deprotection reaction in chemically amplified resists.",
+        "principle": "Post-exposure bake (PEB) heats the exposed wafer on a multi-zone precision hotplate (typically 90–130 °C for 60–90 s) immediately before development. In conventional g/i-line DNQ resists, PEB thermally diffuses photoactive species to erase vertical standing-wave ripples caused by substrate light reflection, leaving smooth sidewalls. In KrF, ArF, and EUV chemically amplified resists (CAR), PEB is chemically indispensable: exposure generates only trace strong acid from the photoacid generator (PAG), and PEB supplies the thermal activation energy for each acid molecule to diffuse short distances and catalytically cleave hundreds of polymer protecting groups, flipping solubility in TMAH developer. Because reaction rate is exponential with temperature, CAR linewidth sensitivity can reach 2–10 nm/°C.",
+        "steps": [
+          "Transfer wafer inline from scanner to PEB hotplate immediately to limit post-exposure delay",
+          "Bake at 90–130 °C for 60–90 s with multi-zone temperature uniformity within ±0.1 °C",
+          "Move rapidly to a chill plate (~21–23 °C) to quench acid diffusion and reaction",
+          "Deliver stabilized wafer directly to the develop module"
+        ],
+        "pros": [
+          "Enables ~100× catalytic sensitivity gain in DUV/EUV chemically amplified resists",
+          "Eliminates vertical standing-wave notches in DNQ resists for smoother sidewalls",
+          "Multi-zone hotplate tuning helps compensate across-wafer CD non-uniformity"
+        ],
+        "cons": [
+          "Excessive acid diffusion blurs the latent image, limiting ultimate resolution",
+          "Extreme CD sensitivity to temperature drift and post-exposure delay (PED)",
+          "Slow cooling after bake lets residual heat shift linewidths non-uniformly"
+        ],
+        "history": "Proposed by E. J. Walker in 1975 for standing-wave reduction, PEB became routine in sub-micron i-line manufacturing around 1990. With the mid-1990s adoption of 248 nm KrF chemically amplified resists, PEB transformed from an optional sidewall smoother into a mandatory chemical step, forcing exposure scanners and coat/develop tracks to be physically linked inline.",
+        "applications": "Mandatory step in all KrF, ArF dry/immersion, and EUV chemically amplified resist flows, and widely used in precision i-line lithography to suppress standing waves.",
+        "params": "Hotplate 90–130 °C; duration 60–90 s; uniformity ≤±0.1 °C; PED limit typically <5–15 min; chill quench to ~23 °C",
+        "tip": "Never skip PEB or leave CAR wafers sitting between exposure and PEB—without PEB the latent acid image never converts into a solubility difference, and excessive delay triggers amine poisoning."
+      }
+    },
+    "develop": {
+      "zh": {
+        "summary": "利用显影液选择性溶解曝光区（正胶）或未曝光区（负胶），将光刻胶中的化学潜像显现为三维实体掩蔽图形。",
+        "principle": "曝光及 PEB 后，光刻胶曝光区与未曝光区之间已形成显著的溶解速率差（对比度 γ 通常 >3–10）。主流正性光刻胶在 2.38 wt%（0.26 N）四甲基氢氧化铵（TMAH）无金属离子碱性水溶液中，曝光区生成的羧酸基与碱发生中和反应迅速溶解，未曝光区则保持不溶，从而在晶圆表面留下与掩模对应的立体浮雕图形；负性显影（NTD）则改用乙酸正丁酯等有机溶剂溶解未曝光区以专门印制极细暗场沟槽与接触孔。显影后需用去离子水冲洗并高速甩干，但在亚 20 nm 精细图形中，水膜蒸发时的毛细表面张力极易将高深宽比胶条拉倒（图形倒塌，Pattern Collapse），需借助低表面张力表面活性剂冲洗液并将胶层深宽比控制在 ≤2.5–3。",
+        "steps": [
+          "将冷却至室温（23 °C）的晶圆送入显影杯，喷嘴平缓布液形成静态液膜（Puddle）",
+          "静置显影 30–60 s，使可溶区域充分溶解并形成陡直图形剖面",
+          "高速旋转并喷淋超纯去离子水（或含表面活性剂冲洗液）彻底冲净显影液与溶胶残留",
+          "高速甩干晶圆，随后进入显影后检测（ADI）量测线宽与套刻精度"
+        ],
+        "pros": [
+          "2.38% TMAH 不含 Na⁺、K⁺ 等可动碱金属离子，彻底避免栅氧化层电学污染",
+          "静态液膜法（Puddle）显影均匀性高，显影液耗量比早期浸泡/喷雾法大幅降低",
+          "高溶解选择比可获得接近 85°–90° 的陡直光刻胶侧壁，利于后续精确刻蚀",
+          "显影后若发现套刻或 CD 异常，芯片尚未被刻蚀，可直接去胶返工（Rework）"
+        ],
+        "cons": [
+          "冲洗干燥过程中的毛细力易诱发精细线条图形倒塌（Pattern Collapse）",
+          "显影液温度波动、微气泡或布液冲击易造成局部显影不均与残胶缺陷（Scum）",
+          "TMAH 具有剧毒（经皮吸收可致神经阻滞），对产线密闭防护与废水处理要求严苛"
+        ],
+        "history": "1960 年代早期采用负性环化橡胶光刻胶（如柯达 KTFR），需用二甲苯等有机溶剂浸泡或喷雾显影，存在胶膜溶胀变形严重的问题。1970 至 1980 年代，随正性酚醛/DNQ 光刻胶取代负胶，业界先使用 NaOH/KOH 碱液，随后迅速标准化为无金属离子 2.38 wt% TMAH 静态液膜显影，并在 193i 时代进一步衍生出乙酸正丁酯有机负显影（NTD）工艺。",
+        "applications": "所有光刻流程（g 线至 High-NA EUV、电子束）中将潜像转为实体图形的必经步骤，位于曝光/PEB 之后与检测/刻蚀/注入之前。",
+        "params": "显影液 2.38 wt% (0.26 N) TMAH 水溶液（NTD 用乙酸正丁酯）；温度 23 ± 0.1 °C；静态液膜 30–60 s；DI 水/表面活性剂冲洗甩干",
+        "tip": "显影完成后紧接着执行显影后检测（ADI）——这是整轮光刻中最后的“免费纠错关口”：只要尚未进入刻蚀或注入，CD 或套刻超标的晶圆都可以通过去胶安全返工。"
+      },
+      "en": {
+        "summary": "Selective chemical dissolution removes either exposed (positive-tone) or unexposed (negative-tone) resist regions, turning the latent chemical image into a 3D relief mask.",
+        "principle": "After exposure and PEB, exposed and unexposed resist regions exhibit a large dissolution-rate contrast. In mainstream positive-tone lithography, a metal-ion-free (MIF) aqueous solution of 2.38 wt% (0.26 N) tetramethylammonium hydroxide (TMAH) neutralizes carboxylic acid groups in exposed regions and dissolves them rapidly while leaving unexposed resist intact; alternatively, negative-tone development (NTD) uses organic solvents like n-butyl acetate to dissolve unexposed areas for fine dark-field trenches and holes. After rinsing with deionized water, drying capillary forces can pull tall, narrow resist lines together (pattern collapse), requiring surfactant rinses and keeping resist aspect ratios at or below ~2.5–3.",
+        "steps": [
+          "Dispense room-temperature (23 °C) 2.38% TMAH gently to form a static puddle on the wafer",
+          "Allow static puddle dissolution for 30–60 s to carve vertical resist profiles",
+          "Rinse thoroughly with DI water (or low-surface-tension surfactant rinse) while spinning",
+          "Spin-dry the wafer and route to After-Develop Inspection (ADI) metrology"
+        ],
+        "pros": [
+          "Metal-ion-free TMAH eliminates Na⁺/K⁺ mobile-ion gate-oxide contamination",
+          "Static puddle dispensing delivers high uniformity with far less chemical waste than baths",
+          "High dissolution contrast yields steep 85°–90° sidewalls for accurate etch transfer",
+          "Provides a safe rework checkpoint—defective resist can be stripped before etch or implant"
+        ],
+        "cons": [
+          "Capillary surface tension during rinse drying can trigger fine-line pattern collapse",
+          "Microbubbles, dispense impact, or temperature drift can cause scum and CD non-uniformity",
+          "TMAH is acutely toxic via skin absorption, requiring strict containment and waste handling"
+        ],
+        "history": "In the 1960s, negative rubber resists (such as Kodak KTFR) were developed in organic solvents like xylene, which caused severe film swelling. During the 1970s–1980s, positive DNQ resists shifted development first to NaOH/KOH and then to standardized metal-ion-free 2.38% TMAH puddle processes on inline tracks, later supplemented by organic-solvent NTD in 193i lithography.",
+        "applications": "Universal pattern-formation step across every optical, EUV, and e-beam lithography cycle, bridging exposure/PEB to metrology, etching, or ion implantation.",
+        "params": "Developer 2.38 wt% (0.26 N) TMAH (or n-butyl acetate for NTD); 23 ± 0.1 °C; puddle 30–60 s; DI/surfactant rinse + spin dry",
+        "tip": "Always inspect right after develop (ADI): develop is the final reversible gate in a lithography loop—if overlay or CD fails here, the wafer can be stripped and reworked before etching permanently alters the substrate."
+      }
+    },
+    "hard_bake": {
+      "zh": {
+        "summary": "显影之后对光刻胶图形进行较高温度烘烤，以彻底蒸干水分、促进树脂交联硬化并增强抗刻蚀与抗离子注入能力。",
+        "principle": "坚膜（又称后烘，Post-Bake）在显影、冲洗和显影后检测（ADI）之后进行，常规温度为 110–150 °C（60–120 s），部分高抗蚀需求工艺还会结合深紫外光固化（DUV Cure）升温至 180–200 °C。加热不仅彻底驱除显影残留水分与微量溶剂，还诱导酚醛或丙烯酸酯聚合物链进一步热交联，提高膜层机械硬度、与衬底的界面附着力（抑制湿法刻蚀侧向钻蚀），并增强抵御等离子体干法刻蚀轰击与离子注入热负荷的能力。其核心工艺折中在于聚合物玻璃化转变温度（T_g，酚醛胶约 120–130 °C）：温度一旦超过 T_g，光刻胶会产生黏性热回流（Thermal Reflow），导致尖角圆化、侧壁倾斜及关键尺寸变化。",
+        "steps": [
+          "确认已完成显影、去离子水漂洗及显影后检测（ADI）合格",
+          "将晶圆送入热板模块，升温至 110–150 °C 烘烤 60–120 s（必要时辅以 DUV 固化）",
+          "转移至冷板冷却至室温，稳定交联后的掩蔽图形尺寸",
+          "直接转入下一道干法/湿法刻蚀或离子注入工序"
+        ],
+        "pros": [
+          "显著提升光刻胶抗湿法酸碱腐蚀与等离子干法刻蚀的耐受性",
+          "强化胶膜与衬底附着力，有效减轻湿法刻蚀中的底切（Undercut）现象",
+          "彻底去除残余水分，防止进入真空刻蚀或离子注入腔时剧烈放气",
+          "受控热回流在特定场合（如微透镜阵列或小孔微缩）可被巧妙利用"
+        ],
+        "cons": [
+          "温度超过玻璃化转变温度（T_g）会导致图形热流动变形与 CD 漂移",
+          "高度交联硬化后的光刻胶在刻蚀后更难去除，加大后续去胶难度",
+          "在亚 20 nm 先进节点中因极易引起精细图形变形，常被低温替代或取消"
+        ],
+        "history": "自 1960 年代湿法化学刻蚀主导时期起，坚膜便是防止光刻胶在氢氟酸或磷酸槽中起皮脱落的关键工序。1980 年代引入干法等离子刻蚀后，为抵抗离子轰击进一步发展出 DUV 紫外固化坚膜；进入 21 世纪亚 28 nm 时代后，由于普遍改用硬掩模（如 SiN/TiN/SOC）承担刻蚀阻挡功能，传统高温坚膜在最前端关键层多被温和烘烤、电子束/紫外固化或直接省略。",
+        "applications": "广泛用于湿法刻蚀掩蔽层、厚胶离子注入、功率/分立器件与 MEMS 制造；在先进逻辑与存储节点中多用于非关键层或温和干燥去水处理。",
+        "params": "热板温度 110–150 °C（DUV 固化可达 180–200 °C）；时间 60–120 s；常规需低于胶层 T_g 防热回流",
+        "tip": "务必在显影后检测（ADI）确认无误后再做坚膜——一旦高温交联硬化，后续即使发现光刻不良也极难返工清洗，且不要与曝光前的软烘（Soft Bake）或显影前的 PEB 混淆。"
+      },
+      "en": {
+        "summary": "A post-development thermal bake drives off residual moisture, crosslinks the polymer resist, and strengthens adhesion and durability ahead of etching or ion implantation.",
+        "principle": "Hard bake (post-bake) is performed after development and ADI inspection at 110–150 °C for 60–120 s (or up to 180–200 °C when combined with deep-UV curing). Elevated temperature evaporates residual rinse water and trace solvent while promoting thermal crosslinking, which hardens the resist mechanically, improves interfacial adhesion to suppress undercut in wet etchants, and increases resistance to plasma ion bombardment and ion-implant heating. The primary tradeoff is the polymer glass transition temperature (T_g, ~120–130 °C for novolac): baking above T_g induces viscous thermal reflow, rounding sharp corners, sloping sidewalls, and shifting critical dimensions.",
+        "steps": [
+          "Verify wafer has passed development, rinse, and After-Develop Inspection (ADI)",
+          "Bake wafer on a hotplate at 110–150 °C for 60–120 s (optionally with DUV curing)",
+          "Cool wafer to room temperature on a chill plate to stabilize dimensions",
+          "Route directly to wet/dry etch or ion implantation"
+        ],
+        "pros": [
+          "Boosts resistance to wet chemical etchants, plasma etching, and ion implantation",
+          "Improves substrate adhesion, curbing lateral undercut during wet etching",
+          "Removes trapped water that would otherwise outgas in vacuum etch/implant chambers",
+          "Controlled reflow can be intentionally harnessed for microlens fabrication or hole shrinking"
+        ],
+        "cons": [
+          "Exceeding resist T_g causes viscous reflow, rounding corners and distorting CDs",
+          "Heavy thermal crosslinking makes subsequent resist stripping significantly harder",
+          "Often reduced or omitted on sub-20 nm nodes where thin resists cannot tolerate reflow"
+        ],
+        "history": "Standard since the 1960s to keep resist intact in aggressive wet HF and phosphoric acid baths, hard baking evolved in the 1980s to include DUV-assisted curing for reactive-ion plasma etching. In modern sub-28 nm nodes, dedicated inorganic/carbon hardmasks (SiN, TiN, SOC) shoulder the etch burden, so traditional high-temperature hard bakes are often replaced by gentle dry-out bakes or omitted on the finest layers.",
+        "applications": "Common ahead of wet etching, thick-resist ion implantation, power/analog devices, and MEMS; used selectively or mildly on non-critical layers in advanced CMOS.",
+        "params": "Hotplate 110–150 °C (up to 180–200 °C with DUV cure); duration 60–120 s; kept below resist T_g to avoid reflow",
+        "tip": "Run hard bake only after ADI confirms the pattern is good—crosslinked resist is much harder to strip if rework is needed—and never confuse it with Soft Bake (pre-exposure) or PEB (pre-develop)."
+      }
+    },
+    "sadp": {
+      "zh": {
+        "summary": "通过牺牲芯轴侧墙共形沉积与选择性去芯工艺，将单次光刻图形密度自对准倍增（2× SADP 或 4× SAQP），突破单次曝光节距极限。",
+        "principle": "自对准双重/四重图形化（SADP/SAQP）是一套融合光刻、原子层沉积（ALD）与各向异性刻蚀的复合工艺模块，旨在不缩短曝光波长的前提下实现节距倍缩。工艺先通过单次光刻与刻蚀制备节距为 P 的牺牲芯轴（Mandrel，常用非晶硅或非晶碳），随后在其表面共形沉积一层厚度精准为 W 的介电侧墙材料（如 ALD SiO₂ 或 SiN），再经各向异性刻蚀去除水平面薄膜，仅保留紧贴芯轴两侧壁的垂直侧墙（Spacer）。选择性蚀除芯轴后，每根原芯轴便衍生出两根节距精确为 P/2 的侧墙线条作为硬掩模；若将此组侧墙转移至下层第二芯轴并重复一次侧墙循环，即可实现节距 P/4 的四重图形化（SAQP），最后再辅以一道截断掩模（Cut/Block Mask）切断闭环端头并定义实际电路断点。",
+        "steps": [
+          "单次光刻与刻蚀在硬掩模上形成节距为 P 的牺牲芯轴（Mandrel）阵列",
+          "利用原子层沉积（ALD）共形生长目标线宽厚度的侧墙介电层（SiO₂/SiN）",
+          "各向异性干法回刻去除顶面与底面介质，仅保留芯轴两侧垂直侧墙（Spacer）",
+          "高选择比刻蚀移除牺牲芯轴，留下节距 P/2 的独立侧墙图形（重复一轮即得 P/4 的 SAQP）",
+          "施加截断光刻掩模（Cut/Trim Mask）去除侧墙闭合环路并定义线路断点，最后刻蚀转移至下层"
+        ],
+        "pros": [
+          "无需更换短波长光刻机即可将 193i 80 nm 节距推低至 40 nm（SADP）乃至 20 nm（SAQP）",
+          "线条宽度与间距由亚纳米精度的 ALD 膜厚自对准决定，彻底消除 LELE 双曝间的套刻节距偏移（Pitch Walking）",
+          "图形线宽均匀性（CDU）极高，尤其契合高密度一维周期性阵列结构",
+          "在 EUV 成熟前成功支撑了 22 nm 至 7 nm 鳍式场效应晶体管（FinFET）与尖端存储量产"
+        ],
+        "cons": [
+          "属于多工序宏模块，需串联沉积、多次高选择比刻蚀与额外截断光刻，工艺周期长、成本高",
+          "天然只擅长生成等宽等距的一维光栅阵列，绘制任意二维电路高度依赖多道截断掩模（Cut Mask）",
+          "侧墙必定形成封闭环路，版图设计必须遵循严格的限制性设计规则（RDR）",
+          "SAQP 叠加多轮刻蚀后，微小的芯轴尺寸误差仍会逐级传递放大"
+        ],
+        "history": "侧墙图形转移（SIT）概念早在 1980 年代即由 IBM 等机构提出，但直到 2008–2009 年前后，随着 193i 浸没式光刻逼近 80 nm 单次节距极限，三星、东芝/闪迪与美光率先在 3x nm 级 NAND 闪存位线中将 SADP 导入大规模量产。随后 Intel（22 nm/14 nm FinFET）与台积电（16 nm/7 nm）进一步采用 SADP/SAQP 制备晶体管鳍片与底层金属，使其成为后 193i 时代最关键的节距微缩引擎。",
+        "applications": "广泛用于 22 nm 至 3 nm 逻辑芯片的 FinFET 鳍片与纳米片沟道阵列、极细一维底层金属布线，以及 DRAM 位线/字线与 3D NAND 高密度阵列。",
+        "params": "193i 起始节距 ~80 nm → SADP ~40 nm / SAQP ~20 nm；ALD 侧墙厚度 8–20 nm（均匀性 <1%）；需配套 1–3 道 Cut 掩模",
+        "tip": "SADP 不是某台光刻机里的单一曝光模式，而是由“光刻 + ALD 共形沉积 + 侧墙刻蚀 + 去芯轴 + 截断光刻”组成的完整工艺模块；它胜在自对准无套刻偏差，短板是只能先做出一维闭合光栅，必须靠截断掩模剪出真实电路。"
+      },
+      "en": {
+        "summary": "A multi-step spacer patterning module doubles (SADP) or quadruples (SAQP) pattern density via conformal ALD sidewall deposition and mandrel removal, bypassing optical pitch limits.",
+        "principle": "Self-aligned double/quad patterning (SADP/SAQP) is a composite integration module combining lithography, atomic layer deposition (ALD), and anisotropic etching to shrink pitch without shortening exposure wavelength. One lithography pass defines sacrificial cores (mandrels, typically amorphous silicon or carbon) at pitch P. A conformal dielectric spacer (ALD SiO₂ or SiN) of thickness W is deposited over the mandrels and anisotropically etched back to leave vertical spacers only on the sidewalls. Selectively removing the mandrels leaves two spacer lines per mandrel at pitch P/2; transferring those spacers into a second mandrel layer and repeating the cycle yields SAQP at pitch P/4. A separate cut/block lithography pass trims closed spacer loops and opens circuit breaks.",
+        "steps": [
+          "Lithographically pattern and etch sacrificial mandrels at pitch P",
+          "Deposit conformal ALD spacer dielectric (SiO₂ or SiN) to target linewidth thickness",
+          "Anisotropically etch back horizontal spacer regions, leaving only sidewall spacers",
+          "Selectively strip the mandrels to yield P/2 spacer lines (repeat once for P/4 SAQP)",
+          "Apply cut/trim lithography to sever loop ends and etch the final pattern into the substrate"
+        ],
+        "pros": [
+          "Extends 193i from ~80 nm pitch down to ~40 nm (SADP) or ~20 nm (SAQP) without EUV",
+          "Linewidth and spacing are self-aligned by sub-nm ALD thickness, minimizing overlay pitch walking",
+          "Delivers superior CD uniformity across dense 1D periodic arrays",
+          "Enabled volume FinFET logic (22 nm–7 nm) and advanced memory prior to EUV"
+        ],
+        "cons": [
+          "Multi-step macro module adds ALD, selective etches, and cut masks, raising cost and cycle time",
+          "Inherently produces uniform 1D gratings; arbitrary 2D circuits demand extra cut/block masks",
+          "Spacers form closed loops around mandrels, imposing restrictive design rules (RDR)",
+          "In SAQP, tiny first-mandrel CD errors can still propagate into alternating pitch walk"
+        ],
+        "history": "Rooted in 1980s sidewall image transfer (SIT) research (e.g., IBM/Flanders), SADP entered high-volume manufacturing around 2008–2009 in 3x nm NAND Flash (Samsung, Toshiba/SanDisk, Micron) as 193i hit its 80 nm pitch limit. It rapidly expanded to FinFET logic (Intel 22 nm/14 nm, TSMC 16 nm/7 nm) and DRAM, carrying scaling down to sub-20 nm pitches via SAQP.",
+        "applications": "FinFET and nanosheet fin arrays, dense 1D bottom metal tracks in 22 nm–3 nm logic, and high-density bitlines/wordlines in DRAM and NAND Flash.",
+        "params": "193i start pitch ~80 nm → SADP ~40 nm / SAQP ~20 nm; ALD spacer 8–20 nm (<1% uniformity); requires 1–3 cut/block masks",
+        "tip": "SADP is a full integration module—not a single scanner exposure—combining litho, ALD, spacer etch, mandrel pull, and a cut mask; remember it naturally makes closed 1D gratings that must be trimmed by cut masks."
+      }
+    },
+    "resist_strip": {
+      "zh": {
+        "summary": "在刻蚀或离子注入完成后，通过等离子体干法灰化与/或湿法化学清洗彻底清除光刻胶及残留聚合物，且不损伤暴露的下层芯片结构。",
+        "principle": "光刻胶在完成掩蔽使命后必须彻底剥离，否则残留有机物会污染后续高温扩散、沉积或电学接触。去胶分为干法与湿法两大体系：干法等离子灰化（Ashing）通常采用下游微波或射频氧等离子体（O₂，150–250 °C、0.5–2 Torr），利用高活性氧自由基将碳氢高分子氧化为挥发性 CO₂ 和 H₂O 抽走；在后道（BEOL）含铜与多孔低介电常数（low-k）介质层中，为避免氧等离子体氧化铜及破坏 low-k 疏水甲基导致 k 值升高，则改用 H₂/N₂ 或 CO₂ 还原性温和等离子体。湿法去胶在前道（FEOL）无暴露金属时多用高温食人鱼洗液（SPM，H₂SO₄:H₂O₂ ≈ 3:1–4:1，100–130 °C）强氧化分解，在后道金属层则使用有机胺类或溶剂型半水清洗液剥离并清除干法灰化后残留的金属有机聚合物。高剂量离子注入（>10¹⁵ cm⁻²）会在胶表形成致密碳化硬壳（Crust），易在快速升温时爆裂（Popping），须采用低温含氟/氢氧分步灰化配合湿法清洗。",
+        "steps": [
+          "根据当前处于前道（FEOL）或后道（BEOL）以及是否经受高剂量注入选择灰化/湿法配方",
+          "干法下游等离子灰化（O₂ 或 H₂/N₂ 还原等离子体）去除绝大部分主体有机光刻胶",
+          "湿法后清洗（前道用 SPM/SC1，后道用专用有机溶剂清洗液）彻底清除灰化残余聚合物与颗粒",
+          "去离子水彻底漂洗并采用旋转或异丙醇（IPA）马兰戈尼干燥"
+        ],
+        "pros": [
+          "干法下游等离子灰化化学废液极少、速度快，且离子轰击损伤远低于早期圆筒式灰化机",
+          "H₂/N₂ 还原灰化与专用溶剂清洗可良好保护脆弱的铜互连与多孔 low-k 介质",
+          "“干法灰化 + 湿法精洗”组合几乎可彻底清除顽固刻蚀聚合物与高剂量注入碳化胶",
+          "湿法 SPM 对无金属硅片洁净度极高，可同步清除微量金属与有机污染物"
+        ],
+        "cons": [
+          "强酸性 SPM 液会迅速腐蚀铝、铜、钨等暴露金属，绝不可用于后道金属层",
+          "传统氧等离子体会损伤多孔 low-k 介质（抽除 CH₃ 基团致吸潮）并氧化硅/铜表面",
+          "高剂量离子注入形成的石墨化硬壳若升温过猛会发生胶层爆裂（Popping）产生大量颗粒",
+          "湿法有机剥离剂与浓硫酸双氧水成本高且废液环保处理压力大"
+        ],
+        "history": "1960 年代至 1970 年代初，晶圆厂普遍采用发烟硝酸与高温食人鱼（SPM）湿法槽液去胶，不仅废酸量巨大，也难以清除干法刻蚀硬化后的交联胶。1969 至 1975 年间，S. M. Irving 及 LFE、Branson/IPC 推出圆筒式氧等离子灰化机，开启干法去胶时代；1980 年代后演进为低电荷损伤的下游远程微波灰化机（如 Mattson、Axcelis、PSIA），如今与单片湿法清洗联用成为标准配置。",
+        "applications": "几乎每一次刻蚀或离子注入工序之后均需执行去胶，覆盖前道栅极/注入掩蔽剥离、后道铜大马士革/铝布线刻蚀后去胶，以及光刻返工（Rework）清胶。",
+        "params": "干法下游灰化：O₂ 或 H₂/N₂，150–250 °C，0.5–2 Torr，30–90 s；湿法 SPM：H₂SO₄:H₂O₂ (3:1–4:1)，100–130 °C；后道溶剂清洗 40–70 °C",
+        "tip": "牢记产线铁律：只要晶圆表面已暴露金属（Cu、Al、W），严禁使用硫酸双氧水（Piranha/SPM）湿法去胶——它会瞬间把金属线路溶解掉，后道必须改用温和干法灰化（如 H₂/N₂）加专用有机溶剂清洗。"
+      },
+      "en": {
+        "summary": "Following etch or ion implantation, dry plasma ashing and/or wet chemical stripping completely removes spent photoresist and polymer residues without damaging exposed device layers.",
+        "principle": "Once its masking job ends, photoresist must be completely stripped to avoid organic contamination in downstream thermal or deposition steps. Dry plasma ashing uses a downstream microwave or RF O₂ plasma (150–250 °C, 0.5–2 Torr) to oxidize hydrocarbons into volatile CO₂ and H₂O; over back-end-of-line (BEOL) copper and porous low-k dielectrics, reducing H₂/N₂ or CO₂ plasmas replace O₂ to prevent Cu oxidation and low-k carbon depletion. Wet stripping uses hot Piranha (SPM, H₂SO₄:H₂O₂ at 3:1–4:1, 100–130 °C) on metal-free front-end (FEOL) wafers, or formulated organic amine/solvent strippers on BEOL metal layers to dissolve post-etch organometallic residues. High-dose ion implants (>10¹⁵ cm⁻²) carbonize the resist surface into a graphitic crust prone to thermal 'popping', requiring multi-step low-temperature plasma ash followed by wet clean.",
+        "steps": [
+          "Select dry/wet chemistry based on FEOL vs. BEOL compatibility and implant dose",
+          "Run downstream plasma ash (O₂ or reducing H₂/N₂) to volatilize bulk photoresist",
+          "Perform wet post-ash clean (SPM/SC1 for FEOL; organic solvent for BEOL) to remove residues",
+          "Rinse thoroughly in DI water and dry via spin or IPA Marangoni drying"
+        ],
+        "pros": [
+          "Downstream plasma ashing minimizes chemical waste and avoids plasma charge damage",
+          "Reducing H₂/N₂ ash plus formulated solvents protect delicate Cu and porous low-k films",
+          "Hybrid dry-ash + wet-clean reliably clears tough post-etch polymers and implanted crusts",
+          "Hot SPM leaves ultra-clean organic-free FEOL silicon and oxide surfaces"
+        ],
+        "cons": [
+          "Acidic Piranha (SPM) rapidly attacks exposed Al, Cu, and W and is strictly forbidden in BEOL",
+          "O₂ plasma degrades porous low-k dielectrics (raising k-value) and oxidizes exposed metals",
+          "Rapid heating of high-dose implanted crusts causes resist 'popping' and severe particle bursts",
+          "Wet chemical strippers generate hazardous acid or organic solvent waste streams"
+        ],
+        "history": "Through the 1960s and early 1970s, fabs stripped resist in hot Piranha or fuming nitric acid baths, generating heavy waste and struggling with plasma-hardened resists. Around 1969–1975, barrel O₂ plasma ashers (pioneered by S. M. Irving, LFE, and Branson/IPC) revolutionized dry stripping, evolving in the 1980s–1990s into low-damage downstream remote-plasma ashers paired with single-wafer wet residue cleans.",
+        "applications": "Executed after virtually every etch and ion-implantation masking step across FEOL, BEOL, packaging, and lithography rework cycles.",
+        "params": "Downstream ash: O₂ or H₂/N₂, 150–250 °C, 0.5–2 Torr, 30–90 s; wet SPM: H₂SO₄:H₂O₂ (3:1–4:1), 100–130 °C; BEOL solvents 40–70 °C",
+        "tip": "Never use Piranha (H₂SO₄/H₂O₂) strip once metals (Cu, Al, W) are exposed—it will rapidly dissolve them; use low-damage reducing dry ash (H₂/N₂) plus BEOL-compatible organic solvent cleans instead."
+      }
+    }
+  },
+  "cat": {
+    "litho": {
+      "zh": "光刻是将电路版图从掩模版高精度转移到晶圆光刻胶薄膜上的核心工艺循环，涵盖增粘、旋涂、烘烤、曝光、显影与去胶等完整环节。作为驱动摩尔定律持续微缩的“画笔”，光刻遵循瑞利分辨率准则（CD = k₁·λ/NA），历经 436 nm 汞灯、248/193 nm 深紫外、浸没式多重图形直至 13.5 nm EUV 与 High-NA EUV 的演进，并通常占据现代先进芯片制造总成本的 30%–40% 及数十次重复循环。",
+      "en": "Lithography is the core patterning cycle that transfers circuit layouts from a photomask into a photosensitive photoresist film on the wafer, spanning surface priming, spin coating, baking, exposure, development, and final resist stripping. As the primary engine of Moore's Law scaling governed by the Rayleigh equation (CD = k₁·λ/NA), it has progressed from 436 nm mercury lamps through 248/193 nm DUV, water immersion with multi-patterning, and 13.5 nm EUV/High-NA EUV, typically accounting for 30–40% of total wafer cost across dozens of repeated layers in a modern IC flow."
+    }
+  }
+}

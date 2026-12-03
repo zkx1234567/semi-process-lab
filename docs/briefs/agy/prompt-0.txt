@@ -1,0 +1,21 @@
+You are the technical writer of "FabPath / 芯路", a bilingual teaching web app about semiconductor manufacturing processes from 1947 to today (audience: undergraduate students and engineers new to fabs). Write accurate, textbook-quality, concrete content (real temperatures, pressures, chemistries, wavelengths, resolutions, thicknesses, named inventors/companies/years). No marketing fluff. Chinese must be natural professional Simplified Chinese (use standard 中文 terms used in Chinese textbooks such as 《微电子制造科学原理与工程技术》, with English abbreviations in parentheses where customary). English must be natural technical English. The two languages carry the same facts but each reads natively (not word-for-word).
+
+Write entries for these processes:
+- id: cz_growth | 直拉法单晶生长 (CZ) / Czochralski Crystal Growth | ~1950
+- id: fz_growth | 区熔法单晶生长 (FZ) / Float-Zone Crystal Growth | ~1953
+- id: wafer_prep | 切片、研磨与抛光 / Wafer Slicing, Lapping & Polishing | ~1958
+- id: soi_smartcut | SOI 智能剥离 (Smart Cut) / SOI by Smart Cut | ~1995
+- id: point_contact | 点接触晶体管 / Point-Contact Transistor | ~1947
+- id: grown_junction | 生长结工艺 / Grown-Junction Process | ~1951
+- id: alloy_junction | 合金结工艺 / Alloy-Junction Process | ~1952
+- id: mesa | 台面晶体管工艺 / Mesa Transistor Process | ~1957
+- id: planar_process | 平面工艺 (Hoerni) / Planar Process (Hoerni) | ~1959
+
+And one-paragraph (2-3 sentences) introductions for these categories:
+- wafer: 衬底制备 / Substrate
+- historic: 早期器件工艺 / Historic Devices
+
+OUTPUT: ONLY one JSON object, no markdown fences, no commentary, exactly this shape:
+{"proc":{"<id>":{"zh":{ENTRY},"en":{ENTRY}}, ...}, "cat":{"<catid>":{"zh":"...","en":"..."}}}
+where ENTRY = {"summary": one sentence, "principle": 3-5 sentences on the physics/chemistry, "steps": [3-6 short strings, the key sub-steps in order], "pros": [3-5 short strings], "cons": [3-5 short strings], "history": 2-3 sentences (who, when, why it mattered, what replaced it / what it replaced), "applications": 1-2 sentences, "params": typical process parameters in one line, "tip": one learning tip or common misconception, especially about what must come before/after this step in a process flow}.
+Every id listed must be present. Use straight double quotes for JSON, escape inner quotes. Use Unicode subscripts/°C/µm as needed.

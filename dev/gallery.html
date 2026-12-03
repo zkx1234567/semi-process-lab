@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>FabPath animation gallery (dev)</title>
+<style>
+  body { margin: 0; background: #0a0e18; color: #dde; font: 13px "Segoe UI", "Microsoft YaHei", sans-serif; display: flex; height: 100vh; }
+  #list { width: 260px; overflow: auto; border-right: 1px solid #223; }
+  #list button { display: block; width: 100%; text-align: left; background: none; border: 0; color: #cde; padding: 3px 8px; cursor: pointer; }
+  #list button.on { background: #24304a; color: #fff; }
+  #main { flex: 1; display: flex; flex-direction: column; padding: 10px; gap: 8px; }
+  canvas { width: 100%; flex: 1; min-height: 300px; background: #000; border-radius: 6px; }
+  #bar { display: flex; gap: 8px; align-items: center; }
+  #legend { min-height: 20px; }
+</style>
+</head>
+<body>
+<div id="list"></div>
+<div id="main">
+  <div id="bar"><b id="title"></b><select id="param"></select><button id="pp">⏯</button><button id="lang">中/EN</button>
+    <label>speed <input id="spd" type="range" min="0.25" max="4" step="0.25" value="1"></label><span id="cap" style="opacity:.7"></span></div>
+  <canvas id="cv"></canvas>
+  <div id="legend"></div>
+</div>
+<script src="../data/catalog.js"></script>
+<script src="../js/anim/sim.js"></script>
+<script src="../js/anim/render.js"></script>
+<script src="../js/anim/processes.js"></script>
+<script src="../js/anim/scenes.js"></script>
+<script src="../js/anim/player.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  let lang = q.get('lang') || 'zh', cur = q.get('id') || 'cz_growth', player = null, params = {};
+  FabAnim.setLang(lang);
+  const list = document.getElementById('list');
+  function show(id, keepParams) {
+    cur = id; if (!keepParams) params = {};
+    if (player) player.destroy();
+    const p = FabCatalog.byId[id];
+    document.getElementById('title').textContent = p ? (lang === 'en' ? p.name.en : p.name.zh) : id;
+    const sel = document.getElementById('param'); sel.innerHTML = '';
+    if (p && p.params) { const k = Object.keys(p.params)[0]; const opts = p.params[k] === true ? ['lines', 'wide', 'holes', 'trench'] : p.params[k];
+      opts.forEach(v => { const o = document.createElement('option'); o.value = k + ':' + v; o.textContent = k + ' = ' + v; if (params[k] === v) o.selected = true; sel.appendChild(o); }); sel.style.display = ''; } else sel.style.display = 'none';
+    player = FabAnim.createPlayer(document.getElementById('cv'), id, { params });
+    player.onCaption = (c) => { document.getElementById('cap').textContent = ''; };
+    if (q.get('t')) { player.step(+q.get('t')); player.render(); } else player.play();
+    FabAnim.drawLegend(document.getElementById('legend'), player.S);
+    [...list.children].forEach(b => b.classList.toggle('on', b.dataset.id === id));
+  }
+  FabCatalog.PROCESSES.forEach(p => { const b = document.createElement('button'); b.dataset.id = p.id; b.textContent = `${p.year} · ${p.name.zh}`; b.onclick = () => show(p.id); list.appendChild(b); });
+  document.getElementById('param').onchange = (e) => { const [k, v] = e.target.value.split(':'); params = { [k]: v }; show(cur, true); };
+  document.getElementById('pp').onclick = () => player.toggle();
+  document.getElementById('spd').oninput = (e) => player.setSpeed(+e.target.value);
+  document.getElementById('lang').onclick = () => { lang = lang === 'en' ? 'zh' : 'en'; FabAnim.setLang(lang); show(cur, true); };
+  show(cur);
+</script>
+</body>
+</html>

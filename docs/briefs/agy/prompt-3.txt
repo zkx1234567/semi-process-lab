@@ -1,0 +1,30 @@
+You are the technical writer of "FabPath / 芯路", a bilingual teaching web app about semiconductor manufacturing processes from 1947 to today (audience: undergraduate students and engineers new to fabs). Write accurate, textbook-quality, concrete content (real temperatures, pressures, chemistries, wavelengths, resolutions, thicknesses, named inventors/companies/years). No marketing fluff. Chinese must be natural professional Simplified Chinese (use standard 中文 terms used in Chinese textbooks such as 《微电子制造科学原理与工程技术》, with English abbreviations in parentheses where customary). English must be natural technical English. The two languages carry the same facts but each reads natively (not word-for-word).
+
+Write entries for these processes:
+- id: hmds_prime | HMDS 增粘处理 / HMDS Priming | ~1970
+- id: spin_coat | 旋涂光刻胶 / Photoresist Spin Coating | ~1960
+- id: soft_bake | 前烘（软烘） / Soft Bake | ~1960
+- id: contact_aligner | 接触/接近式曝光 / Contact / Proximity Printing | ~1960 | params: {"mask":true}
+- id: projection_1x | 1:1 投影扫描曝光 / 1× Projection Scanning | ~1973 | params: {"mask":true}
+- id: g_line_stepper | g 线步进曝光 (436 nm) / g-line Stepper (436 nm) | ~1978 | params: {"mask":true}
+- id: i_line_stepper | i 线步进曝光 (365 nm) / i-line Stepper (365 nm) | ~1990 | params: {"mask":true}
+- id: krf_scanner | KrF 深紫外扫描 (248 nm) / KrF DUV Scanner (248 nm) | ~1995 | params: {"mask":true}
+- id: arf_dry | ArF 干式扫描 (193 nm) / ArF Dry Scanner (193 nm) | ~2001 | params: {"mask":true}
+- id: arf_immersion | ArF 浸没式 (193i) / ArF Immersion (193i) | ~2006 | params: {"mask":true}
+- id: euv | 极紫外光刻 (EUV 13.5 nm) / EUV Lithography (13.5 nm) | ~2019 | params: {"mask":true}
+- id: high_na_euv | 高数值孔径 EUV (0.55 NA) / High-NA EUV (0.55 NA) | ~2025 | params: {"mask":true}
+- id: ebeam_litho | 电子束直写 / E-beam Direct Write | ~1975 | params: {"mask":true}
+- id: nanoimprint | 纳米压印光刻 / Nanoimprint Lithography | ~2005 | params: {"mask":true}
+- id: peb | 曝光后烘 (PEB) / Post-Exposure Bake | ~1990
+- id: develop | 显影 / Develop | ~1960
+- id: hard_bake | 坚膜（后烘） / Hard Bake | ~1960
+- id: sadp | 自对准双重图形 (SADP/SAQP) / Self-Aligned Double/Quad Patterning | ~2009 | macro module (contains its own patterning sub-steps)
+- id: resist_strip | 去胶（等离子灰化/湿法） / Resist Strip (Ashing / Wet) | ~1975
+
+And one-paragraph (2-3 sentences) introductions for these categories:
+- litho: 光刻 / Lithography
+
+OUTPUT: ONLY one JSON object, no markdown fences, no commentary, exactly this shape:
+{"proc":{"<id>":{"zh":{ENTRY},"en":{ENTRY}}, ...}, "cat":{"<catid>":{"zh":"...","en":"..."}}}
+where ENTRY = {"summary": one sentence, "principle": 3-5 sentences on the physics/chemistry, "steps": [3-6 short strings, the key sub-steps in order], "pros": [3-5 short strings], "cons": [3-5 short strings], "history": 2-3 sentences (who, when, why it mattered, what replaced it / what it replaced), "applications": 1-2 sentences, "params": typical process parameters in one line, "tip": one learning tip or common misconception, especially about what must come before/after this step in a process flow}.
+Every id listed must be present. Use straight double quotes for JSON, escape inner quotes. Use Unicode subscripts/°C/µm as needed.

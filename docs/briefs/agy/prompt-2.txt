@@ -1,0 +1,25 @@
+You are the technical writer of "FabPath / 芯路", a bilingual teaching web app about semiconductor manufacturing processes from 1947 to today (audience: undergraduate students and engineers new to fabs). Write accurate, textbook-quality, concrete content (real temperatures, pressures, chemistries, wavelengths, resolutions, thicknesses, named inventors/companies/years). No marketing fluff. Chinese must be natural professional Simplified Chinese (use standard 中文 terms used in Chinese textbooks such as 《微电子制造科学原理与工程技术》, with English abbreviations in parentheses where customary). English must be natural technical English. The two languages carry the same facts but each reads natively (not word-for-word).
+
+Write entries for these processes:
+- id: thermal_evaporation | 热蒸发镀膜 / Thermal Evaporation | ~1950 | params: {"material":["al","au"]}
+- id: ebeam_evaporation | 电子束蒸发 / E-beam Evaporation | ~1965 | params: {"material":["al","au","ti"]}
+- id: si_epitaxy | 硅气相外延 (VPE) / Silicon Vapor-Phase Epitaxy | ~1960 | params: {"material":["si","sige"]}
+- id: apcvd | 常压化学气相沉积 (APCVD) / Atmospheric-Pressure CVD | ~1965 | params: {"material":["sio2","bpsg"]}
+- id: lpcvd | 低压化学气相沉积 (LPCVD) / Low-Pressure CVD | ~1975 | params: {"material":["poly","si3n4","sio2"]}
+- id: sputtering | 磁控溅射 (PVD) / Magnetron Sputtering (PVD) | ~1975 | params: {"material":["al","ti","tin","tan","cuseed","ni","co"]}
+- id: pecvd | 等离子体增强 CVD (PECVD) / Plasma-Enhanced CVD | ~1978 | params: {"material":["sio2","si3n4","lowk"]}
+- id: mbe | 分子束外延 (MBE) / Molecular Beam Epitaxy | ~1970 | params: {"material":["gaas","sige"]}
+- id: mocvd | 金属有机化学气相沉积 (MOCVD) / Metal-Organic CVD | ~1980 | params: {"material":["gan","gaas"]}
+- id: spin_on_glass | 旋涂玻璃/旋涂介质 (SOG/SOD) / Spin-On Glass / Dielectric | ~1980
+- id: hdp_cvd | 高密度等离子体 CVD (HDP-CVD) / High-Density-Plasma CVD | ~1995 | params: {"material":["sio2"]}
+- id: ald | 原子层沉积 (ALD) / Atomic Layer Deposition | ~2001 | params: {"material":["hfo2","al2o3","tin","tan","ru"]}
+- id: cvd_tungsten | CVD 钨填充 / CVD Tungsten Fill | ~1988
+- id: electroplating | 电化学镀铜 (ECP) / Copper Electroplating (ECP) | ~1997
+
+And one-paragraph (2-3 sentences) introductions for these categories:
+- depo: 薄膜沉积 / Deposition
+
+OUTPUT: ONLY one JSON object, no markdown fences, no commentary, exactly this shape:
+{"proc":{"<id>":{"zh":{ENTRY},"en":{ENTRY}}, ...}, "cat":{"<catid>":{"zh":"...","en":"..."}}}
+where ENTRY = {"summary": one sentence, "principle": 3-5 sentences on the physics/chemistry, "steps": [3-6 short strings, the key sub-steps in order], "pros": [3-5 short strings], "cons": [3-5 short strings], "history": 2-3 sentences (who, when, why it mattered, what replaced it / what it replaced), "applications": 1-2 sentences, "params": typical process parameters in one line, "tip": one learning tip or common misconception, especially about what must come before/after this step in a process flow}.
+Every id listed must be present. Use straight double quotes for JSON, escape inner quotes. Use Unicode subscripts/°C/µm as needed.

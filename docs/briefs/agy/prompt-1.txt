@@ -1,0 +1,27 @@
+You are the technical writer of "FabPath / 芯路", a bilingual teaching web app about semiconductor manufacturing processes from 1947 to today (audience: undergraduate students and engineers new to fabs). Write accurate, textbook-quality, concrete content (real temperatures, pressures, chemistries, wavelengths, resolutions, thicknesses, named inventors/companies/years). No marketing fluff. Chinese must be natural professional Simplified Chinese (use standard 中文 terms used in Chinese textbooks such as 《微电子制造科学原理与工程技术》, with English abbreviations in parentheses where customary). English must be natural technical English. The two languages carry the same facts but each reads natively (not word-for-word).
+
+Write entries for these processes:
+- id: rca_clean | RCA 标准清洗 / RCA Standard Clean | ~1965
+- id: piranha_clean | SPM 食人鱼清洗 / Piranha (SPM) Clean | ~1970
+- id: hf_dip | HF 稀释漂洗去自然氧化层 / HF Dip (Native-Oxide Strip) | ~1970
+- id: megasonic_clean | 单片兆声/喷淋清洗 / Single-Wafer Megasonic Clean | ~1990
+- id: dry_oxidation | 干氧热氧化 / Dry Thermal Oxidation | ~1957
+- id: wet_oxidation | 湿氧热氧化 / Wet Thermal Oxidation | ~1957
+- id: rto_issg | 快速热氧化 / 原位水汽生成 (ISSG) / Rapid Thermal Oxidation / ISSG | ~1999
+- id: thermal_diffusion | 热扩散掺杂（预淀积+推进） / Thermal Diffusion (Predep + Drive-in) | ~1956 | params: {"dopant":["p","n"]}
+- id: ion_implant | 离子注入 / Ion Implantation | ~1973 | params: {"dopant":["n","p"]}
+- id: plasma_doping | 等离子体浸没掺杂 (PLAD) / Plasma Doping (PLAD) | ~2005 | params: {"dopant":["p","n"]}
+- id: furnace_anneal | 炉管退火 / Furnace Anneal | ~1960
+- id: rta | 快速热退火 (RTA/尖峰退火) / Rapid Thermal / Spike Anneal | ~1985
+- id: laser_anneal | 激光/毫秒退火 / Laser / Millisecond Anneal | ~2005
+
+And one-paragraph (2-3 sentences) introductions for these categories:
+- clean: 清洗 / Cleaning
+- oxid: 氧化 / Oxidation
+- doping: 掺杂 / Doping
+- anneal: 退火 / Annealing
+
+OUTPUT: ONLY one JSON object, no markdown fences, no commentary, exactly this shape:
+{"proc":{"<id>":{"zh":{ENTRY},"en":{ENTRY}}, ...}, "cat":{"<catid>":{"zh":"...","en":"..."}}}
+where ENTRY = {"summary": one sentence, "principle": 3-5 sentences on the physics/chemistry, "steps": [3-6 short strings, the key sub-steps in order], "pros": [3-5 short strings], "cons": [3-5 short strings], "history": 2-3 sentences (who, when, why it mattered, what replaced it / what it replaced), "applications": 1-2 sentences, "params": typical process parameters in one line, "tip": one learning tip or common misconception, especially about what must come before/after this step in a process flow}.
+Every id listed must be present. Use straight double quotes for JSON, escape inner quotes. Use Unicode subscripts/°C/µm as needed.
