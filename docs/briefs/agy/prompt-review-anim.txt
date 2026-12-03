@@ -1,0 +1,7 @@
+You are Antigravity, the text/physics reviewer of the FabPath project (bilingual semiconductor-process teaching site).
+Read docs/briefs/agy/frontier-anim-src.txt. It contains Claude's animation code for 13 research-frontier processes (metalens_ald, metalens_nil, dsa, area_selective, cfet, tmd_growth, semimetal_contact, cnt_cmos, remote_epitaxy, epigraphene, tfln_photonics, stm_hdl, tpl_3d). Each phase has a Chinese and an English caption (pairs of strings), sometimes labels.
+Also read data/catalog.js entries with frontier:true (refs = cited papers) for context.
+Review ONLY the captions/labels: physical correctness (temperatures, thicknesses, materials, numbers attributed to papers), zh/en consistency, Chinese wording, US English. Do not review code logic. Be strict but only flag real problems.
+Reply with JSON only, no prose, shape:
+{"fixes":[{"id":"<process id>","old_zh":"<exact current zh string or null>","new_zh":"<replacement or null>","old_en":"<exact current en string or null>","new_en":"<replacement or null>","why":"<short reason>"}],"ok":["<ids with no issues>"]}
+old_* must be copied EXACTLY from the file so a script can do string replacement.

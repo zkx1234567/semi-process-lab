@@ -31,6 +31,7 @@
   let detailParams = engine.defaultParams(selected);
   let steps = [];
   let sort = 'category';
+  let frontierOnly = false;
   let loadedPreset = null;
   let insertIndex = null;
   let targeted = null;
@@ -113,11 +114,12 @@
     const panel = ui['library-list'];
     const scrollTop = panel.scrollTop;
     const query = ui.search.value.trim().toLocaleLowerCase();
-    const visible = catalog.PROCESSES.filter(process => [process.name.zh, process.name.en, process.id]
-      .some(name => name.toLocaleLowerCase().includes(query)));
+    const visible = catalog.PROCESSES.filter(process => (!frontierOnly || process.frontier) &&
+      [process.name.zh, process.name.en, process.id].some(name => name.toLocaleLowerCase().includes(query)));
     ui['result-count'].textContent = t('resultCount', visible.length);
     ui['sort-category'].setAttribute('aria-pressed', String(sort === 'category'));
     ui['sort-year'].setAttribute('aria-pressed', String(sort === 'year'));
+    ui['frontier-only'].setAttribute('aria-pressed', String(frontierOnly));
     panel.replaceChildren();
     if (!visible.length) {
       panel.append(element('p', 'empty-message', t('noResults')));
@@ -150,7 +152,7 @@
         if (process.id === selected) button.setAttribute('aria-current', 'true');
         const year = element('time', '', process.year);
         year.dateTime = String(process.year);
-        button.append(dragGrip(), element('span', '', process.name[lang]), year);
+        button.append(dragGrip(), processTitle(process), year);
         button.addEventListener('click', () => {
           setTargeted(null);
           if (selected !== process.id) showProcess(process.id);
@@ -200,6 +202,12 @@
     return dot;
   }
 
+  function processTitle(process, className) {
+    const title = element('span', className, process.name[lang]);
+    if (process.frontier) title.append(' ', element('span', 'frontier-badge', t('frontier')));
+    return title;
+  }
+
   function textSection(entry, key, tag, className) {
     const section = element('section', className);
     const content = entry[key];
@@ -214,12 +222,31 @@
     return section;
   }
 
+  function referenceSection(refs) {
+    const section = element('section', 'references');
+    const list = element('ol');
+    section.append(element('h3', '', t('references')), list);
+    for (const ref of refs) {
+      const item = element('li');
+      const link = element('a', '', ref.title);
+      link.href = `https://doi.org/${ref.doi}`;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      item.append(`${ref.au}. `, link, ` ${ref.journal} (${ref.year}).`);
+      list.append(item);
+    }
+    return section;
+  }
+
   function renderDetail() {
     const process = catalog.byId[selected];
     const category = categories.get(process.cat);
     const date = element('time', '', `${process.year}${t('yearSuffix')}`);
     date.dateTime = String(process.year);
     ui['detail-meta'].replaceChildren(categoryDot(category), element('span', '', category.name[lang]), date);
+    if (process.frontier && process.status?.[lang]) {
+      ui['detail-meta'].append(element('span', 'frontier-badge frontier-status', process.status[lang]));
+    }
     ui['detail-title'].textContent = process.name[lang];
     ui['detail-params'].replaceChildren(...parameterFields(selected, detailParams, (key, value) => {
       detailParams[key] = value;
@@ -236,6 +263,7 @@
         textSection(caption, 'steps', 'ol'), tradeoffs, textSection(caption, 'history'),
         textSection(caption, 'applications'), textSection(caption, 'params'), textSection(caption, 'tip'));
     }
+    if (process.refs?.length) text.append(referenceSection(process.refs));
     recreateProcessPlayer();
   }
 
@@ -579,7 +607,7 @@
     card.classList.toggle('is-targeted', targeted === index);
     card.classList.toggle('is-playing', current === index);
     const order = element('span', 'step-order', String(index + 1).padStart(2, '0'));
-    const title = element('span', 'step-title', processName(step.id));
+    const title = processTitle(process, 'step-title');
     const year = element('time', '', process.year);
     year.dateTime = String(process.year);
     const picker = action('', t('selectStep', index + 1, title.textContent), () => selectStep(index));
@@ -640,7 +668,7 @@
   function renderChain() {
     resetDrag();
     hideDiagnosticTooltip();
-    const { issues } = engine.validate(steps, lang);
+    const { issues, states } = engine.validate(steps, lang);
     const diagnostics = new Map();
     for (const issue of issues) {
       if (issue.index < 0) continue;
@@ -662,7 +690,7 @@
     renderPresets();
     renderInsertion();
     renderIssues(issues);
-    recreateChainPlayer();
+    recreateChainPlayer(states[0]?.substrateMaterial);
   }
 
   function scrollWithin(container, item, horizontal) {
@@ -750,7 +778,29 @@
     }
   }
 
-  function recreateChainPlayer() {
+  function prepareGlassWafer(step) {
+    const definition = window.FabProc?.D[step.id];
+    if (!definition?.setup) return;
+    // Reuse the standalone setup when the chain starts on a prepared optical wafer.
+    // The visual parameter keeps these snapshots separate from metalenses added to silicon chains.
+    if (!definition.chain) {
+      definition.chain = (params, context) => {
+        const phases = definition.phases(params, context);
+        if (params.preparedGlass && phases.length) {
+          const first = phases[0];
+          const init = first.init;
+          first.init = (sim, phase) => {
+            definition.setup(sim, params);
+            init?.(sim, phase);
+          };
+        }
+        return phases;
+      };
+    }
+    step.params.preparedGlass = true;
+  }
+
+  function recreateChainPlayer(substrateMaterial) {
     animate(() => chainPlayer?.destroy?.());
     chainPlayer = null;
     const canvas = ui['chain-canvas'];
@@ -759,6 +809,7 @@
       id: step.id,
       params: { ...engine.defaultParams(step.id), ...step.params }
     }));
+    if (substrateMaterial === 'glass') prepareGlassWafer(visualSteps[0]);
     canvas.hidden = !steps.length;
     if (steps.length) chainPlayer = animate(anim => anim?.createChainPlayer?.(canvas, visualSteps)) ?? null;
     canvas.hidden = !chainPlayer;
@@ -897,6 +948,12 @@
   }
   ui.search.addEventListener('input', () => {
     resetDrag();
+    ui['library-list'].scrollTop = 0;
+    renderLibrary();
+  });
+  ui['frontier-only'].addEventListener('click', () => {
+    resetDrag();
+    frontierOnly = !frontierOnly;
     ui['library-list'].scrollTop = 0;
     renderLibrary();
   });

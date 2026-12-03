@@ -2304,6 +2304,357 @@ window.FabText.en = {
    "applications": "Mandatory outgoing quality gate for 100% of commercial, industrial, and automotive semiconductors—from discrete power devices and MCUs to smartphone SoCs, HBM, and AI GPUs.",
    "params": "Test temp -40 to +150 °C; socket pitch 0.3–1.0 mm; ATE digital rate 1.6–10+ Gbps (RF to mmWave); test time 0.5–60 s/unit; target defectivity < 1–50 DPPM",
    "tip": "Final Test happens after molding, marking, and package singulation as the last step before shipment; distinguish CP from FT—CP screens bare dies on the wafer to avoid packaging bad silicon, while FT certifies the finished package at full speed and catches assembly faults."
+  },
+  "metalens_ald": {
+   "summary": "Fabricates high-efficiency visible-light flat metalenses by defining high-aspect-ratio resist trenches with electron-beam lithography and backfilling them with amorphous TiO₂ via low-temperature atomic layer deposition (ALD).",
+   "principle": "Whereas conventional lenses curve bulky glass to accumulate optical path differences, a metalens uses subwavelength nanopillars to impart a full 0-to-2π phase profile within a single-wavelength thickness. Amorphous TiO₂ offers a high refractive index (n ≈ 2.4) and negligible absorption across the visible spectrum, making it an ideal dielectric, yet directly dry-etching tall, vertical TiO₂ nanopillars is notoriously difficult. This Damascene-like inverse process sidesteps TiO₂ etching by patterning trenches into thick electron-beam resist and conformally filling them with low-temperature ALD TiO₂. Blanket reactive ion etching (RIE) removes the top overburden before stripping the resist, leaving smooth, vertical TiO₂ nanofins behind.",
+   "steps": [
+    "Spin-coat ~600 nm thick electron-beam resist (such as ZEP520A) onto a fused-silica substrate",
+    "Pattern and develop inverse nanopillar trenches using electron-beam lithography (EBL)",
+    "Conformally backfill the trenches with amorphous TiO₂ via low-temperature ALD",
+    "Perform blanket RIE etch-back to clear the TiO₂ overburden on top of the resist",
+    "Strip the remaining resist to release freestanding TiO₂ nanopillars"
+   ],
+   "pros": [
+    "Avoids direct plasma etching of TiO₂, yielding vertical, low-roughness sidewalls",
+    "Negligible visible-spectrum absorption in amorphous TiO₂ enables high focusing efficiency",
+    "Replaces bulky multi-element refractive lenses with a single sub-micrometer flat optic",
+    "Achieves high numerical aperture (NA = 0.8) diffraction-limited focusing and subwavelength imaging"
+   ],
+   "cons": [
+    "Serial EBL direct writing is far too slow and costly for wafer-scale volume production",
+    "Filling thick trenches by ALD takes hours and risks central void/seam defects at high aspect ratios",
+    "Remains confined to laboratory and low-volume specialty fabrication",
+    "Strong chromatic dispersion in single-layer designs complicates broadband imaging"
+   ],
+   "history": "In 2016, Federico Capasso's group at Harvard (Khorasaninejad et al., Science 2016) demonstrated visible-wavelength TiO₂ metalenses (NA = 0.8, 240 µm diameter, 90 µm focal length) using EBL and ALD backfilling, reporting diffraction-limited focusing efficiencies of 86% at 405 nm, 73% at 532 nm, and 66% at 660 nm. The work proved that transmissive dielectric flat optics could rival commercial microscope objectives in the visible spectrum, catalyzing the field of metalens engineering. However, serial EBL patterning and slow thick-film ALD filling remain major throughput and cost barriers to mass production.",
+   "applications": "Used for compact microscopy, endoscopic optics, AR/VR optical prototypes, and miniaturized polarization or spectral sensing modules in research and low-volume specialty systems.",
+   "params": "Nanofin height ~600 nm; amorphous TiO₂ n ≈ 2.4; ZEP520A e-beam resist; low-temperature conformal ALD + RIE etch-back; Khorasaninejad et al. (Science 2016) reported NA = 0.8, 66%–86% efficiency",
+   "tip": "Do not confuse this with standard etch-down patterning: the resist thickness set before ALD directly defines the final pillar height, and the ALD temperature must stay below the resist glass-transition temperature so the template does not reflow before stripping."
+  },
+  "metalens_nil": {
+   "summary": "Combines wafer-scale UV nanoimprint lithography (NIL) from a DUV master stamp with a thin conformal ALD TiO₂ shell to scalably manufacture high-efficiency visible-light metalenses.",
+   "principle": "Nanoimprint lithography replicates nanoscale patterns across an entire wafer like a mechanical stamp at far higher throughput than e-beam writing, but standard imprint resins have a low refractive index (n ≈ 1.5), giving weak light confinement and poor visible-light efficiency. This hybrid process pairs a 12-inch ArF immersion DUV-patterned master mold and wafer-scale UV nanoimprinting with a thin (~20–23 nm) conformal, low-temperature ALD coating of high-index amorphous TiO₂ over the imprinted polymer nanopillars. The high-index shell strongly enhances optical mode confinement and phase modulation without requiring difficult direct etching of thick TiO₂. As a result, wafer-scale mechanical replication is combined with the optical performance of high-index dielectric metasurfaces.",
+   "steps": [
+    "Fabricate a 12-inch silicon master via ArF immersion DUV lithography and dry etch, then cast working stamps",
+    "Dispense UV-curable resin and replicate polymer nanopillars (~900 nm tall) by wafer-scale UV NIL",
+    "Demold and condition the imprinted polymer structures",
+    "Deposit a conformal ~20–23 nm amorphous TiO₂ shell over the polymer via low-temperature ALD",
+    "Dice and integrate centimeter-scale visible metalenses into optical modules"
+   ],
+   "pros": [
+    "A single 12-inch master supports repeated imprints, slashing per-lens fabrication cost",
+    "Thin (~20 nm) ALD shelling is far faster than full-height ALD trench filling",
+    "Kim et al. (Nature Materials 2023) boosted visible conversion efficiency from ~10% (bare polymer) to ~90%",
+    "Produces hundreds of centimeter-scale visible metalenses per 12-inch wafer"
+   ],
+   "cons": [
+    "Stamp wear, demolding defects, and residual-layer thickness nonuniformity challenge yield",
+    "Polymer cores offer lower thermal and environmental robustness than all-inorganic optics",
+    "Extremely sensitive to particle contamination across full 300 mm wafers",
+    "Broadband chromatic aberration and consumer-module packaging standards are still maturing"
+   ],
+   "history": "In 2023, Junsuk Rho's group at POSTECH with collaborators (Kim et al., Nature Materials 2023) demonstrated 12-inch DUV-mastered nanoimprinting coated with a ~20–23 nm ALD TiO₂ shell, raising visible-light efficiency from roughly 10% to ~90% and integrating the resulting centimeter-scale metalenses into an ultrathin VR headset prototype. The work bridged the long-standing gap between high optical efficiency and wafer-scale manufacturing for visible metalenses. While advancing into pilot production, stamp lifetime, full-wafer defect control, and broadband imaging integration remain obstacles to widespread volume adoption.",
+   "applications": "Targeted at ultrathin AR/VR near-eye display optics, compact smartphone imaging and 3D sensing modules, and low-cost machine-vision micro-optics.",
+   "params": "12-inch (300 mm) ArF DUV master; UV-NIL polymer pillars (~900 nm tall); conformal ALD TiO₂ shell ~20–23 nm; Kim et al. (Nature Materials 2023) reported ~90% efficiency",
+   "tip": "Master lithography happens only once upstream, whereas the ALD TiO₂ shell must follow nanoimprint demolding—meaning the cured polymer resin must withstand the ALD process temperature without slumping."
+  },
+  "dsa": {
+   "summary": "Uses thermodynamic microphase separation of block copolymers (BCPs) guided by lithographic templates to multiply pattern density into sub-10-nm features.",
+   "principle": "A diblock copolymer joins two chemically immiscible polymer chains covalently; upon thermal annealing, they self-assemble into periodic lamellae or cylinders whose pitch scales with chain length and the Flory–Huggins interaction parameter (χ). Reaching sub-10-nm features requires high-χ BCPs, whose blocks inherently have sharply different surface energies that force domains to lie flat (parallel) rather than standing vertically for etching. Bates et al. (Science 2012) solved this with a polarity-switching top coat applied from basic aqueous solution—avoiding dissolution of the hydrophobic BCP—that thermally ring-closes into a neutral-wetting layer during annealing. Combined with a neutralized underlayer and lithographically pre-defined chemoepitaxy or graphoepitaxy guides, the high-χ domains orient perpendicularly with long-range order.",
+   "steps": [
+    "Prepare a neutral surface layer and define chemoepitaxy or graphoepitaxy guide patterns via lithography",
+    "Spin-coat a high-χ block copolymer film (e.g., poly(trimethylsilylstyrene-block-lactide))",
+    "Spin-coat an aqueous polarity-switching top coat to neutralize the air interface",
+    "Thermally anneal to switch top-coat polarity and drive perpendicular sub-10-nm microphase separation",
+    "Strip the top coat, selectively remove one polymer block, and etch the pattern into the substrate"
+   ],
+   "pros": [
+    "Multiplies lithographic pattern density into sub-10-nm dimensions via molecular self-assembly",
+    "Reduces reliance on costly multi-patterning masks and exposures for dense periodic arrays",
+    "Produces uniform periodic lines and contact-hole arrays with low local roughness",
+    "Integrates with standard spin-coat, bake, and dry-etch track infrastructure"
+   ],
+   "cons": [
+    "Thermodynamic defect densities (dislocations, bridges) remain well above logic-fab targets (<0.01/cm²)",
+    "Best suited to regular periodic arrays rather than arbitrary logic layouts",
+    "Narrow process window highly sensitive to interfacial neutralization and film thickness",
+    "Maturation of EUV lithography reduced near-term urgency for volume logic insertion"
+   ],
+   "history": "In 2012, C. Grant Willson's group at UT Austin (Bates et al., Science 2012) introduced polarity-switching top coats to thermally orient sub-10-nm (9 nm feature) high-χ block copolymer lamellae perpendicular to the substrate without complex solvent annealing. The advance galvanized industry pilot-line evaluations of DSA as a low-cost complement to immersion and EUV lithography. Nonetheless, stubborn thermodynamic defectivity, layout regularity constraints, and the commercial ramp of EUV have kept DSA in R&D and pilot-line evaluation.",
+   "applications": "Evaluated for contact-hole shrinking and healing, dense line-space pitch multiplication in advanced memory/logic, and periodic photonic or bit-patterned magnetic templates.",
+   "params": "High-χ BCP; sub-10-nm domains (9 nm features reported by Bates et al., Science 2012); aqueous polarity-switching top coat; thermal anneal + selective block removal",
+   "tip": "DSA is not a standalone replacement for lithography: it requires a lithographically defined guide template and surface neutralization beforehand, plus selective removal of one block before substrate etching."
+  },
+  "area_selective": {
+   "summary": "Exploits surface-chemistry contrast on patterned substrates so atomic layer deposition (ALD) grows selectively on target areas while remaining inhibited on adjacent non-growth areas for self-aligned bottom-up fabrication.",
+   "principle": "At nanometer nodes, conventional top-down lithography and etching suffer severely from edge placement errors (EPE), where slight overlay misalignment causes shorts or open vias. Area-selective ALD (AS-ALD) leverages distinct surface chemistries across patterned materials (such as metal versus dielectric) so precursors chemisorb and nucleate only on the growth area while being blocked on the non-growth area via inherent nucleation delay, self-assembled monolayers (SAMs), or small-molecule inhibitors (SMIs). As Mackus et al. (Chemistry of Materials 2019) highlighted, standard two-step ALD cycles typically lose selectivity after only a few nanometers because precursor exposure gradually alters the blocking surface and seeds parasitic nuclei. Achieving thicker, high-selectivity films therefore requires multistep supercycles that periodically re-passivate the non-growth area or selectively etch away stray nuclei.",
+   "steps": [
+    "Clean and chemically condition the patterned mixed-material substrate",
+    "Selectively passivate the non-growth area using a SAM or vapor-phase small-molecule inhibitor",
+    "Run a controlled number of ALD precursor/co-reactant cycles on the growth area",
+    "Insert periodic correction steps (selective etch or inhibitor re-dosing) to eliminate parasitic nuclei",
+    "Repeat the supercycle to target thickness and remove residual blocking species"
+   ],
+   "pros": [
+    "Delivers atomic-precision self-alignment, eliminating lithographic overlay and EPE",
+    "Cuts mask counts and downstream etching or planarization steps",
+    "Enables localized dielectric-on-dielectric (DoD) and metal-on-metal (MoM) bottom-up fills",
+    "Retains ALD's atomic-level thickness control and conformality"
+   ],
+   "cons": [
+    "Parasitic nucleation on non-growth areas limits defect-free selective thickness to a few nanometers",
+    "Highly vulnerable to upstream etch residues, native oxides, and surface contamination",
+    "Multistep supercycles with etch/re-dosing corrections slow throughput and raise complexity",
+    "Requires custom precursor–inhibitor chemistry pairings for each material combination"
+   ],
+   "history": "In 2019, Adriaan Mackus, Marc Merkx, and Erwin Kessels at Eindhoven University of Technology (Mackus et al., Chemistry of Materials 2019) synthesized the surface-chemistry framework for high-selectivity AS-ALD, demonstrating why two-step recipes fail over thick growth and advocating supercycles with periodic functionalization and selective etch-back corrections. AS-ALD has since entered early adoption for ultrathin self-aligned capping layers in advanced nodes. Scaling defect-free selectivity beyond a few nanometers at high wafer throughput remains the primary barrier to broad volume deployment.",
+   "applications": "Targeted at self-aligned via (SAV) dielectric-on-dielectric capping in advanced BEOL interconnects, metal-on-metal contact engineering, and localized gate-stack patterning in GAA/CFET devices.",
+   "params": "Typical ALD window ~100–350 °C; SAM/SMI passivation + periodic etch-back supercycles; Mackus et al. (Chem. Mater. 2019) emphasized correction steps to overcome few-nanometer selectivity loss",
+   "tip": "Upstream surface preparation immediately before AS-ALD is make-or-break: trace plasma-etch residues or native oxides can erase surface selectivity, and a post-deposition selective clean is often needed to clear stray nuclei."
+  },
+  "cfet": {
+   "summary": "Vertically stacks an n-type FET and a p-type FET within the same footprint to dramatically shrink CMOS standard-cell area beyond lateral scaling limits.",
+   "principle": "Conventional CMOS places nMOS and pMOS transistors side by side, leaving little room for further area reduction as gate and metal pitches hit physical limits. A complementary FET (CFET) stacks one polarity directly above the other in a single vertical footprint, cutting standard-cell area by nearly half in principle. CFETs can be built either monolithically (requiring extreme aspect-ratio etching and dual work-function stacks) or sequentially/heterogeneously. Tong et al. (Nature Electronics 2022) demonstrated a heterogeneous CFET pairing a mature bottom p-type silicon-on-insulator (SOI) transistor with a top n-type 2D MoS₂ transistor, matching n/p performance while leveraging a low aspect ratio and low thermal budget to protect the lower silicon tier.",
+   "steps": [
+    "Fabricate the bottom transistor tier (e.g., p-type SOI FET) and deposit/planarize an interlayer dielectric",
+    "Form vertical contact vias to connect the bottom tier to upper-level routing",
+    "Integrate the upper semiconductor channel (e.g., n-type 2D MoS₂) under a low thermal budget",
+    "Deposit the upper high-κ gate dielectric, top gate, and source/drain electrodes",
+    "Wire the stacked n- and p-type devices into vertical complementary logic cells"
+   ],
+   "pros": [
+    "Vertically stacks n/p transistors to shrink CMOS standard-cell footprint by up to ~50%",
+    "Heterogeneous Si/2D CFETs balance electron and hole performance while easing extreme etch aspect ratios",
+    "Top-tier 2D channels offer strong electrostatics and low-thermal-budget integration",
+    "Tong et al. (Nature Electronics 2022) achieved an inverter gain of 142.3 (at 3 V) and 64 pW power (at 100 mV)"
+   ],
+   "cons": [
+    "Monolithic Si CFETs demand extreme aspect-ratio etching, dual epitaxy, and backside power delivery",
+    "Vertical stacking intensifies self-heating, parasitic capacitance, and local routing congestion",
+    "Heterogeneous CFETs still face wafer-scale 2D uniformity, interface-trap, and yield barriers",
+    "Targeted for beyond ~A5 logic nodes; not yet ready for high-volume manufacturing"
+   ],
+   "history": "CFET is widely viewed as the post-GAA nanosheet transistor roadmap beyond roughly the A5 node. In 2022, Peng Zhou and Wenzhong Bao's group at Fudan University (Tong et al., Nature Electronics 2022) demonstrated heterogeneous Si/MoS₂ CFETs delivering a 142.3 inverter voltage gain at 3 V, 64 pW operation at 100 mV, and a 4-inch wafer-compatible fabrication flow. Extreme process complexity, thermal dissipation, vertical parasitic capacitance, and wafer-scale yield currently keep both monolithic and heterogeneous CFETs in R&D.",
+   "applications": "Envisioned for ultra-high-density logic scaling beyond the A5 node, compact SRAM cells, and ultralow-power monolithic 3D integrated circuits.",
+   "params": "Bottom p-SOI + top n-MoS₂ heterogeneous stack; 4-inch wafer-compatible flow; Tong et al. (Nature Electronics 2022) reported 142.3 inverter gain (3 V) and 64 pW power (100 mV)",
+   "tip": "In sequential or heterogeneous CFET flows, every thermal step for the upper tier (channel growth, gate oxide, contact anneal) must stay below ~400–450 °C so it does not degrade the already-fabricated bottom silicon devices and wiring."
+  },
+  "tmd_growth": {
+   "summary": "Synthesizes wafer-scale single-crystal 2D MoS₂ films to overcome grain-boundary scattering and high-temperature substrate constraints, enabling atomically thin transistors and 2D microprocessors.",
+   "principle": "When silicon channels thin below a few nanometers, surface-roughness scattering severely degrades mobility, whereas monolayer transition metal dichalcogenides (TMDs) like MoS₂ (<1 nm thick) have dangling-bond-free surfaces that preserve strong electrostatic control. Conventionally, single-crystal MoS₂ required 700–900 °C epitaxy on sapphire followed by defect-prone transfer onto silicon. Moon et al. (Nature 2025) introduced hypotaxy—downward templating—in which a pre-deposited metal film beneath an oxygen-plasma-perforated graphene template is sulfurized at just 400 °C directly on arbitrary amorphous substrates, coalescing into 4-inch single-crystal MoS₂ with controlled thickness. Complementing this materials breakthrough, Ao et al. (Nature 2025) demonstrated VLSI-level integration of wafer-scale MoS₂ in a full 32-bit RISC-V microprocessor.",
+   "steps": [
+    "Prepare a metal precursor film on an arbitrary wafer (for hypotaxy) or an epitaxial sapphire wafer",
+    "Cover the precursor film with a nanoporous graphene upper template to guide crystal orientation (hypotaxy route)",
+    "Sulfurize at controlled temperature (down to 400 °C in hypotaxy) so aligned MoS₂ nuclei coalesce into a single crystal",
+    "Remove the overlying graphene template cleanly without damaging the 2D film",
+    "Seed high-κ gate dielectrics, form metal contacts, and pattern interconnects for 2D circuits"
+   ],
+   "pros": [
+    "Atomically thin, dangling-bond-free channels suppress short-channel effects at ultimate scaling",
+    "Hypotaxy (Moon et al., Nature 2025) grows 4-inch single-crystal MoS₂ at 400 °C on arbitrary substrates, fitting BEOL thermal budgets",
+    "Hypotaxy MoS₂ achieves ~87–94 cm²/(V·s) mobility and ~120 W/(m·K) thermal conductivity",
+    "RV32-WUJI 32-bit RISC-V processor (Ao et al., Nature 2025) integrates 5,900 MoS₂ FETs across 25 cell types at 99.77% yield"
+   ],
+   "cons": [
+    "300 mm silicon-wafer uniformity, chalcogen-vacancy control, and tight threshold-voltage variability are not yet fab-ready",
+    "Current 2D processors operate at low frequencies (0.43 mW at 1 kHz for RV32-WUJI), far below GHz silicon",
+    "Matching wafer-scale single-crystal p-type 2D channels for full 2D CMOS remains unresolved",
+    "Uniform ALD seeding of high-κ gate dielectrics on inert 2D surfaces remains challenging"
+   ],
+   "history": "Two 2025 Nature milestones propelled wafer-scale 2D semiconductors forward: Gwan-Hyoung Lee's group at Seoul National University (Moon et al., Nature 2025) introduced 400 °C hypotaxy of 4-inch single-crystal TMDs on arbitrary substrates, while Peng Zhou and Wenzhong Bao's team at Fudan University (Ao et al., Nature 2025) built RV32-WUJI, a 5,900-transistor 32-bit RISC-V microprocessor in 2D MoS₂ with 99.77% yield. Together they prove both low-temperature single-crystal synthesis and multi-thousand-transistor 2D VLSI feasibility. Scaling to 300 mm wafers, GHz clock speeds, and complementary p-type channels still keeps 2D MoS₂ in the research stage.",
+   "applications": "Aimed at post-silicon sub-1-nm-channel logic transistors, BEOL-compatible monolithic 3D compute tiers, and ultralow-power IoT and edge microprocessors.",
+   "params": "400 °C 4-inch hypotaxy MoS₂, mobility ~87–94 cm²/(V·s) (Moon et al., Nature 2025); RV32-WUJI: 5,900 MoS₂ FETs, 99.77% yield, 0.43 mW @ 1 kHz (Ao et al., Nature 2025)",
+   "tip": "Unlike sapphire-grown MoS₂ that requires a delicate wet/dry transfer onto silicon wafers, hypotaxy grows directly on arbitrary substrates—but it still demands residue-free graphene template removal and careful high-κ dielectric seeding afterward."
+  },
+  "semimetal_contact": {
+   "summary": "Uses the semimetal bismuth (Bi) as source/drain electrodes on monolayer 2D semiconductors like MoS₂ to suppress metal-induced gap states and achieve near-quantum-limit contact resistance.",
+   "principle": "Depositing conventional 3D metals onto a monolayer 2D semiconductor creates dense metal-induced gap states (MIGS) inside the bandgap, pinning the Fermi level and leaving a large Schottky barrier that cripples drive current with >1 kΩ·µm contact resistance. Shen et al. (Nature 2021) replaced standard metals with bismuth (Bi), a semimetal whose vanishing density of states near the Fermi level strongly suppresses MIGS at the interface. Consequently, Fermi-level pinning disappears, the Schottky barrier height drops to zero, and the underlying monolayer MoS₂ spontaneously enters a degenerate n-type state, forming an ideal Ohmic contact.",
+   "steps": [
+    "Prepare a clean monolayer 2D channel (such as MoS₂, WS₂, or WSe₂) on the substrate",
+    "Pattern source/drain contact windows with residue-free lithography",
+    "Deposit bismuth (Bi) via gentle, low-energy high-vacuum thermal evaporation to avoid lattice damage",
+    "Deposit a protective capping metal (such as Au) in situ without breaking vacuum to prevent Bi oxidation",
+    "Perform lift-off to complete the semimetal source/drain contacts"
+   ],
+   "pros": [
+    "Suppresses MIGS and Fermi-level pinning, yielding a zero-height Schottky barrier on monolayer MoS₂",
+    "Shen et al. (Nature 2021) achieved 123 Ω·µm contact resistance, approaching the quantum limit",
+    "Delivered on-state current density up to 1,135 µA/µm on monolayer MoS₂",
+    "Low-energy evaporation avoids sputter-induced defects in the atomically thin channel"
+   ],
+   "cons": [
+    "Bismuth melts at just 271.4 °C, well below the ~400 °C CMOS BEOL thermal budget",
+    "Primarily solves n-type contacts; matching ultralow-resistance p-type 2D contacts remain difficult",
+    "Oxidizes rapidly in air without an in situ cap and raises fab cross-contamination concerns",
+    "Wafer-scale uniformity and electromigration reliability remain unproven for volume manufacturing"
+   ],
+   "history": "In 2021, Jing Kong, Tomás Palacios, Lain-Jong Li, and collaborators (Shen et al., Nature 2021) demonstrated bismuth semimetal contacts on monolayer MoS₂, WS₂, and WSe₂, slashing contact resistance to 123 Ω·µm and boosting on-current to 1,135 µA/µm on MoS₂. By breaking the decade-old contact bottleneck of 2D transistors, the paper showed that monolayer channels could rival silicon current delivery and sparked follow-on research into higher-melting semimetals. Because pure Bi melts at 271.4 °C and fails standard CMOS thermal budgets, the approach remains in research.",
+   "applications": "Designed for source/drain contact engineering in scaled 2D TMD logic transistors and high-speed 2D nanoelectronics prototypes.",
+   "params": "High-vacuum gentle Bi evaporation + in situ cap; Bi melting point 271.4 °C; Shen et al. (Nature 2021) reported 123 Ω·µm contact resistance, zero Schottky barrier, 1,135 µA/µm on-current",
+   "tip": "Because bismuth melts at 271 °C and oxidizes on air exposure, Bi contacts must be deposited near the very end of the process flow—after every high-temperature gate-dielectric or annealing step—and immediately capped under vacuum."
+  },
+  "cnt_cmos": {
+   "summary": "Uses 1–2 nm semiconducting single-walled carbon nanotubes as transistor channels—combined with bundle removal, complementary doping, and fault-tolerant layout—to build CMOS microprocessors in silicon-compatible flows.",
+   "principle": "Single-walled carbon nanotubes (CNTs) are rolled atomic sheets of carbon whose 1–2 nm quasi-1D geometry and high carrier velocity promise major energy-efficiency gains over silicon, while low-temperature solution deposition enables monolithic 3D integration. Historically, CNT VLSI was blocked by trace metallic tubes that short-circuit switches and by nanotube bundles that create wafer-scale defects. Hills et al. (Nature 2019) overcame these barriers through materials–circuit co-design: RINSE (removal of incubated nanotubes through selective exfoliation) eliminates CNT aggregates; MIXED (metal interface engineering and electrostatic oxide doping) tunes complementary n- and p-type thresholds; and DREAM (designing resiliency against metallic CNTs) makes logic layouts immune to residual metallic tubes.",
+   "steps": [
+    "Purify semiconducting single-walled CNTs in solution and deposit them onto pre-patterned gate structures",
+    "Apply RINSE selective exfoliation to strip away CNT bundles and macroscopic aggregates",
+    "Etch unwanted CNTs outside active channel regions",
+    "Apply contact-metal engineering and electrostatic oxide doping (MIXED) to define complementary n- and p-type CNFETs",
+    "Route interconnects using DREAM metallic-CNT-resilient cell layouts to build CMOS logic"
+   ],
+   "pros": [
+    "Ultrathin quasi-1D channels and high carrier velocity promise substantial energy-efficiency gains over silicon",
+    "Low-temperature solution deposition fits silicon fab tools and enables monolithic 3D integration",
+    "Hills et al. (Nature 2019) integrated >14,000 CMOS CNFETs into the 16-bit RISC-V RV16X-NANO microprocessor",
+    "Process–design co-optimization (RINSE, MIXED, DREAM) relaxes ultra-strict purity thresholds"
+   ],
+   "cons": [
+    "Billion-transistor commercial yield still demands >99.9999% semiconducting purity",
+    "Random solution networks suffer from poor alignment and tube-count variability across small channels",
+    "Scaling from demonstration gate lengths to dense, aligned sub-10-nm nodes remains unsolved",
+    "Currently limited to research and early foundry trials rather than volume production"
+   ],
+   "history": "In 2019, Max Shulaker's group at MIT and Analog Devices (Hills et al., Nature 2019) built RV16X-NANO, a 16-bit RISC-V microprocessor comprising more than 14,000 complementary CNFETs that executed standard software to output \"Hello, World!\". The work proved that beyond-silicon carbon-nanotube electronics could scale to functional, industry-style microprocessor flows. Reaching >99.9999% semiconducting purity, dense parallel alignment, and tight sub-10-nm variability control continue to block commercial mass production.",
+   "applications": "Targeted at energy-efficient computing, monolithic 3D compute-in-memory architectures stacked directly on silicon, and low-temperature heterogeneous microsystems.",
+   "params": "Single-walled CNTs ~1–2 nm diameter; low-temp solution deposition + RINSE/MIXED/DREAM; Hills et al. (Nature 2019) reported RV16X-NANO with >14,000 CMOS CNFETs",
+   "tip": "Because CNT channels are deposited from solution at low temperature, purification and bundle removal (RINSE) must precede gate-stack encapsulation, while electrostatic oxide doping (MIXED) sets stable n- and p-type thresholds during capping."
+  },
+  "remote_epitaxy": {
+   "summary": "Grows single-crystal semiconductor films atop a monolayer-graphene-coated wafer via remote lattice interaction, enabling clean mechanical peel-off along the weak van der Waals interface and reuse of costly substrates.",
+   "principle": "In conventional epitaxy, strong covalent bonds lock the grown film to its single-crystal substrate (such as GaAs or InP), forcing one-time wafer use or slow chemical lift-off of sacrificial layers. Kim et al. (Nature 2017) showed through density functional theory and experiments that monolayer graphene (~3.4 Å thick) cannot completely screen the underlying crystal's periodic electrostatic potential, which penetrates across gaps up to ~9 Å. Incoming adatoms therefore sense the substrate lattice right through monolayer graphene and crystallize into a registered single-crystal film, whereas bilayer or multilayer graphene screens the potential and halts single-crystal alignment. Because only weak van der Waals forces hold the epilayer to graphene, the entire single-crystal film can be mechanically exfoliated (2D-material-based layer transfer, 2DLT) and transferred onto any host wafer while preserving the parent wafer for reuse.",
+   "steps": [
+    "Transfer pristine, pinhole-free monolayer graphene onto a clean single-crystal wafer (e.g., GaAs(001))",
+    "Anneal to eliminate transfer residues and achieve intimate graphene–substrate contact",
+    "Grow a single-crystal epilayer (e.g., GaAs, InP, or GaP) over the monolayer graphene by MOCVD or MBE",
+    "Deposit a high-stress metal handler (such as Ni) and tape to mechanically exfoliate the epilayer at the graphene interface",
+    "Transfer the freestanding single-crystal film onto a target host substrate and reclaim the parent wafer"
+   ],
+   "pros": [
+    "Enables repeated reuse of expensive III–V and specialty single-crystal substrates",
+    "Fast, dry mechanical exfoliation eliminates slow wet chemical etching of sacrificial layers",
+    "Allows arbitrary heterogeneous stacking of lattice-mismatched single-crystal films onto Si or flexible hosts",
+    "Kim et al. (Nature 2017) proved single-crystal remote epitaxy and clean release on GaAs, InP, and GaP"
+   ],
+   "cons": [
+    "Pinholes in transferred graphene allow direct covalent bonding that tears the film during peel-off, while bilayer patches block epitaxial registry",
+    "Transfer-induced wrinkles, residues, and surface oxides degrade crystalline defect density",
+    "Harsh high-temperature growth chemistries or plasmas can damage monolayer graphene",
+    "Still in laboratory research; automated wafer-scale exfoliation and multi-cycle reuse yield remain unproven"
+   ],
+   "history": "In 2017, Jeehwan Kim's group at MIT (Kim et al., Nature 2017) discovered remote epitaxy through monolayer graphene, demonstrating single-crystal GaAs, InP, and GaP growth followed by clean mechanical peel-off and transfer. The breakthrough overturned the assumption that epitaxy requires direct covalent bonding, opening a route to reusable substrates and freestanding single-crystal membranes. Achieving pinhole-free, strictly monolayer graphene across full wafers without interfacial contamination or spalling defects remains the key obstacle to volume production.",
+   "applications": "Promising for substrate-reusable III–V photonics and RF electronics, heterogeneous photonic-on-silicon integration, and ultrathin flexible single-crystal solar cells and sensors.",
+   "params": "Monolayer graphene interlayer (~3.4 Å); DFT potential penetration limit ~9 Å; Kim et al. (Nature 2017) demonstrated GaAs(001), InP, and GaP; ≥2 graphene layers screen registry",
+   "tip": "Graphene thickness and integrity before epitaxy are unforgiving: a tiny pinhole lets the film bond covalently to the wafer and tear during peel-off, whereas a bilayer patch screens out the crystal template and yields polycrystalline film."
+  },
+  "epigraphene": {
+   "summary": "Grows semiconducting epitaxial graphene (SEG) with a ~0.6 eV bandgap and ultrahigh room-temperature mobility directly on the Si-terminated face of single-crystal SiC via multi-stage quasi-equilibrium annealing.",
+   "principle": "Pristine graphene boasts exceptional carrier mobility but lacks a bandgap, preventing digital transistors from switching off, while patterning nanoribbons or chemical functionalization severely degrades mobility. When silicon sublimates from the Si-face of single-crystal SiC at high temperature, carbon atoms reconstruct into a buffer layer partially covalently bonded to the substrate—and that ordered bonding naturally opens a true semiconducting bandgap. Zhao et al. (Nature 2024) developed a multi-stage quasi-equilibrium annealing process (900 °C cleaning, 1,300 °C terrace ordering, and 1,600 °C in 1 bar Ar) that forms up to millimeter-wide, atomically flat macro-terraces coated with well-ordered SEG, uniting a usable bandgap with ultrahigh room-temperature mobility for the first time.",
+   "steps": [
+    "Prepare and clean a single-crystal Si-face SiC substrate",
+    "Perform initial cleaning and carbonization at 900 °C in a controlled confinement furnace",
+    "Anneal at 1,300 °C to establish regular bilayer steps and terraces",
+    "Execute quasi-equilibrium annealing at 1,600 °C in 1 bar Ar to form atomically flat macro-terraces coated with ordered SEG",
+    "Deposit gate dielectrics and pattern electrodes directly on the SEG/SiC platform"
+   ],
+   "pros": [
+    "Opens a true ~0.6 eV bandgap without destructive nanoribbon etching or chemical doping",
+    "Zhao et al. (Nature 2024) measured room-temperature mobilities exceeding 5,000 cm²/(V·s), roughly 10× silicon",
+    "Grown directly on SiC, avoiding transfer-induced wrinkles and polymer contamination",
+    "Creates a promising foundation for ultrahigh-speed, low-power carbon-based nanoelectronics"
+   ],
+   "cons": [
+    "Requires costly single-crystal SiC wafers and extreme 1,600 °C annealing incompatible with silicon CMOS lines",
+    "Full-wafer uniformity of atomically flat macro-terraces remains an early-stage challenge",
+    "Gate-dielectric integration, complementary n/p doping, and VLSI circuit demonstrations are not yet mature",
+    "Firmly in fundamental research, far from volume semiconductor manufacturing"
+   ],
+   "history": "In 2024, Walt A. de Heer (Georgia Tech), Lei Ma (Tianjin University), and co-workers (Zhao et al., Nature 2024) demonstrated well-ordered semiconducting epitaxial graphene on SiC using quasi-equilibrium annealing up to 1,600 °C, achieving a 0.6 eV bandgap alongside >5,000 cm²/(V·s) room-temperature mobility. This resolved the nearly two-decade-old dilemma of opening a bandgap in graphene without destroying carrier mobility. High SiC wafer costs, 1,600 °C thermal processing, and the lack of mature complementary CMOS integration keep SEG in the research phase.",
+   "applications": "Envisioned for ultrahigh-frequency RF electronics, post-silicon high-mobility logic research, and SiC-integrated quantum or specialty electronic devices.",
+   "params": "Si-face single-crystal SiC; multi-stage anneal (900 / 1,300 / 1,600 °C in 1 bar Ar); Zhao et al. (Nature 2024) reported 0.6 eV bandgap and >5,000 cm²/(V·s) room-temperature mobility",
+   "tip": "Unlike exfoliated or CVD graphene that gets transferred onto target wafers, SEG owes its 0.6 eV bandgap directly to ordered partial covalent bonding with the underlying SiC crystal—peeling it off would erase its semiconducting behavior."
+  },
+  "tfln_photonics": {
+   "summary": "Patterns low-loss sub-micrometer ridge waveguides in thin-film lithium niobate on insulator (LNOI) via Ar⁺ milling and travelling-wave electrodes to build CMOS-voltage, >100 GHz integrated electro-optic modulators.",
+   "principle": "Lithium niobate (LiNbO₃) offers a strong, pure linear electro-optic (Pockels) effect and wide optical transparency, yet bulky diffused waveguides with weak index contrast historically forced centimeter-scale devices requiring power-hungry RF drivers. Thin-film lithium niobate on insulator (LNOI, typically ~600 nm single-crystal LN bonded onto SiO₂/Si) tightly confines optical modes, allowing electrodes to sit micron-close to sub-micrometer ridge waveguides. Because LiNbO₃ is chemically inert and resists reactive plasma etching, low-loss waveguides are carved by physical argon-ion (Ar⁺) milling through a hard mask, then paired with velocity-matched coplanar travelling-wave electrodes to break the classic voltage–bandwidth–loss trade-off.",
+   "steps": [
+    "Start with a single-crystal thin-film LNOI wafer (typically ~600 nm LN on SiO₂/Si)",
+    "Pattern Mach–Zehnder interferometer (MZI) waveguide masks via e-beam or DUV lithography",
+    "Etch sub-micrometer ridge waveguides using physical Ar⁺ ion milling and clean sidewall redeposition",
+    "Deposit oxide cladding and metallize velocity-matched coplanar travelling-wave electrodes",
+    "Form edge/grating optical couplers and co-package with CMOS driver electronics"
+   ],
+   "pros": [
+    "Pure Pockels modulation avoids free-carrier absorption loss, outperforming silicon modulators in linearity and loss",
+    "Wang et al. (Nature 2018) achieved a CMOS-compatible half-wave voltage V_π ≈ 1.4 V",
+    "Simultaneously delivered >100 GHz 3-dB bandwidth (up to 210 Gbps) and <0.5 dB on-chip insertion loss",
+    "Transitioning into low-volume commercial production and specialty photonic foundry scaling"
+   ],
+   "cons": [
+    "Physical Ar⁺ milling produces slanted sidewalls and redeposition, complicating etch uniformity",
+    "LNOI wafers remain costly and are still scaling from 4–6 inch toward 8-inch diameter",
+    "Lithium is a mobile-ion contaminant banned from standard CMOS transistor fabs, preventing monolithic co-fabrication",
+    "DC bias drift and wafer-scale laser integration still require engineering solutions"
+   ],
+   "history": "In 2018, Marko Lončar's group at Harvard (Wang et al., Nature 2018) demonstrated monolithically integrated thin-film lithium niobate MZI modulators with V_π ≈ 1.4 V, >100 GHz electro-optic bandwidth (210 Gbps), and <0.5 dB on-chip optical loss. By proving CMOS-voltage direct drive alongside ultrahigh speed and minimal loss, the paper catalyzed a wave of dedicated TFLN photonic foundries and low-volume commercial products. High wafer costs, Ar⁺-milling yield, and CMOS fab contamination isolation still limit mass-scale volume expansion.",
+   "applications": "Deployed and scaling for 800G/1.6T+ data-center optical transceivers, microwave photonics, photonic AI accelerators, and integrated quantum photonics.",
+   "params": "~600 nm LNOI film; Ar⁺ physical dry-etch ridge waveguides + coplanar electrodes; Wang et al. (Nature 2018) reported V_π ≈ 1.4 V, >100 GHz bandwidth (210 Gbps), <0.5 dB on-chip loss",
+   "tip": "Because lithium is a fast-diffusing mobile ion that shifts MOSFET threshold voltages, TFLN wafers cannot run inside a standard CMOS transistor line—they are fabricated in dedicated photonic fabs and heterogeneously bonded or co-packaged with CMOS drivers afterward."
+  },
+  "stm_hdl": {
+   "summary": "Uses a scanning tunneling microscope (STM) tip in ultra-high vacuum to desorb individual hydrogen atoms from a silicon surface, followed by PH₃ dosing and low-temperature MBE encapsulation to place single dopant atoms with lattice-site precision.",
+   "principle": "STM hydrogen-depassivation lithography (STM-HDL) pushes patterning down to the atomic limit (~0.38 nm lattice spacing). In ultra-high vacuum (UHV), an atomically clean Si(001)-(2×1) surface is passivated with a monolayer of hydrogen that serves as an atomic-scale resist. Biasing an STM tip selectively breaks Si–H bonds to expose reactive silicon dangling bonds in an exact pattern (as small as three dimers). Exposing the surface to phosphine (PH₃) gas selectively adsorbs molecules only in the depassivated windows; a brief 350 °C anneal incorporates phosphorus donors substitutionally into the silicon lattice, and low-temperature silicon molecular beam epitaxy (MBE, ~250 °C) locks the atoms permanently in place.",
+   "steps": [
+    "Prepare an atomically clean Si(001)-(2×1) surface in UHV and passivate it with a monolayer of hydrogen",
+    "Scan a biased STM tip to selectively desorb hydrogen atoms and open atomic-precision windows",
+    "Dose phosphine (PH₃) gas at room temperature so molecules adsorb solely on the exposed dangling bonds",
+    "Anneal briefly at ~350 °C (~60 s) to incorporate phosphorus atoms into the silicon surface lattice",
+    "Encapsulate with ~180 nm of epitaxial silicon by MBE at ~250 °C and register macroscopic contact vias"
+   ],
+   "pros": [
+    "Achieves single-lattice-site (<1 nm) deterministic dopant placement",
+    "Provides strong, tunable Coulomb confinement (~25–30 meV on-site energy) for atom-based quantum dots",
+    "Forms monolithic all-epitaxial in-plane gates and channels with ultra-low charge noise",
+    "Enabled landmark single-atom transistors and analogue topological quantum simulators"
+   ],
+   "cons": [
+    "Serial single-tip UHV writing takes hours per nanoscale device, ruling out high-volume throughput",
+    "Single-atom and quantum-dot transport requires millikelvin cryogenic operation",
+    "Registering macroscopic top contacts to buried atomic leads is delicate and complex",
+    "Stochasticity in exact donor-count incorporation challenges yield across large multi-qubit arrays"
+   ],
+   "history": "In 2012, Michelle Y. Simmons's group at UNSW (Fuechsle et al., Nature Nanotechnology 2012) used STM-HDL and PH₃ dosing to build the first deterministically placed single-phosphorus-atom transistor in silicon. A decade later, the same group scaled the method to a 10-dot precision-placed quantum-dot chain with in-plane epitaxial gates (Kiczynski et al., Nature 2022) to engineer and observe trivial-to-topological phase transitions in the many-body Su–Schrieffer–Heeger (SSH) model. Ultra-slow serial UHV writing and millikelvin operation restrict the technique to specialized quantum-device research.",
+   "applications": "Used to build silicon donor spin qubits, precision atom-based analogue quantum simulators for strongly correlated and topological physics, and ultimate single-atom nanoelectronics.",
+   "params": "UHV Si(001)-(2×1):H resist; room-temp PH₃ dosing + 350 °C (~60 s) incorporation; 250 °C Si MBE encapsulation (~180 nm); Fuechsle 2012 (single P atom) / Kiczynski 2022 (10-dot SSH chain)",
+   "tip": "Once phosphorus is incorporated at 350 °C, the subsequent silicon MBE encapsulation must stay near 250 °C—any conventional CMOS high-temperature anneal (>600 °C) would diffuse the single atom nanometers away and destroy the device."
+  },
+  "tpl_3d": {
+   "summary": "Combines patterned blue-light projection with an orthogonal red light-sheet via two-color two-step absorption, enabling high-speed microscale 3D printing at millions of voxels per second using low-cost continuous-wave laser diodes.",
+   "principle": "Conventional two-photon polymerization (TPP) achieves sub-micrometer 3D printing using expensive femtosecond pulsed lasers, but point-by-point serial scanning severely bottlenecks throughput. Hahn et al. (Nature Photonics 2022) replaced nonlinear two-photon absorption with two-color two-step absorption powered by inexpensive continuous-wave (CW) laser diodes. A spatially patterned 440 nm blue projection beam excites photoinitiator molecules into a real intermediate state, while an orthogonal 660 nm red light-sheet supplies the second excitation step exclusively within the thin intersecting plane. Polymerization occurs in parallel across the entire illuminated 2D slice, turning serial voxel writing into rapid layer-by-layer 3D microprinting.",
+   "steps": [
+    "Load a specialized liquid resin formulated with a two-color two-step photoinitiator into an optical cell",
+    "Project a 2D slice pattern into the resin using a 440 nm CW blue laser diode and spatial light modulator",
+    "Intersect the projection orthogonally with a thin 660 nm CW red light-sheet to cure the full 2D plane in parallel",
+    "Step the stage or light-sheet along the optical axis to build the 3D micro-architecture layer by layer",
+    "Develop away uncured liquid resin and gently dry (often via critical-point drying) to preserve delicate features"
+   ],
+   "pros": [
+    "Hahn et al. (Nature Photonics 2022) achieved a peak printing rate of 7 × 10⁶ voxels/s, far faster than single-focus scanning",
+    "Replaces costly, bulky femtosecond lasers with compact, inexpensive CW laser diodes",
+    "Maintains 0.55 µm³ voxel volume while fabricating true overhanging 3D geometries impossible for planar lithography",
+    "Ideal for rapid prototyping and low-volume manufacturing of micro-optics and metamaterials"
+   ],
+   "cons": [
+    "Restricted to custom organic photopolymers with limited refractive index, thermal stability, and strength",
+    "Microscope-objective fields of view require stitching for larger areas, introducing seam errors",
+    "Still far slower than wafer-scale lithography or nanoimprinting for flat, high-volume chips",
+    "Capillary forces during post-print drying can collapse fine high-aspect-ratio 3D micro-lattices"
+   ],
+   "history": "In 2022, Martin Wegener's group at KIT (Hahn et al., Nature Photonics 2022) introduced light-sheet 3D microprinting via two-color two-step absorption, reaching 7 × 10⁶ voxels/s at 0.55 µm³ voxel volume using 440 nm and 660 nm CW laser diodes. The advance removed both the femtosecond-laser cost barrier and the point-scanning speed bottleneck of traditional two-photon nanoprinting. Limited material palettes (specialized resins), objective-limited build fields, and lower throughput than wafer-scale patterning keep it in low-volume micro-optics and metamaterials production.",
+   "applications": "Used for custom freeform micro-optics, fiber-tip photonic couplers, 3D mechanical and optical metamaterials, and precision microfluidic or biomedical scaffolds.",
+   "params": "440 nm CW blue patterned projection + 660 nm CW red orthogonal light-sheet; Hahn et al. (Nature Photonics 2022) reported 0.55 µm³ voxel volume and 7 × 10⁶ voxels/s peak rate",
+   "tip": "Never overlook post-print development: after rinsing away uncured liquid resin, ordinary air-drying capillary forces readily collapse delicate 3D micro-lattices, so low-surface-tension rinsing or critical-point drying (CPD) is often essential."
   }
  },
  "cat": {
@@ -2319,6 +2670,7 @@ window.FabText.en = {
   "planar": "Planarization smooths the stepped surface topography accumulated by stacked transistors and interconnect lines so subsequent lithography stays within its narrow depth of focus (DoF) and overlying metal films do not break over steep steps. The discipline progressed from high-temperature local BPSG reflow and low-temperature spin-on-glass (SOG) etch-back to chemical-mechanical polishing (CMP), which achieves sub-100 nm global flatness across full 300 mm wafers. Without global planarization, modern DUV/EUV lithography and 10+ layer copper damascene interconnect stacks would be physically impossible.",
   "metal": "Metallization forms low-resistance electrical contacts to billions of transistor terminals and builds the multi-level interconnect network that distributes power, clocks, and signals across the chip. Growing from single-layer sputtered aluminum and forming-gas contact sintering in the 1960s, it expanded to incorporate self-aligned silicides (Salicide), refractory diffusion barriers, tungsten contact plugs, and electroplated copper dual-damascene wiring. At advanced nodes, controlling contact resistance, interconnect RC delay, and electromigration reliability is just as decisive for chip performance as transistor scaling itself.",
   "module": "Device modules are integrated macro-sequences that orchestrate individual unit processes—lithography, etching, deposition, implantation, thermal annealing, and CMP—to build complete functional structures such as isolation, gate stacks, 3D channels, and multilevel interconnects. Spanning from the 1968 self-aligned polysilicon gate to 2025 backside power delivery, these architectural breakthroughs sustained Moore's Law whenever optical shrinking alone hit physical walls. Understanding how unit steps interlock into modules bridges the gap between individual fab tools and full-flow semiconductor integration.",
-  "backend": "Packaging and test—the back-end assembly and test stage—transforms fabricated wafers from the front-end fab into rugged, fully verified integrated circuits ready for board-level mounting. The flow screens for Known Good Dies via wafer probing (CP), thins and singulates the wafer, builds mechanical and electrical interconnects (through wire bonding, flip-chip bumps, TSVs, or hybrid bonding), encapsulates the assembly, and certifies full-speed operation at final test (FT). As front-end transistor scaling grows increasingly costly, 2.5D/3D advanced packaging and heterogeneous chiplet integration have evolved from simple mechanical protection into a primary engine for system bandwidth, power efficiency, and compute performance."
+  "backend": "Packaging and test—the back-end assembly and test stage—transforms fabricated wafers from the front-end fab into rugged, fully verified integrated circuits ready for board-level mounting. The flow screens for Known Good Dies via wafer probing (CP), thins and singulates the wafer, builds mechanical and electrical interconnects (through wire bonding, flip-chip bumps, TSVs, or hybrid bonding), encapsulates the assembly, and certifies full-speed operation at final test (FT). As front-end transistor scaling grows increasingly costly, 2.5D/3D advanced packaging and heterogeneous chiplet integration have evolved from simple mechanical protection into a primary engine for system bandwidth, power efficiency, and compute performance.",
+  "frontier": "This category gathers research-frontier semiconductor and nanofabrication processes drawn from recent Science- and Nature-family papers—spanning metalenses, 2D semiconductors, CFETs, carbon nanotubes, remote epitaxy, and atomic-precision lithography. Although none are yet in high-volume production, each targets fundamental bottlenecks in transistor scaling, overlay limits, flat optics, or quantum hardware, previewing the technologies shaping future fabs."
  }
 };

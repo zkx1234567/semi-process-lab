@@ -8,16 +8,18 @@
 (function (root) {
   const MAT_LIST = ['empty', 'si', 'sio2', 'si3n4', 'poly', 'bpsg', 'lowk', 'hfo2', 'al2o3',
     'al', 'cu', 'cuseed', 'w', 'tin', 'tan', 'ti', 'ni', 'co', 'ru', 'au', 'sige', 'gaas', 'gan',
-    'resist', 'silicide', 'ge', 'polymer', 'dirt', 'sog', 'carrier', 'in', 'algaas', 'ingan'];
+    'resist', 'silicide', 'ge', 'polymer', 'dirt', 'sog', 'carrier', 'in', 'algaas', 'ingan',
+    // research-frontier materials
+    'tio2', 'glass', 'mos2', 'graphene', 'bi', 'cnt', 'linbo3', 'sic', 'ps', 'pmma', 'nilresin', 'sam'];
   const M = {}; MAT_LIST.forEach((n, i) => { M[n] = i; });
 
   // flags
   const F = { EXP: 1, DMG: 2, PASS: 4, H: 8, BAKED: 16, HMDS: 32, METALION: 64, PART: 128 };
 
-  const SEMI = new Set([M.si, M.poly, M.sige, M.ge, M.gaas, M.gan, M.algaas, M.ingan]);
+  const SEMI = new Set([M.si, M.poly, M.sige, M.ge, M.gaas, M.gan, M.algaas, M.ingan, M.mos2, M.graphene, M.cnt, M.sic]);
   const OXIDISABLE = new Set([M.si, M.poly, M.sige]);
-  const METALS = new Set([M.al, M.cu, M.cuseed, M.w, M.tin, M.tan, M.ti, M.ni, M.co, M.ru, M.au, M.in]);
-  const DIELECTRIC = new Set([M.sio2, M.si3n4, M.bpsg, M.lowk, M.hfo2, M.al2o3, M.sog]);
+  const METALS = new Set([M.al, M.cu, M.cuseed, M.w, M.tin, M.tan, M.ti, M.ni, M.co, M.ru, M.au, M.in, M.bi]);
+  const DIELECTRIC = new Set([M.sio2, M.si3n4, M.bpsg, M.lowk, M.hfo2, M.al2o3, M.sog, M.tio2, M.glass, M.linbo3]);
 
   /* mulberry32 with explicit, copyable state (clones replay the same random stream) */
   function makeRng(S) {
@@ -238,7 +240,7 @@
       const y = S.surfaceY(x); if (y >= S.H) continue;
       const k = y * W + x, m = S.mat[k];
       if (targets.has(m)) { if (S.rng() < rate) cand.push(k); }
-      else if (m === M.resist || m === M.polymer) { if (erodeNow) cand.push(k); }
+      else if (m === M.resist || m === M.polymer || m === M.ps) { if (erodeNow) cand.push(k); }
       else if (o.sel && S.rng() < o.sel) cand.push(k);
       // also hit cells exposed below an overhang-free opening at the same depth (trench floor)
     }
@@ -487,6 +489,15 @@
 
   /* blanket uniform etch of every exposed top cell in the set (etch-back) */
   Ops.etchBack = function (S, targets) { return Ops.etchAniso(S, targets, {}); };
+  /* lift-off: dissolve the resist and float away everything sitting on it (per column) */
+  Ops.liftoff = function (S) {
+    const W = S.W, H = S.H; let n = 0;
+    for (let x = 0; x < W; x++) {
+      let low = -1; for (let y = 0; y < H; y++) if (S.mat[y * W + x] === M.resist) low = y;
+      for (let y = 0; y <= low; y++) { const k = y * W + x; if (S.mat[k]) n++; S.mat[k] = 0; S.dop[k] = 0; S.flag[k] = 0; }
+    }
+    S.touch(); return n;
+  };
 
   /* build helpers (instant) */
   const B = {

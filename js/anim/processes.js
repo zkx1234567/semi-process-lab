@@ -650,5 +650,211 @@
     return L;
   };
 
+  /* ═════════════ Research frontier (not in volume production) ═════════════ */
+  const FRES = set('resist', 'polymer', 'ps', 'pmma', 'sam');
+  const hash01 = (x, y) => { let h = Math.imul((x | 0) * 73856093 ^ (y | 0) * 19349663, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+  const ease3 = (x) => x * x * (3 - 2 * x);
+  const substrate = (S, m) => { B.fillRect(S, 0, 74, S.W, S.H, m); };
+  const pLiftoff = (dur = 2) => ph('剥离 (lift-off)：溶剂溶解光刻胶，胶上的金属随之漂走，只留开口处的图形', 'Lift-off: solvent dissolves the resist and the metal on top floats away, leaving metal only in the openings', dur, {
+    n: 1, it: (S) => Ops.liftoff(S), fx: fxLiquid('rgba(160,220,255,0.18)', ['丙酮 / NMP', 'acetone / NMP']) });
+  /* a metasurface pillar layout: Fresnel-like zones → pillar width varies with radius */
+  const lensMask = (x) => { if (x < 5 || x >= 195) return false; const r = (x - 100) / 95, zone = (r * r * 3.2) % 1, wd = 2 + Math.round(4 * (1 - zone)), c = x % 10; return c >= 5 - (wd >> 1) && c < 5 - (wd >> 1) + wd; };
+  /* focusing-light overlay: plane wave from below → converging cone above */
+  const fxFocus = (label) => (r, p, t) => {
+    const { ctx } = r, top = r.gy(r.S.top()), fy = Math.max(r.top0 + 14 * r.dpr, top - 48 * r.cs), cx = r.gx(100);
+    ctx.save(); ctx.globalAlpha = 0.25 + 0.5 * p;
+    for (let i = 0; i <= 12; i++) {
+      const x = r.gx(10 + i * 15); const g = ctx.createLinearGradient(x, top, cx, fy);
+      g.addColorStop(0, 'rgba(120,255,160,0.0)'); g.addColorStop(1, 'rgba(120,255,160,0.9)');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.4 * r.dpr; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(cx, fy); ctx.stroke();
+    }
+    const gl = ctx.createRadialGradient(cx, fy, 0, cx, fy, 12 * r.dpr); gl.addColorStop(0, 'rgba(180,255,200,0.95)'); gl.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gl; ctx.fillRect(cx - 12 * r.dpr, fy - 12 * r.dpr, 24 * r.dpr, 24 * r.dpr); ctx.restore();
+    if (label) FX.tag(r, T(label), cx + 14 * r.dpr, fy, '#b9f6ca');
+  };
+  /* the top row index of the first cell of material m in column x (or -1) */
+  const firstY = (S, x, m) => { for (let y = 0; y < S.H; y++) if (S.mat[y * S.W + x] === m) return y; return -1; };
+
+  D.metalens_ald = { setup: (S) => substrate(S, M.glass),
+    phases: () => [
+      pDep(['① 在熔石英晶圆上旋涂电子束胶 (ZEP/PMMA)，胶厚 = 将来纳米柱高度 (~600 nm)', '① Spin e-beam resist (ZEP/PMMA) on fused silica; resist thickness = future pillar height (~600 nm)'], M.resist, 16, { dir: true }, (r, p, t) => FX.spin(r, t, '3000 rpm'), 2),
+      ph('② 电子束直写：每个纳米鳍位置开孔，鳍的旋转角随半径变化 → 以几何相位 (Pancharatnam–Berry) 编码透镜相位分布', '② E-beam writes a slot for every nanofin; the fin rotation angle varies with radius to encode the lens phase (geometric / Pancharatnam–Berry phase)', 3, {
+        abs: (S, base, p) => { S.copyFrom(base); Ops.expose(S, lensMask, p); }, fx: (r, p) => FX.beam(r, p, lensMask(Math.floor(p * r.W)) ? '#69f0ae' : 'rgba(105,240,174,0.25)', 2, 'e⁻ 100 kV') }),
+      ph('③ 显影：得到高深宽比孔阵列模板', '③ Develop → a high-aspect-ratio hole template', 1.5, { n: 18, it: (S) => Ops.develop(S), fx: fxLiquid('rgba(255,200,240,0.18)', ['显影液', 'developer']) }),
+      pDep(['④ 低温 ALD TiO₂ (~90 °C, TDMAT/H₂O)：从孔壁两侧保形生长直到合拢，无空洞、侧壁近乎垂直', '④ Low-temperature ALD TiO₂ (~90 °C, TDMAT/H₂O) grows conformally from both walls until the holes close: void-free, near-vertical sidewalls'], M.tio2, 4, { conf: 1 }, fxGas('#e3f2fd', 'TDMAT / H₂O · 90 °C'), 3),
+      ph('⑤ 回刻表面多余 TiO₂ (Cl₂/BCl₃ RIE) 至露出胶面', '⑤ Etch back the TiO₂ overlayer (Cl₂/BCl₃ RIE) until the resist is exposed', 2, {
+        init: (S, P) => { const x0 = 3; P.n = Math.max(1, firstY(S, x0, M.resist) - S.surfaceY(x0)); }, it: (S) => Ops.etchAniso(S, set('tio2')), fx: fxPlasma('#9a7bff', 'Cl₂/BCl₃') }),
+      ph('⑥ 去胶 → 独立的 TiO₂ 纳米鳍阵列（高 600 nm、宽仅数十纳米，侧壁近乎垂直）', '⑥ Strip the resist → free-standing TiO₂ nanofins (600 nm tall, only tens of nanometers wide, near-vertical sidewalls)', 2, {
+        n: 20, it: (S) => Ops.etchIso(S, FRES), fx: fxPlasma('rgba(150,120,255,0.8)', 'O₂', false) }),
+      pHold('平面超透镜：亚波长纳米柱逐点控制相位 → 一层 600 nm 的平面结构就能聚焦可见光 (NA 0.8，Khorasaninejad 等，Science 2016)', 'Flat metalens: sub-wavelength pillars set the phase point by point → a 600 nm-thin layer focuses visible light (NA 0.8; Khorasaninejad et al., Science 2016)', 2.5,
+        fxFocus(['焦点', 'focus'])),
+    ] };
+
+  D.metalens_nil = { setup: (S) => substrate(S, M.glass),
+    phases: () => { const fn = lensMask; let stampTop = 0;
+      const stamp = (r, yy) => { const { ctx } = r; ctx.fillStyle = 'rgba(200,230,255,0.5)'; ctx.fillRect(r.ox, r.top0, r.cs * r.W, Math.max(0, yy - r.top0 - 12 * r.cs)); for (let x = 0; x < r.W; x++) if (!fn(x)) ctx.fillRect(r.gx(x), yy - 12 * r.cs, r.cs + 0.5, 12 * r.cs); FX.tag(r, T(['软模板（由 ArF 浸没光刻母版复制）', 'soft stamp (replicated from an ArF-immersion master)']), 10 * r.dpr, r.top0 + 22 * r.dpr, '#cfe8ff'); };
+      return [
+        pDep(['① 在玻璃晶圆上旋涂 UV 纳米压印树脂', '① Spin UV nanoimprint resin on a glass wafer'], M.nilresin, 14, { dir: true }, (r, p, t) => FX.spin(r, t, '2000 rpm'), 2),
+        ph('② 母版复制的软模板压入树脂（模板上的孔就是超透镜纳米柱的负形）', '② A stamp replicated from the master presses into the resin (its holes are the negative of the nanopillars)', 2.5, {
+          init: (S, P) => { P.top = S.top(); }, n: 0, fx: (r, p, t, P) => { stampTop = r.gy(P.top) - (1 - p) * 50 * r.dpr; stamp(r, stampTop + 12 * r.cs); } }),
+        ph('③ 树脂被挤入模板孔中，柱间只留薄残余层；UV 固化', '③ Resin fills the stamp holes, leaving a thin residual layer between pillars; UV cure', 2.5, {
+          init: (S, P) => { P.top = S.top(); P.base = firstY(S, 100, M.nilresin) < 0 ? S.top() : S.top() + 14; },
+          abs: (S, base, p, P) => { S.copyFrom(base); const d = Math.round(p * 11); for (let x = 0; x < S.W; x++) if (!fn(x)) for (let y = P.top; y < P.top + d; y++) if (S.get(x, y) === M.nilresin) S.set(x, y, 0); S.touch(); },
+          fx: (r, p, t, P) => { stamp(r, r.gy(P.top) + 12 * r.cs); const { ctx } = r; ctx.fillStyle = `rgba(180,140,255,${p * 0.3})`; ctx.fillRect(0, 0, r.w, r.h); FX.tag(r, 'UV 365 nm', r.w - 20 * r.dpr, r.top0 + 22 * r.dpr, '#d1c4e9', 'right'); } }),
+        ph('④ 脱模：一次压印即得整片晶圆的超透镜阵列，模板可重复使用', '④ Demold: one imprint patterns metalenses across the whole wafer; the stamp is reused', 1.8, {
+          init: (S, P) => { P.top = S.top(); }, n: 0, fx: (r, p, t, P) => stamp(r, r.gy(P.top) - p * 60 * r.dpr + 12 * r.cs) }),
+        pDep(['⑤ 低温 ALD 包覆 ~20 nm TiO₂ 壳层 → 原子层-聚合物杂化纳米柱，等效折射率大增，可见光效率从 ~10% 提到 ~90%', '⑤ Low-temperature ALD wraps a ~20 nm TiO₂ shell → atomic-layer/polymer hybrid pillars with a much higher effective index; visible efficiency rises from ~10% to ~90%'], M.tio2, 1, { conf: 1 }, fxGas('#e3f2fd', 'ALD TiO₂'), 1.8),
+        pHold('晶圆级、低成本：DUV 母版 + 纳米压印 + 原子层-聚合物杂化材料，可见光高效超透镜 (Kim 等，Nature Materials 2023)', 'Wafer-scale and low-cost: DUV master + nanoimprint + atomic-layer/polymer hybrid → efficient visible metalenses (Kim et al., Nature Materials 2023)', 2.5,
+          fxFocus(['焦点', 'focus'])),
+      ]; } };
+
+  D.dsa = { setup(S) { B.layer(S, M.sio2, 5); },
+    phases: () => { const L0 = 6, guide = (x) => x % 24 < 3;
+      const target = (x) => (Math.floor((x + 1.5) / (L0 / 2)) % 2 === 0 ? M.ps : M.pmma);
+      return [
+        ph('① 化学预图形：稀疏光刻（周期 4L₀）定义交联 PS 引导条，其余为中性刷层', '① Chemical pre-pattern: sparse litho (pitch 4L₀) defines cross-linked PS guide stripes; neutral brush elsewhere', 2, {
+          n: 1, it: (S) => { for (let x = 0; x < S.W; x++) { const y = S.surfaceY(x); S.set(x, y - 1, guide(x) ? M.ps : M.polymer); } S.touch(); }, fx: fxGas('#bbdefb', 'brush / guide') }),
+        ph('② 旋涂 PS-b-PMMA 嵌段共聚物：两种嵌段起初无序混合', '② Spin PS-b-PMMA block copolymer: the blocks start disordered', 2, {
+          init: (S, P) => { P.y0 = S.top(); }, n: 8, it: (S, k, P) => { for (let x = 0; x < S.W; x++) { const y = S.surfaceY(x) - 1; if (y >= 0) S.set(x, y, hash01(x, y) < 0.5 ? M.ps : M.pmma); } S.touch(); }, fx: (r, p, t) => FX.spin(r, t, '1500 rpm') }),
+        ph('③ 热退火 ~250 °C：嵌段相分离成垂直层片（周期 L₀ ≈ 20–30 nm），并锁定到引导条上 → 密度倍增 4×', '③ Anneal ~250 °C: the blocks phase-separate into vertical lamellae (period L₀ ≈ 20–30 nm) registered to the guides → 4× density multiplication', 3.5, {
+          init: (S, P) => { P.y0 = S.top(); P.y1 = P.y0 + 8; },
+          abs: (S, base, p, P) => { S.copyFrom(base); for (let y = P.y0; y < P.y1; y++) for (let x = 0; x < S.W; x++) { const m = S.get(x, y); if ((m === M.ps || m === M.pmma) && hash01(x * 3 + 1, y * 7 + 2) < p * 1.05) S.set(x, y, target(x)); } S.touch(); },
+          fx: fxHeat(['250 °C · N₂', '250 °C · N₂'], 0.7) }),
+        ph('④ 选择性去除 PMMA（UV 照射 + 乙酸 / O₂ 等离子），并打开下方刷层', '④ Remove the PMMA selectively (UV + acetic acid / O₂ plasma) and open the brush below', 2, {
+          n: 12, it: (S) => Ops.etchAniso(S, set('pmma', 'polymer')), fx: fxPlasma('rgba(150,120,255,0.8)', 'O₂ (short)', false) }),
+        ph('⑤ 以 PS 线条为掩模刻蚀下层 → 半节距 ~L₀/2（高 χ 嵌段共聚物可达亚 10 nm）', '⑤ Etch the film below with the PS lines as the mask → half-pitch ~L₀/2 (sub-10 nm with high-χ BCPs)', 2.5, {
+          init: (S, P) => { const x = 4; let y = S.surfaceY(x); while (y < S.H && FRES.has(S.mat[y * S.W + x])) y++; P.m = S.mat[Math.min(S.H - 1, y) * S.W + x] || M.sio2; P.n = Math.max(2, Math.min(8, filmThickness(S, P.m))); },
+          it: (S, k, P) => Ops.etchAniso(S, new Set([P.m])), fx: fxPlasma('#9a7bff', 'CF₄/CHF₃') }),
+        ph('⑥ 去除 PS 与刷层 → 密集线条（缺陷率与对准仍是量产障碍）', '⑥ Strip the PS and brush → dense lines (defectivity and placement are still the barriers to volume use)', 2, {
+          n: 14, it: (S) => Ops.etchIso(S, FRES), fx: fxPlasma('rgba(150,120,255,0.8)', 'O₂', false) }),
+      ]; } };
+
+  D.area_selective = { setup(S) { B.layer(S, M.sio2, 8); for (const [a, b] of [[14, 34], [70, 92], [130, 150], [172, 186]]) B.fillRect(S, a, 66, b, 73, M.cu); },
+    phases: () => [
+      ph('① 起点：铜线嵌在介质中（大马士革 + CMP 后）。气相自组装单分子层 (SAM) 只吸附在金属表面', '① Start: Cu lines inlaid in dielectric (after damascene + CMP). A vapor-phase self-assembled monolayer (SAM) binds only to the metal', 2.5, {
+        n: 1, it: (S) => { for (let x = 0; x < S.W; x++) { const y = S.surfaceY(x); if (y < S.H && METALS.has(S.mat[y * S.W + x])) S.set(x, y - 1, M.sam); } S.touch(); }, fx: fxGas('#fff59d', ['抑制剂分子 (硫醇/膦酸)', 'inhibitor (thiol / phosphonate)']) }),
+      ph('② ALD Al₂O₃ 循环：前驱体只在介质表面成核，被 SAM 覆盖的金属上不生长 → 介质上自对准地"长高"', '② ALD Al₂O₃ cycles: precursors nucleate only on the dielectric; the SAM-covered metal stays bare → the dielectric grows up self-aligned', 3.5, {
+        n: 6, it: (S, k) => { const add = []; for (let x = 0; x < S.W; x++) { const y = S.surfaceY(x); if (y >= S.H) continue; const m = S.mat[y * S.W + x]; if (DIELECTRIC.has(m)) add.push(x, y - 1); else if (m === M.sam && k >= 3 && hash01(x, k) < 0.06) add.push(x, y - 1); } for (let i = 0; i < add.length; i += 2) S.set(add[i], add[i + 1], M.al2o3); S.touch(); },
+        fx: fxGas('#e0f7fa', 'TMA / H₂O') }),
+      ph('③ 选择性随循环数下降：SAM 上偶有缺陷核 → 插入短暂回刻"纠错"', '③ Selectivity degrades with cycles: stray nuclei appear on the SAM → a short etch-back "correction" step', 2, {
+        n: 1, it: (S) => { for (let x = 0; x < S.W; x++) { let y = S.surfaceY(x); while (y < S.H && S.mat[y * S.W + x] === M.al2o3 && S.get(x, y + 1) !== M.sio2 && S.get(x, y + 1) !== M.al2o3) { S.set(x, y, 0); y++; } } S.touch(); }, fx: fxPlasma('#9a7bff', 'BCl₃ (short)', false) }),
+      pIso(['④ 去除 SAM（H₂ 等离子体/退火）→ 介质自对准凸起：下一层通孔自动落到铜线上（全自对准通孔，可容忍套刻偏差）', '④ Remove the SAM (H₂ plasma / anneal) → self-aligned dielectric ridges: the next via lands on the Cu automatically (fully self-aligned via)'], set('sam'), 2, fxPlasma('rgba(200,230,255,0.8)', 'H₂', false), 2),
+    ] };
+
+  D.cfet = { setup() {},
+    phases: () => {
+      const st = [M.sige, M.si, M.sige, M.si, M.ge, M.sige, M.si, M.sige, M.si];
+      return [
+        ph('① 外延多层堆叠：底部 SiGe/Si（将来的 pFET 片）+ 高 Ge 中间牺牲层 + 顶部 SiGe/Si（nFET 片）', '① Epitaxial stack: bottom SiGe/Si (future pFET sheets) + high-Ge middle sacrificial layer + top SiGe/Si (nFET sheets)', 3.5, {
+          n: st.length * 2, it: (S, k) => Ops.deposit(S, st[k >> 1], { dir: true }), fx: fxHeatGas('#d1c4e9', 'SiH₄ / GeH₄', ['~600 °C 外延', '~600 °C epi']) }),
+        pDep(['② 硬掩模', '② Hard mask'], M.si3n4, 2, { dir: true }, null, 0.8),
+        pPattern((x) => !((x >= 44 && x < 84) || (x >= 116 && x < 156)), '③ 光刻：堆叠鳍宽度', '③ Lithography: stack width'),
+        pAniso(['④ 一次刻穿上下两层器件的堆叠', '④ Etch through both device tiers at once'], set('si3n4', 'si', 'sige', 'ge'), 30, { lat: 0.002 }, fxPlasma('#9a7bff', 'HBr/Cl₂'), 2.5), pStrip(1),
+        ph('⑤ 浅槽隔离氧化物填到堆叠底部', '⑤ STI oxide fills the trenches up to the stack bottom', 1.4, {
+          init: (S, P) => { P.lvl = S.top() + 20; }, n: 1, it: (S, k, P) => { for (let y = P.lvl; y < S.H; y++) for (let x = 0; x < S.W; x++) if (!S.get(x, y)) S.set(x, y, M.sio2); S.touch(); }, fx: fxPlasma('rgba(170,140,255,0.9)', 'HDP / FCVD', true) }),
+        pIso(['⑥ 去硬掩模', '⑥ Remove the hard mask'], set('si3n4'), 3, null, 1),
+        ph('⑦ 中间高 Ge 层被选择性去除并回填介质 → 上下器件之间的介质隔离 (MDI)', '⑦ The high-Ge middle layer is removed selectively and refilled with dielectric → middle dielectric isolation (MDI) between the tiers', 2.5, {
+          abs: (S, base, p) => { S.copyFrom(base); for (let i = 0; i < S.mat.length; i++) if (S.mat[i] === M.ge && hash01(i % S.W, (i / S.W) | 0) < p * 1.1) { S.mat[i] = M.sio2; S.dop[i] = 0; } S.touch(); }, fx: fxGas('#b3e5fc', 'HCl → ALD SiO₂') }),
+        pIso(['⑧ 沟道释放：去掉 SiGe，上下两层硅纳米片悬空', '⑧ Channel release: remove the SiGe; both tiers of Si sheets are suspended'], set('sige'), 22, fxPlasma('rgba(170,200,255,0.9)', 'HCl vapor', false), 2.5),
+        pDep(['⑨ ALD 高 k 包裹所有纳米片', '⑨ ALD high-k wraps every sheet'], M.hfo2, 1, { conf: 1 }, fxGas('#80cbc4', 'HfCl₄/H₂O'), 1.5),
+        pDep(['⑩ 底层 pFET 功函数金属填充', '⑩ Fill the bottom pFET work-function metal'], M.tin, 7, { conf: 1 }, fxGas('#ffe082', 'TiN'), 2),
+        ph('⑪ 把 p 型金属回刻到中间隔离层以下', '⑪ Recess the p-type metal below the middle isolation', 2, {
+          init: (S, P) => { const iso = firstY(S, 64, M.sio2); P.top = S.top(); P.iso = iso >= 0 ? iso : P.top + 10; P.n = Math.max(1, P.iso + 1 - P.top); },
+          it: (S, k, P) => { const y = P.top + k; for (let x = 0; x < S.W; x++) if (S.get(x, y) === M.tin) S.set(x, y, 0); S.touch(); }, fx: fxPlasma('#9a7bff', 'Cl₂ recess') }),
+        pDep(['⑫ 顶层 nFET 功函数金属 (TiAl 类) 填充 → 上下栅独立调阈值', '⑫ Top nFET work-function metal (TiAl-type) fill → separate thresholds for the two tiers'], M.ti, 7, { conf: 1 }, fxGas('#cfd8dc', 'TiAl'), 2),
+        ph('n 与 p 晶体管上下叠放而非并排：标准单元面积可再缩小约 40–50%（imec 路线图；异质 Si/MoS₂ CFET 见 Nature Electronics 2022）', 'nFET stacked on top of pFET instead of side by side: ~40–50% smaller standard cells (imec roadmap; heterogeneous Si/MoS₂ CFET in Nature Electronics 2022)', 2.5, {
+          n: 0, fx: (r) => { FX.tag(r, T(['顶层 nFET', 'top nFET']), r.gx(118), r.gy(r.S.top() + 6), '#90caf9'); FX.tag(r, T(['底层 pFET', 'bottom pFET']), r.gx(118), r.gy(r.S.top() + 16), '#ef9a9a'); } }),
+      ]; } };
+
+  D.tmd_growth = { setup(S) { substrate(S, M.al2o3); },
+    phases: () => { const pores = [12, 44, 80, 116, 150, 186];
+      return [
+        ph('① 转移带纳米孔的单晶单层石墨烯到衬底上（SiO₂ 或蓝宝石等）', '① Transfer single-crystal monolayer graphene with nanopores onto the substrate (SiO₂ or sapphire)', 2, {
+          n: 1, it: (S) => { for (let x = 0; x < S.W; x++) if (!pores.some((c) => Math.abs(x - c) < 2)) { const y = S.surfaceY(x); S.set(x, y - 1, M.graphene); } S.touch(); }, fx: fxGas('#cfd8dc', ['湿法/干法转移', 'wet / dry transfer']) }),
+        ph('② 前驱体经纳米孔在石墨烯下方成核：所有晶核的取向都由上方单晶石墨烯向下引导 (hypotaxy，"向下外延")，不依赖衬底晶格', '② Precursors pass through the pores to nucleate beneath the graphene: all orientations are templated downward by the overlying graphene (hypotaxy), even on amorphous substrates', 3.5, {
+          init: (S, P) => { P.g = []; for (let x = 0; x < S.W; x++) P.g[x] = firstY(S, x, M.graphene); P.done = new Uint8Array(S.W); },
+          n: 40, it: (S, k, P) => { for (let x = 0; x < S.W; x++) { if (P.done[x]) continue; const d = Math.min(...pores.map((c) => Math.abs(x - c))); if (d <= k) { P.done[x] = 1; const y = S.surfaceY(x); const g = firstY(S, x, M.graphene); if (g >= 0) S.insertUp(x, g, M.mos2); else S.set(x, y - 1, M.mos2); } } S.touch(); },
+          fx: fxHeatGas('#b2ebf2', 'MoO₃ + S / H₂S', ['~400–1000 °C', '~400–1000 °C']) }),
+        ph('③ 同取向晶畴无缝合并 → 晶圆级单晶单层 MoS₂（4 英寸，Moon 等，Nature 2025）', '③ Aligned domains merge seamlessly → wafer-scale single-crystal monolayer MoS₂ (4-inch; Moon et al., Nature 2025)', 1.6, { n: 0, fx: (r) => FX.tag(r, T(['无晶界', 'no grain boundaries']), r.w - 10 * r.dpr, r.top0 + 22 * r.dpr, '#80deea', 'right') }),
+        pIso(['④ 温和 O₂ 等离子 / 剥离去除石墨烯 → 0.65 nm 厚的二维沟道层', '④ Mild O₂ plasma / peel removes the graphene → a 0.65 nm-thick 2D channel'], set('graphene'), 2, fxPlasma('rgba(150,120,255,0.7)', 'O₂ (mild)', false), 1.8),
+      ]; } };
+
+  D.semimetal_contact = { setup(S) { B.dopeRect(S, 0, 74, S.W, S.H, 0.9); B.layer(S, M.hfo2, 3); B.layer(S, M.mos2, 1); },
+    phases: () => [
+      pPattern((x) => (x >= 34 && x < 72) || (x >= 128 && x < 166), '① 电子束/光刻开出源漏接触窗口（剥离用倒梯形胶）', '① Litho opens the source/drain contact windows (undercut resist for lift-off)', 10, 2),
+      pDep(['② 低能电子束蒸发半金属铋 (~20 nm)：铋与 MoS₂ 之间几乎没有金属诱导带隙态 → 费米能级不被钉扎', '② Gentle e-beam evaporation of semimetal Bi (~20 nm): negligible metal-induced gap states → no Fermi-level pinning'], M.bi, 2, { dir: true }, (r, p, t) => { FX.ions(r, t, '#f48fb1', 40); FX.tag(r, 'Bi · e-beam', r.w - 10 * r.dpr, r.top0 + 22 * r.dpr, '#f48fb1', 'right'); }, 2.2),
+      pDep(['③ 金盖层 (Au) 保护铋并降低电阻', '③ Au cap protects the Bi and lowers resistance'], M.au, 3, { dir: true }, fxGas('#ffe082', 'Au'), 1.5),
+      pLiftoff(2),
+      pHold('接触电阻 ~123 Ω·µm、零肖特基势垒 (Shen 等，Nature 2021)；铋 271 °C 熔化 → 之后热预算须很低', 'Contact resistance ~123 Ω·µm with zero Schottky barrier (Shen et al., Nature 2021); Bi melts at 271 °C → very low thermal budget afterwards', 2.4,
+        (r) => { FX.tag(r, T(['源 (Bi/Au)', 'source (Bi/Au)']), r.gx(36), r.gy(r.S.top()) - 6 * r.dpr, '#f8bbd0'); FX.tag(r, T(['漏 (Bi/Au)', 'drain (Bi/Au)']), r.gx(130), r.gy(r.S.top()) - 6 * r.dpr, '#f8bbd0'); FX.tag(r, T(['单层 MoS₂ 沟道', 'monolayer MoS₂ channel']), r.gx(78), r.gy(r.S.top() + 5) + 14 * r.dpr, '#80deea'); }),
+    ] };
+
+  D.cnt_cmos = { setup(S) { B.dopeRect(S, 0, 74, S.W, S.H, 0.9); B.layer(S, M.hfo2, 3); },
+    phases: () => [
+      ph('① 晶圆浸入半导体型碳纳米管溶液 (纯度 >99.99%) 孵育：管随机沉积成网络，也夹带少量团聚管束', '① Incubate the wafer in a semiconducting-CNT solution (>99.99% purity): tubes deposit as a random network, plus some aggregated bundles', 3, {
+        n: 3, it: (S, k) => { for (let x = 0; x < S.W; x++) { const y = S.surfaceY(x); if (k === 0) { if (hash01(x, 5) < 0.82) S.set(x, y - 1, M.cnt); } else if (hash01((x / 4) | 0, 11) < 0.12 && hash01(x, k + 20) < 0.8) S.set(x, y - 1, M.cnt); } S.touch(); }, fx: fxLiquid('rgba(90,90,110,0.25)', ['CNT 溶液', 'CNT solution']) }),
+      ph('② RINSE：涂一层胶后超声剥离，团聚管束随胶被拉走，单根管留在表面 (缺陷密度降 ~250×)', '② RINSE: coat a polymer, then sonicate — aggregated bundles leave with it while single tubes stay (~250× fewer defects)', 2.5, {
+        init: (S, P) => { P.base = []; for (let x = 0; x < S.W; x++) { let low = -1; for (let y = 0; y < S.H; y++) if (S.mat[y * S.W + x] === M.cnt) low = y; P.base[x] = low >= 0 ? low : S.surfaceY(x); } },
+        n: 2, it: (S, k, P) => { if (k === 0) { B.layer(S, M.resist, 4); } else { for (let x = 0; x < S.W; x++) for (let y = 0; y < P.base[x]; y++) { const m = S.get(x, y); if (m === M.cnt || m === M.resist) S.set(x, y, 0); } S.touch(); } }, fx: fxLiquid('rgba(160,220,255,0.2)', ['超声剥离', 'sonicated release']) }),
+      pPattern((x) => !((x >= 40 && x < 90) || (x >= 110 && x < 160)), '③ 光刻定义有源区，O₂ 等离子刻掉区外的管', '③ Litho defines the active areas; O₂ plasma removes tubes elsewhere', 8, 1.6),
+      pAniso(['（刻蚀区外 CNT）', '(etch CNTs outside)'], set('cnt'), 1, {}, fxPlasma('rgba(150,120,255,0.8)', 'O₂', false), 1), pStrip(1.2),
+      pPattern((x) => (x >= 40 && x < 50) || (x >= 80 && x < 90) || (x >= 110 && x < 120) || (x >= 150 && x < 160), '④ 光刻接触窗口', '④ Litho: contact windows', 8, 1.4),
+      pDep(['⑤ 蒸发接触金属：p 型用 Pt/Pd、n 型用 Ti (示意为一种颜色)', '⑤ Evaporate contacts: Pt/Pd for p-type, Ti for n-type (one color here)'], M.au, 3, { dir: true }, fxGas('#ffe082', 'Pt / Ti'), 1.6),
+      pLiftoff(1.6),
+      ph('⑥ MIXED 掺杂：右侧器件用 ALD HfOₓ 包覆（固定电荷 → n 型），左侧保持 p 型 → 互补 CNFET', '⑥ MIXED doping: ALD HfOₓ encapsulation turns the right devices n-type (fixed charge); the left stay p-type → complementary CNFETs', 2.5, {
+        n: 2, it: (S, k) => { if (k === 0) { for (let x = 100; x < S.W; x++) { const y = S.surfaceY(x); S.set(x, y - 1, M.hfo2); S.set(x, y - 2, M.hfo2); } } for (let i = 0; i < S.mat.length; i++) if (S.mat[i] === M.cnt) S.dop[i] = (i % S.W) >= 100 ? 0.9 : -0.9; S.touch(); }, fx: fxGas('#80cbc4', 'ALD HfOₓ') }),
+      pHold('全程 ≤ ~325 °C，可在硅 CMOS 与铜互连之上单片三维集成；RV16X-NANO：14 702 个 CNFET 的 16 位 RISC-V 处理器 (Hills 等，Nature 2019)', 'Everything stays ≤ ~325 °C, so CNT tiers can be built monolithically above Si CMOS and Cu wiring; RV16X-NANO: a 16-bit RISC-V CPU with 14,702 CNFETs (Hills et al., Nature 2019)', 2.6),
+    ] };
+
+  D.remote_epitaxy = { setup(S) { substrate(S, M.gaas); },
+    phases: (pr, ctx) => {
+      if (ctx && ctx.chain) return [
+        pHold('（另一片 GaAs 籽晶晶圆上：单层石墨烯 → 远程外延 GaAs → Ni 应力层 → 剥离出单晶薄膜）', '(On a separate GaAs seed wafer: monolayer graphene → remote-epitaxial GaAs → Ni stressor → peel off a single-crystal membrane)', 2),
+        ph('把剥下的单晶 GaAs 薄膜转移键合到当前晶圆上（异质集成，籽晶晶圆可重复使用）', 'Transfer and bond the peeled single-crystal GaAs membrane onto this wafer (heterogeneous integration; the seed wafer is reused)', 2.5, {
+          abs: (S, base, p) => { S.copyFrom(base); if (p > 0.7) B.layer(S, M.gaas, 8); },
+          fx: (r, p) => { if (p > 0.7) return; const { ctx: c } = r, y = r.gy(r.S.top()) - (1 - p / 0.7) * 80 * r.dpr - 8 * r.cs; c.fillStyle = 'rgba(126,90,146,0.95)'; c.fillRect(r.gx(0), y, r.cs * r.W, 8 * r.cs); FX.tag(r, T(['GaAs 薄膜', 'GaAs membrane']), r.gx(4), y - 6 * r.dpr, '#ce93d8'); } }),
+      ];
+      return [
+        ph('① 在 GaAs 籽晶晶圆上转移单层石墨烯（必须是单层：过厚会屏蔽衬底势场）', '① Transfer monolayer graphene onto a GaAs seed wafer (must be one layer: thicker graphene screens the substrate potential)', 2, {
+          n: 1, it: (S) => B.layer(S, M.graphene, 1), fx: fxGas('#cfd8dc', ['转移', 'transfer']) }),
+        pDep(['② MOCVD 生长 GaAs：衬底的离子势场"穿透"石墨烯 → 薄膜沿衬底晶向单晶生长，但与衬底之间只有范德华结合', '② MOCVD GaAs: the substrate potential "reaches through" the graphene → the film grows single-crystal in registry, yet is only van der Waals-bonded'], M.gaas, 10, { dir: true }, fxHeatGas('#e1bee7', 'TMGa + AsH₃', ['~650 °C', '~650 °C']), 3),
+        pDep(['③ 沉积 Ni 应力层并贴热释放胶带', '③ Deposit a Ni stressor and apply thermal-release tape'], M.ni, 3, { dir: true }, fxGas('#d7ccc8', 'Ni'), 1.5),
+        ph('④ 沿石墨烯界面整片剥离：得到独立单晶薄膜，可转移到任意衬底', '④ Peel along the graphene interface: a free-standing single-crystal membrane, transferable to any substrate', 3, {
+          init: (S, P) => { P.g = firstY(S, 100, M.graphene); },
+          abs: (S, base, p, P) => { S.copyFrom(base); const d = Math.round(ease3(p) * 24); if (d <= 0 || P.g < 0) return; for (let y = 0; y < P.g; y++) for (let x = 0; x < S.W; x++) { const k = y * S.W + x; const m = base.mat[k]; if (!m) continue; S.mat[k] = 0; S.dop[k] = 0; if (y - d >= 0) S.mat[(y - d) * S.W + x] = m; } S.touch(); },
+          fx: (r, p) => FX.tag(r, T(['↑ 剥离', '↑ peel']), r.w - 12 * r.dpr, r.top0 + 22 * r.dpr, '#ce93d8', 'right') }),
+        pHold('籽晶晶圆（仍带石墨烯）可反复外延 → 昂贵的化合物半导体衬底被"复印"多次 (Kim 等，Nature 2017)', 'The seed wafer (graphene still on it) can be reused → the costly compound wafer is "copied" many times (Kim et al., Nature 2017)', 2),
+      ]; } };
+
+  D.epigraphene = { setup(S) { substrate(S, M.sic); },
+    phases: () => [
+      ph('（工艺链中：本工艺需要单晶 SiC 衬底，替换当前晶圆）', '(In a chain: this needs a single-crystal SiC substrate, replacing the wafer)', 1, {
+        abs: (S, base, p) => { S.copyFrom(base); if (S.has(M.sic) && !S.has(M.si)) return; if (p > 0.3) { B.fillRect(S, 0, 0, S.W, S.H, 0); for (let i = 0; i < S.dop.length; i++) { S.dop[i] = 0; S.flag[i] = 0; } substrate(S, M.sic); } } }),
+      ph('① SiC 在 Ar 气中加热到 ~1600 °C：表面 Si 升华，碳原子留下来重排', '① Heat SiC to ~1600 °C in argon: surface Si sublimes and the remaining carbon reorganizes', 3.5, {
+        n: 2, it: (S) => Ops.removeRow(S, S.top()), fx: (r, p, t) => { FX.heat(r, t, T(['~1600 °C · Ar', '~1600 °C · Ar']), 1); FX.gas(r, t, '#a5d6a7', 40); FX.tag(r, T(['Si ↑ 升华', 'Si ↑ sublimes']), r.w - 10 * r.dpr, r.top0 + 22 * r.dpr, '#a5d6a7', 'right'); } }),
+      ph('② 碳形成与 SiC 共价键合的"缓冲层"石墨烯 → 打开约 0.6 eV 带隙的半导体外延石墨烯 (SEG)', '② The carbon forms a "buffer-layer" graphene covalently bonded to SiC → semiconducting epigraphene (SEG) with a ~0.6 eV gap', 2.5, {
+        n: 1, it: (S) => { const y = S.top(); for (let x = 0; x < S.W; x++) if (S.get(x, y) === M.sic) S.set(x, y, M.graphene); S.touch(); }, fx: fxHeat(['~1600 °C · Ar', '~1600 °C · Ar'], 0.6) }),
+      pHold('室温迁移率 >5000 cm²/V·s，约为硅的 10 倍 (Zhao 等，Nature 2024)；面积、均匀性与器件工艺仍待攻克', 'Room-temperature mobility >5000 cm²/V·s, ~10× silicon (Zhao et al., Nature 2024); area, uniformity and device processing are still open', 2.4),
+    ] };
+
+  D.tfln_photonics = { setup(S) { B.layer(S, M.sio2, 8); },
+    phases: () => {
+      const ribs = (x) => (x >= 74 && x < 90) || (x >= 110 && x < 126);
+      return [
+        ph('① 键合薄膜铌酸锂 (LNOI)：体 LN 晶圆注 He⁺ → 与氧化硅键合 → 沿注入面劈裂 → CMP，得到 ~600 nm LN 层', '① Bond thin-film LiNbO₃ (LNOI): He⁺-implanted bulk LN → bond to oxide → split along the implant → CMP, leaving ~600 nm of LN', 2.5, {
+          abs: (S, base, p) => { S.copyFrom(base); if (p > 0.55) B.layer(S, M.linbo3, 6); },
+          fx: (r, p) => { if (p > 0.55) return; const { ctx: c } = r, y = r.gy(r.S.top()) - (1 - p / 0.55) * 70 * r.dpr - 6 * r.cs; c.fillStyle = 'rgba(255,196,120,0.95)'; c.fillRect(r.gx(0), y, r.cs * r.W, 6 * r.cs); } }),
+        pPattern(ribs, '② 电子束/DUV 光刻定义波导掩模', '② E-beam / DUV litho defines the waveguide mask', 6, 1.8),
+        ph('③ Ar⁺ 离子铣：铌酸锂难以化学刻蚀，只能物理溅射；掩模边缘被逐渐削薄 → 约 60–70° 斜侧壁的脊形波导（只刻一半深度）', '③ Ar⁺ ion milling: LiNbO₃ resists chemical etching, so it is sputtered physically; the mask edge erodes → ~60–70° sloped rib waveguides (half-depth etch)', 3.5, {
+          n: 3, it: (S) => { Ops.etchAniso(S, set('linbo3')); const rm = []; for (let y = 0; y < S.H; y++) for (let x = 0; x < S.W; x++) if (S.mat[y * S.W + x] === M.resist && (S.get(x - 1, y) === 0 || S.get(x + 1, y) === 0)) rm.push(x, y); for (let i = 0; i < rm.length; i += 2) S.set(rm[i], rm[i + 1], 0); S.touch(); },
+          fx: fxIons('#ffcc80', 'Ar⁺ milling') }),
+        ph('④ 去胶并湿法清除侧壁再沉积物 (SC-1)', '④ Strip the mask and remove sidewall redeposition (SC-1)', 1.6, { n: 12, it: (S) => Ops.etchIso(S, FRES), fx: fxLiquid('rgba(160,220,255,0.18)', 'SC-1') }),
+        pPattern((x) => (x >= 52 && x < 70) || (x >= 94 && x < 106) || (x >= 130 && x < 148), '⑤ 光刻电极窗口（电极紧贴波导两侧）', '⑤ Litho: electrode windows right beside the waveguides', 8, 1.6),
+        pDep(['⑥ 蒸发金电极', '⑥ Evaporate gold electrodes'], M.au, 3, { dir: true }, fxGas('#ffe082', 'Au'), 1.6),
+        pLiftoff(1.6),
+        pHold('电光系数大 (r₃₃ ≈ 31 pm/V)、光损耗低：CMOS 级驱动电压、>100 GHz 带宽的调制器 (Wang 等，Nature 2018)', 'Large electro-optic coefficient (r₃₃ ≈ 31 pm/V) and low loss: modulators driven at CMOS voltages with >100 GHz bandwidth (Wang et al., Nature 2018)', 2.4,
+          (r) => FX.tag(r, T(['脊形 LN 波导', 'LN rib waveguide']), r.gx(74), r.gy(r.S.top()) - 6 * r.dpr, '#ffcc80')),
+      ]; } };
+
   root.FabProc = { D, exposedTarget, TOOL };
 })(typeof window !== 'undefined' ? window : globalThis);

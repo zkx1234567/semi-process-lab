@@ -24,6 +24,7 @@ const padOpening = [...resist, mask('i_line_stepper', 'holes'), 'develop', 'rie'
 const rmg = [...cleanWafer, 'poly_gate', 'pecvd', 'cmp', 'hkmg_rmg'];
 const packaged = ['wafer_probe', 'backgrinding', 'blade_dicing', 'die_attach',
   'wire_bonding', 'molding', 'final_test'];
+const researchPreset = preset => preset.steps.some(step => catalog.byId[step.id].frontier);
 
 function validate(steps, lang = 'en') {
   return engine.validate(steps.map(step => typeof step === 'string' ? { id: step } : step), lang);
@@ -425,6 +426,167 @@ test('lift-off warns on conformal deposition and accepts directional Ti/Au evapo
   assert.deepEqual(result.states.at(-1).films.map(film => [film.material, film.patterned]), [['au', true], ['ti', true]]);
 });
 
+test('metalenses need a flat wafer and flag silicon for visible transmission', () => {
+  for (const id of ['metalens_ald', 'metalens_nil']) {
+    expectIssue([...cleanWafer, id], 'metalens_silicon_optics', 'info');
+    expectIssue([...cleanWafer, 'poly_gate', id], 'metalens_flat_wafer', 'error');
+    expectIssue([...cleanWafer, 'spin_coat', id], 'frontier_existing_resist', 'error');
+    expectIssue(['cz_growth', id], 'need_wafer', 'error');
+    const glass = absent([id], 'metalens_silicon_optics', 'metalens_flat_wafer', 'need_wafer');
+    assert.equal(glass.states[0].substrateMaterial, 'glass');
+    assert.equal(glass.states[0].films[0].material, 'tio2');
+    assert.equal(glass.states[0].resist, null);
+    absent([...cleanWafer, 'poly_gate', 'pecvd', 'cmp', id], 'metalens_flat_wafer');
+  }
+});
+
+test('NIL hybrid resin and printed polymer optics have thermal and ash limits', () => {
+  for (const base of [['metalens_nil'], [...cleanWafer, 'tpl_3d']]) {
+    expectIssue([...base, 'ald'], 'polymer_optics_thermal', 'warning');
+    expectIssue([...base, 'resist_strip'], 'polymer_optics_ash', 'warning');
+    absent([...base, 'megasonic_clean'], 'polymer_optics_thermal', 'polymer_optics_ash');
+    absent([...base, mat('sputtering', 'ti'), 'resist_strip'], 'polymer_optics_ash');
+    absent([...base, ...pattern, mat('ebeam_evaporation', 'ti'), 'resist_strip'], 'polymer_optics_ash');
+  }
+  absent(['metalens_ald', 'ald', 'resist_strip'], 'polymer_optics_thermal', 'polymer_optics_ash');
+  expectIssue([...cleanWafer, 'stealth_dicing', 'tpl_3d'], 'tpl_last', 'info');
+  absent([...cleanWafer, 'stealth_dicing', 'tpl_3d'], 'after_dicing');
+});
+
+test('DSA outputs a temporary PS mask and requires etching and then stripping', () => {
+  const dsa = [...cleanWafer, 'dry_oxidation', 'dsa'];
+  expectIssue(dsa, 'dsa_needs_etch', 'error');
+  expectIssue([...dsa, 'resist_strip'], 'dsa_needs_etch', 'error');
+  expectIssue([...dsa, 'rie'], 'dsa_needs_strip', 'error');
+  expectIssue([...dsa, 'rie', 'megasonic_clean', 'resist_strip'], 'dsa_needs_strip', 'error', dsa.length + 1);
+  expectIssue([...dsa, 'rta'], 'hot_with_resist', 'error');
+  expectIssue([...cleanWafer, 'spin_coat', 'dsa'], 'hot_with_resist', 'error');
+  expectIssue([...dsa, 'wet_etch', 'resist_strip'], 'wet_etch_fine_pattern', 'warning');
+  const valid = validate([...dsa, 'rie', 'resist_strip', 'rta']);
+  assert.deepEqual(valid.issues, []);
+  assert.equal(valid.states[dsa.length - 1].resist.exposed, 'dsa');
+  assert.equal(valid.states[dsa.length].films[0].patternTool, 'dsa');
+  assert.equal(valid.states.at(-1).resist, null);
+});
+
+test('area-selective ALD distinguishes mixed, dielectric and metal fields', () => {
+  const dielectric = [...cleanWafer, 'pecvd'];
+  const patternedCu = [...dielectric, 'damascene'];
+  const selective = absent([...patternedCu, 'area_selective'], 'as_ald_surface');
+  assert.deepEqual(selective.states.at(-1).films[0], { material: 'al2o3', patterned: true });
+  absent([...cleanWafer, ...oxideMask, ...copper, 'cmp', 'area_selective'], 'as_ald_surface');
+  expectIssue([...dielectric, 'area_selective'], 'as_ald_surface', 'warning');
+  assert.equal(validate([...dielectric, 'area_selective']).states.at(-1).films[0].patterned, false);
+  for (const base of [[...dielectric, ...copper], [...patternedCu, 'pecvd'], [...patternedCu, 'spin_coat']]) {
+    expectIssue([...base, 'area_selective'], 'as_ald_surface', 'warning');
+  }
+  assert.equal(validate([...dielectric, ...copper, 'area_selective']).states.at(-1).films[0].material, 'cu');
+});
+
+test('CFET completes a front-end metal gate before contacts and wiring', () => {
+  const cfet = [...cleanWafer, 'sti', 'cfet'];
+  expectIssue(['cfet'], 'need_wafer', 'error');
+  expectIssue([...cleanWafer, 'poly_gate', 'cfet'], 'cfet_existing_gate', 'error');
+  expectIssue([...cleanWafer, al, 'cfet'], 'cfet_before_metal', 'error');
+  expectIssue([...rmg, 'cfet'], 'cfet_before_metal', 'error');
+  for (const isolation of ['sti', 'locos']) expectIssue([...cfet, isolation], 'isolation_after_gate', 'error');
+  expectIssue([...cfet, ...padOpening], 'missing_ild_after_rmg', 'error');
+  const contacts = validate([...cfet, 'pecvd', ...padOpening]);
+  assert.deepEqual(contacts.issues, []);
+  const state = contacts.states.at(-1);
+  assert.ok(state.gate && state.metalGate && state.contacts);
+});
+
+test('MoS₂ and CNT tiers need a dielectric, with low-temperature options above Cu', () => {
+  const bare = [...cleanWafer, 'pecvd', 'damascene'];
+  const capped = [...bare, 'pecvd', 'cmp'];
+  for (const [id, code] of [['tmd_growth', 'tmd_dielectric'], ['cnt_cmos', 'cnt_dielectric']]) {
+    expectIssue([...cleanWafer, id], code, 'warning');
+    expectIssue([...bare, id], code, 'warning');
+    absent([...cleanWafer, 'dry_oxidation', id], code, 'tmd_copper_route');
+    absent([...capped, id], code, 'cu_thermal_budget');
+    expectIssue([...capped, 'spin_coat', id], 'hot_with_resist', 'error');
+  }
+  expectIssue([...capped, 'tmd_growth'], 'tmd_copper_route', 'info');
+  expectIssue([...capped, 'mocvd'], 'cu_thermal_budget', 'error');
+});
+
+test('bismuth requires an exposed MoS₂ channel and limits later steps to 250 °C', () => {
+  const channel = [...cleanWafer, 'dry_oxidation', 'tmd_growth'];
+  expectIssue([...cleanWafer, 'semimetal_contact'], 'bi_needs_tmd', 'error');
+  expectIssue([...channel, 'ald', 'semimetal_contact'], 'bi_needs_tmd', 'error');
+  const bi = [...channel, 'semimetal_contact'];
+  const cool = absent([...bi, 'ald'], 'bi_needs_tmd', 'bi_thermal_budget');
+  assert.deepEqual(cool.states[bi.length - 1].films.slice(0, 3).map(film => film.material), ['au', 'bi', 'mos2']);
+  expectIssue([...bi, 'pecvd'], 'bi_thermal_budget', 'error');
+  expectIssue([...bi, 'rta'], 'bi_thermal_budget', 'error');
+  absent([...bi, 'cz_growth', 'wafer_prep', 'pecvd'], 'bi_thermal_budget');
+});
+
+test('remote epitaxy transfers a membrane onto a flat host and heats only the donor', () => {
+  expectIssue(['remote_epitaxy'], 'need_wafer', 'error');
+  expectIssue([...cleanWafer, 'poly_gate', 'remote_epitaxy'], 'remote_epi_flat_host', 'error');
+  expectIssue([...cleanWafer, 'drie_bosch', 'pecvd', 'cmp', 'remote_epitaxy'], 'remote_epi_flat_host', 'error');
+  const host = validate([...cleanWafer, al, 'pecvd', 'cmp', 'remote_epitaxy']);
+  assert.deepEqual(host.issues, []);
+  assert.equal(host.states.at(-1).films[0].material, 'gaas');
+});
+
+test('epigraphene brings its own SiC substrate and runs only at chain start', () => {
+  const good = validate(['epigraphene', 'ald']);
+  assert.deepEqual(good.issues, []);
+  assert.equal(good.states[0].substrateMaterial, 'sic');
+  assert.equal(good.states[0].films[0].material, 'graphene');
+  expectIssue([...cleanWafer, 'epigraphene'], 'epigraphene_sic_start', 'error');
+  expectIssue([...cleanWafer, 'pecvd', 'epigraphene'], 'epigraphene_sic_start', 'error');
+  expectIssue(['epigraphene', 'epigraphene'], 'epigraphene_sic_start', 'error', 1);
+});
+
+test('thin-film lithium niobate bonds to planar silica and has a later heat limit', () => {
+  expectIssue([...cleanWafer, 'tfln_photonics'], 'tfln_oxide', 'warning');
+  expectIssue([...cleanWafer, 'poly_gate', 'pecvd', 'tfln_photonics'], 'tfln_oxide', 'warning');
+  const tfln = [...cleanWafer, 'dry_oxidation', 'tfln_photonics'];
+  const cooled = absent([...tfln, 'ald'], 'tfln_oxide', 'tfln_thermal_budget');
+  assert.ok(cooled.states.at(-1).films.some(film => film.material === 'linbo3'));
+  expectIssue([...tfln, 'rta'], 'tfln_thermal_budget', 'warning');
+});
+
+test('STM hydrogen depassivation needs clean bare Si and preserves dopants at low heat', () => {
+  expectIssue([...wafer, 'stm_hdl'], 'stm_surface_clean', 'warning');
+  expectIssue([...cleanWafer, 'dry_oxidation', 'stm_hdl'], 'stm_bare_silicon', 'error');
+  expectIssue([...cleanWafer, al, 'stm_hdl'], 'stm_metal', 'error');
+  expectIssue([...rmg, 'stm_hdl'], 'stm_metal', 'error');
+  expectIssue(['epigraphene', 'stm_hdl'], 'stm_bare_silicon', 'error');
+  for (const prep of [[...wafer, 'hf_dip'], cleanWafer]) {
+    const stm = [...prep, 'stm_hdl'];
+    const valid = validate([...stm, 'pecvd']);
+    assert.deepEqual(valid.issues, []);
+    assert.equal(valid.states[stm.length - 1].atomicDopants, true);
+    expectIssue([...stm, 'rta'], 'stm_dopant_diffusion', 'warning');
+  }
+});
+
+test('research presets validate in both languages and preserve their intended stacks', () => {
+  const research = engine.PRESETS.filter(researchPreset);
+  assert.equal(research.length, 3);
+  for (const preset of research) {
+    assert.match(preset.name.zh, /（研究）$/);
+    assert.match(preset.name.en, /\(Research\)$/);
+    for (const lang of ['zh', 'en']) {
+      const result = engine.validate(preset.steps, lang);
+      assert.equal(result.ok, true, preset.id);
+      assert.deepEqual(result.issues.filter(issue => issue.severity !== 'info'), [], preset.id);
+      assert.equal(result.states.length, preset.steps.length);
+    }
+  }
+  const final = id => validate(research.find(preset => preset.id === id).steps).states.at(-1);
+  assert.ok(final('research-mos2-bi').films.some(film => film.material === 'bi'));
+  assert.equal(final('research-visible-metalens').substrateMaterial, 'glass');
+  const stacked = final('research-cnt-beol');
+  assert.ok(stacked.metalGate && stacked.contacts && stacked.frontInterconnect);
+  assert.ok(stacked.metals.includes('cu') && stacked.films.some(film => film.material === 'cnt'));
+});
+
 test('all eight normal presets have no errors and only documented warnings in both languages', () => {
   const ash = 'o2_ash_on_lowk_or_cu';
   const allowed = {
@@ -435,7 +597,7 @@ test('all eight normal presets have no errors and only documented warnings in bo
     'gaa-2nm': [ash],
     mems: ['missing_passivation']
   };
-  const normal = engine.PRESETS.filter(preset => !preset.broken);
+  const normal = engine.PRESETS.filter(preset => !preset.broken && !researchPreset(preset));
   assert.equal(normal.length, 8);
   for (const preset of normal) {
     for (const lang of ['zh', 'en']) {

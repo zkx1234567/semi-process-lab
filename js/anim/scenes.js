@@ -460,5 +460,101 @@
     },
   };
 
+  /* ═════════════ Research frontier scenes ═════════════ */
+  SC.stm_hdl = {
+    dur: 14,
+    caps: [[0, '超高真空中的 Si(100) 表面：先经 ~1100 °C 瞬间高温闪退火清洁，再用原子氢把每个硅悬挂键钝化成 Si–H（白点 = H 原子）', 'Si(100) in ultra-high vacuum: flash-cleaned at ~1100 °C, then every dangling bond is capped with atomic hydrogen (white dots = H)'],
+      [0.1, 'STM 针尖在 ~4–7 V 偏压下逐个"拔掉"氢原子：只有图形处露出活性悬挂键（亮点）——原子级分辨率的光刻', 'An STM tip at ~4–7 V bias removes hydrogen atoms one by one: only the pattern exposes reactive dangling bonds (bright) — lithography with atomic resolution'],
+      [0.47, '通入 PH₃：磷烷分子只吸附在去氢的位置上', 'Dose PH₃: phosphine adsorbs only on the depassivated sites'],
+      [0.62, '~350 °C 并入退火：P 原子替换进入硅晶格成为施主，H 释放', '~350 °C incorporation anneal: P atoms substitute into the Si lattice as donors; H is released'],
+      [0.76, '~250 °C 低温分子束外延覆盖硅层：施主位置被"冻结"，形成源、漏、栅与单个施主（单原子晶体管，Fuechsle 等，Nat. Nanotechnol. 2012）', '~250 °C low-temperature Si overgrowth freezes the donors in place: source, drain, gates and a single donor (single-atom transistor; Fuechsle et al., Nat. Nanotechnol. 2012)'],
+      [0.9, '用同样方法排列 10 个量子点模拟拓扑 SSH 模型 (Kiczynski 等，Nature 2022)；速度极慢、需超高真空与低温 → 尚无量产路径', 'The same method arranged 10 quantum dots to simulate the topological SSH model (Kiczynski et al., Nature 2022); very slow, UHV- and cryo-bound → no volume path yet']],
+    draw(g, t) {
+      const { w, h, dpr } = g; g.bg();
+      const NC = 26, NR = 11, x0 = w * 0.08, x1 = w * 0.92, y0 = h * 0.34, y1 = h * 0.86;
+      const dx = (x1 - x0) / (NC - 1), dy = (y1 - y0) / (NR - 1), rr = Math.min(dx, dy);
+      const pat = (i, j) => ((i >= 1 && i <= 8 && j >= 4 && j <= 6) || (i >= 17 && i <= 24 && j >= 4 && j <= 6) || (i === 12 && j === 5) || (i >= 10 && i <= 14 && (j === 1 || j === 9)));
+      const sites = []; for (let j = 0; j < NR; j++) for (let i = 0; i < NC; i++) if (pat(i, j)) sites.push([i, j]);
+      const wr = seg(t, 0.1, 0.46), nDone = Math.floor(wr * sites.length);
+      const done = new Set(sites.slice(0, nDone).map(([i, j]) => i + ',' + j));
+      const ph3 = seg(t, 0.47, 0.6), inc = seg(t, 0.62, 0.74), cap = seg(t, 0.76, 0.9);
+      // Si dimer rows
+      for (let j = 0; j < NR; j++) g.rr(x0 - rr * 0.45, y0 + j * dy - rr * 0.28, x1 - x0 + rr * 0.9, rr * 0.56, rr * 0.28, 'rgba(110,125,150,0.45)');
+      for (let j = 0; j < NR; j++) for (let i = 0; i < NC; i++) {
+        const x = x0 + i * dx, y = y0 + j * dy, key = i + ',' + j, open = done.has(key);
+        g.circ(x, y, rr * 0.28, '#7d8ba0');
+        if (!open) g.circ(x, y - rr * 0.08, rr * 0.16, '#eef3ff');
+        else {
+          if (ph3 <= 0) { g.glow(x, y, rr * 0.6, 'rgba(120,255,200,0.55)'); g.circ(x, y, rr * 0.12, '#b9f6ca'); }
+          const seen = hsh(i * 31 + j * 7) < ph3 * 1.1;
+          if (ph3 > 0 && seen) {
+            if (inc < 1) { g.circ(x, y - rr * 0.1 * (1 - inc), rr * 0.2, '#ff9800'); for (let k = 0; k < 3; k++) if (inc < 0.6) g.circ(x + Math.cos(k * 2.1) * rr * 0.28, y - rr * 0.1 + Math.sin(k * 2.1) * rr * 0.28 - inc * rr, rr * 0.08, '#fff'); }
+            else { g.glow(x, y, rr * 0.55, 'rgba(255,152,0,0.45)'); g.circ(x, y, rr * 0.2, '#ff9800', '#ffe0b2'); }
+          } else if (ph3 > 0) { g.glow(x, y, rr * 0.5, 'rgba(120,255,200,0.4)'); }
+        }
+      }
+      // floating PH3 molecules
+      if (ph3 > 0 && ph3 < 1) for (let k = 0; k < 14; k++) { const x = x0 + hsh(k) * (x1 - x0), y = h * 0.12 + ((hsh(k + 50) + t * 4) % 1) * (y0 - h * 0.14); g.circ(x, y, rr * 0.16, '#ff9800'); for (let q = 0; q < 3; q++) g.circ(x + Math.cos(q * 2.1 + t * 9) * rr * 0.24, y + Math.sin(q * 2.1 + t * 9) * rr * 0.24, rr * 0.07, '#fff'); }
+      if (inc > 0 && inc < 1) g.glow(w / 2, (y0 + y1) / 2, w * 0.6, 'rgba(255,140,60,0.16)');
+      // encapsulation overlay
+      if (cap > 0) { g.ctx.globalAlpha = 0.6 * cap; g.rect(x0 - rr, y0 - rr, x1 - x0 + 2 * rr, (y1 - y0 + 2 * rr) * ease(cap), '#5c6b80'); g.ctx.globalAlpha = 1; }
+      // STM tip
+      if (t >= 0.04 && t < 0.47) {
+        const cur = sites[Math.min(sites.length - 1, nDone)] || sites[0];
+        const tx = x0 + cur[0] * dx, ty = y0 + cur[1] * dy;
+        g.poly([[tx, ty - rr * 0.6], [tx - rr * 1.2, ty - h * 0.22], [tx + rr * 1.2, ty - h * 0.22]], g.lin(tx - rr, 0, tx + rr, 0, [[0, '#9e9e9e'], [0.5, '#eeeeee'], [1, '#757575']]));
+        g.line(tx, ty - rr * 0.6, tx, ty - rr * 0.25, 'rgba(255,235,59,0.9)', 2);
+        g.tag(tr('STM 针尖 · 4–7 V', 'STM tip · 4–7 V'), tx + rr * 1.4, ty - h * 0.18, '#fff59d');
+      }
+      // labels
+      if (t > 0.76) {
+        g.tag(tr('源', 'source'), x0 + 3 * dx, y0 + 7.6 * dy, '#ffcc80'); g.tag(tr('漏', 'drain'), x0 + 19 * dx, y0 + 7.6 * dy, '#ffcc80');
+        g.tag(tr('单个 P 施主', 'single P donor'), x0 + 12 * dx + rr, y0 + 5 * dy - rr * 1.2, '#ffcc80'); g.tag(tr('栅', 'gate'), x0 + 15 * dx, y0 + dy, '#ffcc80');
+      }
+      g.tag(tr('UHV · ~10⁻¹¹ mbar', 'UHV · ~10⁻¹¹ mbar'), w - 12 * dpr, 24 * dpr, '#cfd8dc', 'right');
+      g.tag(tr('俯视：Si(100)-2×1:H', 'top view: Si(100)-2×1:H'), 12 * dpr, 24 * dpr, '#b3e5fc');
+    },
+  };
+
+  SC.tpl_3d = {
+    dur: 13,
+    caps: [[0, '一滴光敏树脂置于玻璃基片上；树脂对激光波长本身透明', 'A drop of photoresin sits on a glass substrate; the resin is transparent at the laser wavelength'],
+      [0.08, '飞秒激光 (~780 nm) 经高数值孔径物镜聚焦：只有焦点处光强足以发生双光子吸收 → 体素 (~100 nm) 内聚合', 'A femtosecond laser (~780 nm) focused by a high-NA objective: only at the focus is the intensity high enough for two-photon absorption → polymerization in a ~100 nm voxel'],
+      [0.18, '焦点在三维空间逐点扫描，逐层"写"出木堆光子晶体——任意三维形状、无需掩模，但逐点写入很慢', 'The focus scans point by point in 3D, writing a woodpile photonic crystal layer by layer — any 3D shape without masks, but serial writing is slow'],
+      [0.6, '提速：双色两步吸收 + 光片——红光光片照亮一整层、蓝光投影图形，一次写出整个平面 (~7×10⁶ 体素/秒，Hahn 等，Nature Photonics 2022)', 'Speed-up: two-color two-step absorption + light sheet — a red sheet lights a whole plane while a blue projected pattern writes it at once (~7×10⁶ voxels/s; Hahn et al., Nature Photonics 2022)'],
+      [0.86, '显影洗掉未聚合树脂 → 三维微光学/超材料结构；量产瓶颈：速度、面积与材料', 'Develop away the unexposed resin → 3D micro-optics / metamaterials; bottlenecks for volume use: speed, area and materials']],
+    draw(g, t) {
+      const { w, h, dpr } = g; g.bg();
+      const sy = h * 0.74, cx = w * 0.5, devel = seg(t, 0.86, 0.96);
+      g.rect(w * 0.1, sy, w * 0.8, h * 0.06, 'rgba(160,200,215,0.55)', '#b2dfdb');
+      g.tag(tr('玻璃基片', 'glass substrate'), w * 0.12, sy + h * 0.045, '#b2dfdb');
+      // resin drop
+      if (devel < 1) { g.ctx.globalAlpha = 0.35 * (1 - devel); g.ell(cx, sy, w * 0.34, h * 0.42, '#ffe082'); g.ctx.globalAlpha = 1; }
+      // woodpile: 4 layers, 5 logs each; layers alternate along x (bars) and along view (dots)
+      const L = 4, N = 6, bw = w * 0.36, lh = h * 0.05, wx = cx - bw / 2;
+      const wp = seg(t, 0.18, 0.58) * L * N; let fx = null, fy = null;
+      for (let l = 0; l < L; l++) for (let k = 0; k < N; k++) {
+        const idx = l * N + k, fr = clamp(wp - idx); if (fr <= 0) continue;
+        const y = sy - (l + 0.5) * lh;
+        if (l % 2 === 0) { const x = wx + k * bw / (N - 1); g.circ(x, y, lh * 0.32 * fr, '#80cbc4'); if (fr < 1) { fx = x; fy = y; } }
+        else { const y2 = y; g.rr(wx - lh * 0.3, y2 - lh * 0.25, (bw + lh * 0.6) * (k === N - 1 ? 1 : 1) * (idx + 1 > wp ? fr : 1) , lh * 0.5, lh * 0.25, k === 0 || idx + 1 <= wp ? '#4db6ac' : '#4db6ac'); if (fr < 1) { fx = wx + bw * fr; fy = y2; } }
+      }
+      // light-sheet dome (microlens) on the right half
+      const ls = seg(t, 0.6, 0.84), dx0 = cx + w * 0.2, R = w * 0.09, nS = 10;
+      for (let s = 0; s < nS; s++) { const f = clamp(ls * nS - s); if (f <= 0) continue; const yy = sy - (s + 0.5) * (R / nS), half = Math.sqrt(Math.max(0, R * R - ((s + 0.5) * R / nS) ** 2)); g.rect(dx0 - half, yy - R / nS / 2, 2 * half * f, R / nS, '#4dd0e1'); }
+      if (ls > 0 && ls < 1) { const s = Math.floor(ls * nS), yy = sy - (s + 0.5) * (R / nS); g.rect(w * 0.1, yy - 2 * dpr, w * 0.8, 4 * dpr, 'rgba(255,90,90,0.7)'); g.glow(dx0, yy, R * 1.2, 'rgba(90,140,255,0.4)'); g.tag(tr('红光光片 + 蓝光图形', 'red light sheet + blue pattern'), w * 0.62, yy - 12 * dpr, '#90caf9'); }
+      // focused fs laser cone (from below, through the substrate)
+      if (fx != null && t < 0.6) {
+        g.poly([[fx, fy], [fx - w * 0.07, h * 0.98], [fx + w * 0.07, h * 0.98]], 'rgba(255,82,82,0.28)');
+        g.glow(fx, fy, 14 * dpr, 'rgba(255,240,200,0.95)');
+        g.tag(tr('飞秒激光焦点 (双光子)', 'fs-laser focus (two-photon)'), fx + 16 * dpr, fy - 10 * dpr, '#ff8a80');
+      }
+      g.rr(cx - w * 0.08, h * 0.88, w * 0.16, h * 0.1, 6 * dpr, '#37474f', '#90a4ae');
+      g.tag(tr('物镜 NA 1.4', 'objective NA 1.4'), cx + w * 0.09, h * 0.95, '#cfd8dc');
+      g.tag(tr('木堆光子晶体', 'woodpile photonic crystal'), wx, sy - L * lh - 10 * dpr, '#80cbc4');
+      if (ls > 0.3) g.tag(tr('微透镜', 'microlens'), dx0 - R, sy - R - 10 * dpr, '#80deea');
+    },
+  };
+
   root.FabScenes = { SC, G };
 })(typeof window !== 'undefined' ? window : globalThis);

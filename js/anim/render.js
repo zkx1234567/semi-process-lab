@@ -12,6 +12,8 @@
     au: [238, 196, 72], sige: [138, 124, 182], gaas: [126, 90, 146], gan: [78, 130, 156],
     resist: [178, 70, 124], silicide: [70, 56, 96], ge: [120, 128, 120], polymer: [60, 120, 80],
     dirt: [120, 96, 60], sog: [186, 222, 214], carrier: [80, 86, 100], in: [190, 190, 200], algaas: [176, 132, 196], ingan: [120, 200, 120],
+    tio2: [236, 240, 250], glass: [118, 160, 170], mos2: [74, 214, 196], graphene: [30, 30, 34], bi: [222, 120, 222],
+    cnt: [70, 70, 78], linbo3: [255, 196, 120], sic: [70, 120, 96], ps: [120, 170, 255], pmma: [255, 150, 110], nilresin: [196, 222, 160], sam: [255, 235, 59],
   };
   const EXPOSED = [240, 168, 204];
   const NTYPE = [60, 110, 235], PTYPE = [235, 80, 60];
@@ -26,6 +28,9 @@
     resist: ['光刻胶', 'Photoresist'], silicide: ['金属硅化物', 'Silicide'], ge: ['锗', 'Ge'],
     polymer: ['钝化聚合物', 'Passivation polymer'], dirt: ['颗粒/有机沾污', 'Particles / organics'],
     sog: ['旋涂玻璃', 'Spin-on glass'], carrier: ['载片', 'Carrier wafer'], in: ['铟', 'Indium'], algaas: ['铝镓砷', 'AlGaAs'], ingan: ['铟镓氮量子阱', 'InGaN QW'],
+    tio2: ['二氧化钛', 'TiO₂'], glass: ['熔石英/玻璃衬底', 'Fused silica / glass'], mos2: ['单层 MoS₂', 'Monolayer MoS₂'], graphene: ['石墨烯', 'Graphene'],
+    bi: ['铋 (半金属)', 'Bismuth (semimetal)'], cnt: ['碳纳米管', 'Carbon nanotubes'], linbo3: ['铌酸锂', 'LiNbO₃'], sic: ['碳化硅', 'SiC'],
+    ps: ['PS 嵌段', 'PS block'], pmma: ['PMMA 嵌段', 'PMMA block'], nilresin: ['UV 压印树脂', 'UV imprint resin'], sam: ['自组装分子抑制层', 'SAM inhibitor'],
   };
   const tr = (zh, en) => (LANG === 'en' ? en : zh);
 

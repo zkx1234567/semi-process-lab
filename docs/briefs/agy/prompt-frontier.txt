@@ -1,0 +1,52 @@
+You are the technical writer of "FabPath / 芯路", a bilingual teaching web app about semiconductor manufacturing processes from 1947 to today (audience: undergraduate students and engineers new to fabs). We are adding a new category of RESEARCH-FRONTIER processes that are NOT yet in volume production (metasurface lenses, 2D semiconductors, CFET, carbon nanotubes, atomic-precision lithography ...). Write accurate, textbook-quality, concrete content grounded in the given Science/Nature-family references (real temperatures, materials, dimensions, figures of merit as reported). Where a number comes from one paper, attribute it (e.g. "Moon et al., Nature 2025 reported ..."). Do not invent results, authors or citations; if you are unsure of a number, describe it qualitatively. You may use web search to verify facts. Each entry must make clear (in "history" or "cons") why it is not yet in volume production and what the main obstacles are. Chinese must be natural professional Simplified Chinese with English abbreviations in parentheses where customary; English natural technical English (US spelling). Same facts in both languages, each reading natively.
+
+Write entries for these processes:
+- id: metalens_ald | 超透镜：ALD 反向填充 TiO₂ 纳米柱 / Metalens: ALD-Filled TiO₂ Nanopillars | 2016 | maturity: Lab / low volume
+  references (use these; do not invent others):
+   * M. Khorasaninejad, W. T. Chen, R. C. Devlin, J. Oh, A. Y. Zhu, F. Capasso, "Metalenses at visible wavelengths: Diffraction-limited focusing and subwavelength resolution imaging", Science 352, 1190–1194 (2016), doi:10.1126/science.aaf6644
+- id: metalens_nil | 晶圆级纳米压印超透镜 / Wafer-Scale Nanoimprinted Metalens | 2023 | maturity: Pilot production
+  references (use these; do not invent others):
+   * J. Kim, J. Seong, W. Kim, et al., J. Rho, "Scalable manufacturing of high-index atomic layer–polymer hybrid metasurfaces for metaphotonics in the visible", Nature Materials 22, 474–481 (2023), doi:10.1038/s41563-023-01485-5
+- id: dsa | 嵌段共聚物定向自组装 (DSA) / Directed Self-Assembly of Block Copolymers | 2012 | maturity: R&D / pilot-line evaluation
+  references (use these; do not invent others):
+   * C. M. Bates, T. Seshimo, M. J. Maher, et al., C. G. Willson, "Polarity-switching top coats enable orientation of sub-10-nm block copolymer domains", Science 338, 775–779 (2012), doi:10.1126/science.1226046
+- id: area_selective | 区域选择性原子层沉积 (AS-ALD) / Area-Selective ALD | 2019 | maturity: R&D / early adoption
+  references (use these; do not invent others):
+   * A. J. M. Mackus, M. J. M. Merkx, W. M. M. Kessels, "From the bottom-up: toward area-selective atomic layer deposition with high selectivity", Chemistry of Materials 31, 2–12 (2019), doi:10.1021/acs.chemmater.8b03454
+- id: cfet | 互补场效应晶体管堆叠 (CFET) / Complementary FET (Stacked n/p) | 2022 | maturity: R&D (beyond ~A5 node)
+  references (use these; do not invent others):
+   * L. Tong, J. Wan, et al., W. Bao, P. Zhou, "Heterogeneous complementary field-effect transistors based on silicon and molybdenum disulfide", Nature Electronics (2022), doi:10.1038/s41928-022-00881-0
+- id: tmd_growth | 晶圆级单晶二维 MoS₂ 生长 / Wafer-Scale Single-Crystal 2D MoS₂ Growth | 2025 | maturity: Research
+  references (use these; do not invent others):
+   * D. Moon, W. Lee, C. Lim, et al., G.-H. Lee, "Hypotaxy of wafer-scale single-crystal transition metal dichalcogenides", Nature 638, 957–964 (2025), doi:10.1038/s41586-024-08492-9
+   * M. Ao, X. Zhou, et al., P. Zhou, W. Bao, "A RISC-V 32-bit microprocessor based on two-dimensional semiconductors", Nature 640, 654–661 (2025), doi:10.1038/s41586-025-08759-9
+- id: semimetal_contact | 半金属铋接触二维沟道 / Semimetal (Bi) Contacts to 2D Channels | 2021 | maturity: Research
+  references (use these; do not invent others):
+   * P.-C. Shen, C. Su, Y. Lin, et al., J. Kong, "Ultralow contact resistance between semimetal and monolayer semiconductors", Nature 593, 211–217 (2021), doi:10.1038/s41586-021-03472-9
+- id: cnt_cmos | 碳纳米管 CMOS / Carbon-Nanotube CMOS | 2019 | maturity: Research / foundry trials
+  references (use these; do not invent others):
+   * G. Hills, C. Lau, A. Wright, et al., M. M. Shulaker, "Modern microprocessor built from complementary carbon nanotube transistors", Nature 572, 595–602 (2019), doi:10.1038/s41586-019-1493-8
+- id: remote_epitaxy | 石墨烯远程外延与层转移 / Remote Epitaxy & Layer Transfer | 2017 | maturity: Research
+  references (use these; do not invent others):
+   * Y. Kim, S. S. Cruz, K. Lee, et al., J. Kim, "Remote epitaxy through graphene enables two-dimensional material-based layer transfer", Nature 544, 340–343 (2017), doi:10.1038/nature22053
+- id: epigraphene | SiC 上半导体外延石墨烯 / Semiconducting Epigraphene on SiC | 2024 | maturity: Research
+  references (use these; do not invent others):
+   * J. Zhao, P. Ji, Y. Li, et al., W. A. de Heer, L. Ma, "Ultrahigh-mobility semiconducting epitaxial graphene on silicon carbide", Nature 625, 60–65 (2024), doi:10.1038/s41586-023-06811-0
+- id: tfln_photonics | 薄膜铌酸锂光子芯片 / Thin-Film Lithium Niobate Photonics | 2018 | maturity: Low volume / scaling up
+  references (use these; do not invent others):
+   * C. Wang, M. Zhang, X. Chen, et al., M. Lončar, "Integrated lithium niobate electro-optic modulators operating at CMOS-compatible voltages", Nature 562, 101–104 (2018), doi:10.1038/s41586-018-0551-y
+- id: stm_hdl | STM 氢脱附原子级光刻 / STM Hydrogen-Depassivation Lithography | 2012 | maturity: Research (quantum devices)
+  references (use these; do not invent others):
+   * M. Fuechsle, J. A. Miwa, S. Mahapatra, et al., M. Y. Simmons, "A single-atom transistor", Nature Nanotechnology 7, 242–246 (2012), doi:10.1038/nnano.2012.21
+   * M. Kiczynski, S. K. Gorman, H. Geng, et al., M. Y. Simmons, "Engineering topological states in atom-based semiconductor quantum dots", Nature 606, 694–699 (2022), doi:10.1038/s41586-022-04706-0
+- id: tpl_3d | 双光子 / 双色光片 3D 纳米打印 / Two-Photon / Light-Sheet 3D Nanoprinting | 2022 | maturity: Low volume (micro-optics, metamaterials)
+  references (use these; do not invent others):
+   * V. Hahn, P. Rietz, F. Hermann, et al., M. Wegener, "Light-sheet 3D microprinting via two-colour two-step absorption", Nature Photonics 16, 784–791 (2022), doi:10.1038/s41566-022-01081-0
+
+And a 2-3 sentence introduction for the category:
+- frontier: 前沿研究工艺（未量产） / Research Frontier (not in volume production) — explain these come from recent Science/Nature-family papers, are not yet mass-produced, and why they matter.
+
+OUTPUT: ONLY one JSON object, no markdown fences, no commentary, exactly this shape:
+{"proc":{"<id>":{"zh":{ENTRY},"en":{ENTRY}}, ...}, "cat":{"frontier":{"zh":"...","en":"..."}}}
+where ENTRY = {"summary": one sentence, "principle": 3-5 sentences on the physics/chemistry, "steps": [3-6 short strings, the key sub-steps in order], "pros": [3-5 short strings], "cons": [3-5 short strings], "history": 2-3 sentences (who, when, which paper, why it matters, what blocks mass production), "applications": 1-2 sentences, "params": typical process parameters in one line, "tip": one learning tip or common misconception, especially about what must come before/after this step in a process flow}.
+Every id listed must be present. Use straight double quotes for JSON, escape inner quotes. Use Unicode subscripts/°C/µm as needed. Do NOT run commands or edit files; reply with the JSON only.

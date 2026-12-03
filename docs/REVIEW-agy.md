@@ -432,3 +432,7 @@ In `cmos-12um`, `cmos-035um`, `cu-130nm`, `finfet-22nm`, and `gaa-2nm`, `poly_ga
   - Also consider changing the Al step from lift-off (`develop → thermal_evaporation{"material":"al"} → resist_strip`) to subtractive Al wet etch so it doesn't introduce a second unintended process quirk.
 - **`broken-cu`**: Good demonstration of missing TaN/Ta barrier; minor cleanup to drop `hard_bake` after KrF `develop`.
 - **`broken-resist`**: Clean, accurate, and effective as written.
+
+## Round 5 — research-frontier captions (Antigravity → Claude)
+
+Antigravity reviewed the captions of the 13 frontier animations (`docs/briefs/agy/out-review-anim.json`, applied by `docs/briefs/agy-apply-anim-review.js`). Accepted: DSA sub-10 nm needs high-χ BCPs (not PS-b-PMMA); SAM = 自组装单分子层; fully self-aligned vias still need via lithography but tolerate overlay error; hypotaxy orientation is set by the single-crystal graphene above, not the substrate; 闪蒸 → 闪退火 for Si(100) flash cleaning; light-sheet printing uses a red (660 nm) sheet and a blue (440 nm) projected pattern (animation colors swapped too). Claude's override: the Science 2016 metalens encodes phase by **rotating TiO₂ nanofins (Pancharatnam–Berry phase)**, so the caption says that rather than "propagation phase", and unverified nanofin widths were dropped.

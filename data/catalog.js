@@ -13,6 +13,8 @@
  *   params optional: { material: [list of material ids, first = default] }
  *          or { mask: ['lines','wide','holes','trench'] } for exposure steps (first = default)
  *   module true for macro steps that contain their own internal patterning
+ *   frontier true for research processes not yet in volume production; then also
+ *          status { zh, en } (maturity) and refs [{ au, title, journal, year, doi }]
  */
 (function (root) {
   const CATEGORIES = [
@@ -29,6 +31,7 @@
     { id: 'metal',    color: '#bcbcbc', name: { zh: '金属化', en: 'Metallization' } },
     { id: 'module',   color: '#8e7cc3', name: { zh: '器件模块', en: 'Device Modules' } },
     { id: 'backend',  color: '#a4805a', name: { zh: '封装与测试', en: 'Packaging & Test' } },
+    { id: 'frontier', color: '#4dd0e1', name: { zh: '前沿研究工艺（未量产）', en: 'Research Frontier (not in volume production)' } },
   ];
 
   /* Material ids used by params and by the animation simulator */
@@ -57,10 +60,25 @@
     gan:     { zh: '氮化镓', en: 'GaN' },
     resist:  { zh: '光刻胶', en: 'Photoresist' },
     silicide:{ zh: '金属硅化物', en: 'Silicide' },
+    // frontier materials
+    tio2:    { zh: '二氧化钛', en: 'TiO₂' },
+    glass:   { zh: '熔石英/玻璃', en: 'Fused silica / glass' },
+    mos2:    { zh: '二硫化钼 (单层)', en: 'MoS₂ (monolayer)' },
+    graphene:{ zh: '石墨烯', en: 'Graphene' },
+    bi:      { zh: '铋 (半金属)', en: 'Bismuth (semimetal)' },
+    cnt:     { zh: '碳纳米管', en: 'Carbon nanotubes' },
+    linbo3:  { zh: '铌酸锂', en: 'LiNbO₃' },
+    sic:     { zh: '碳化硅', en: 'SiC' },
+    ps:      { zh: '聚苯乙烯嵌段', en: 'PS block' },
+    pmma:    { zh: '聚甲基丙烯酸甲酯嵌段', en: 'PMMA block' },
   };
 
   const P = (id, cat, year, zh, en, view, extra) =>
     Object.assign({ id, cat, year, name: { zh, en }, view: view || 'xsec' }, extra || {});
+
+  const R = (au, title, journal, year, doi) => ({ au, title, journal, year, doi });
+  const F = (id, year, zh, en, view, status, refs, extra) =>
+    P(id, 'frontier', year, zh, en, view, Object.assign({ frontier: true, status: { zh: status[0], en: status[1] }, refs }, extra || {}));
 
   const PROCESSES = [
     // ── Substrate ───────────────────────────────────────────────
@@ -179,6 +197,49 @@
     P('hybrid_bonding', 'backend', 2016, '混合键合', 'Hybrid Bonding', 'scene'),
     P('molding',        'backend', 1965, '塑封', 'Molding / Encapsulation', 'scene'),
     P('final_test',     'backend', 1965, '成品测试 (FT)', 'Final Test', 'scene'),
+
+    // ── Research frontier (not in volume production) ────────────
+    F('metalens_ald', 2016, '超透镜：ALD 反向填充 TiO₂ 纳米柱', 'Metalens: ALD-Filled TiO₂ Nanopillars', 'xsec',
+      ['实验室 / 小批量', 'Lab / low volume'],
+      [R('M. Khorasaninejad, W. T. Chen, R. C. Devlin, J. Oh, A. Y. Zhu, F. Capasso', 'Metalenses at visible wavelengths: Diffraction-limited focusing and subwavelength resolution imaging', 'Science 352, 1190–1194', 2016, '10.1126/science.aaf6644')]),
+    F('metalens_nil', 2023, '晶圆级纳米压印超透镜', 'Wafer-Scale Nanoimprinted Metalens', 'xsec',
+      ['中试（消费电子导入中）', 'Pilot production'],
+      [R('J. Kim, J. Seong, W. Kim, et al., J. Rho', 'Scalable manufacturing of high-index atomic layer–polymer hybrid metasurfaces for metaphotonics in the visible', 'Nature Materials 22, 474–481', 2023, '10.1038/s41563-023-01485-5')]),
+    F('dsa', 2012, '嵌段共聚物定向自组装 (DSA)', 'Directed Self-Assembly of Block Copolymers', 'xsec',
+      ['研发 / 先导线评估', 'R&D / pilot-line evaluation'],
+      [R('C. M. Bates, T. Seshimo, M. J. Maher, et al., C. G. Willson', 'Polarity-switching top coats enable orientation of sub-10-nm block copolymer domains', 'Science 338, 775–779', 2012, '10.1126/science.1226046')]),
+    F('area_selective', 2019, '区域选择性原子层沉积 (AS-ALD)', 'Area-Selective ALD', 'xsec',
+      ['研发 / 早期导入', 'R&D / early adoption'],
+      [R('A. J. M. Mackus, M. J. M. Merkx, W. M. M. Kessels', 'From the bottom-up: toward area-selective atomic layer deposition with high selectivity', 'Chemistry of Materials 31, 2–12', 2019, '10.1021/acs.chemmater.8b03454')]),
+    F('cfet', 2022, '互补场效应晶体管堆叠 (CFET)', 'Complementary FET (Stacked n/p)', 'xsec',
+      ['研发（预计 A5 节点以后）', 'R&D (beyond ~A5 node)'],
+      [R('L. Tong, J. Wan, et al., W. Bao, P. Zhou', 'Heterogeneous complementary field-effect transistors based on silicon and molybdenum disulfide', 'Nature Electronics', 2022, '10.1038/s41928-022-00881-0')]),
+    F('tmd_growth', 2025, '晶圆级单晶二维 MoS₂ 生长', 'Wafer-Scale Single-Crystal 2D MoS₂ Growth', 'xsec',
+      ['研究阶段', 'Research'],
+      [R('D. Moon, W. Lee, C. Lim, et al., G.-H. Lee', 'Hypotaxy of wafer-scale single-crystal transition metal dichalcogenides', 'Nature 638, 957–964', 2025, '10.1038/s41586-024-08492-9'),
+       R('M. Ao, X. Zhou, et al., P. Zhou, W. Bao', 'A RISC-V 32-bit microprocessor based on two-dimensional semiconductors', 'Nature 640, 654–661', 2025, '10.1038/s41586-025-08759-9')]),
+    F('semimetal_contact', 2021, '半金属铋接触二维沟道', 'Semimetal (Bi) Contacts to 2D Channels', 'xsec',
+      ['研究阶段', 'Research'],
+      [R('P.-C. Shen, C. Su, Y. Lin, et al., J. Kong', 'Ultralow contact resistance between semimetal and monolayer semiconductors', 'Nature 593, 211–217', 2021, '10.1038/s41586-021-03472-9')]),
+    F('cnt_cmos', 2019, '碳纳米管 CMOS', 'Carbon-Nanotube CMOS', 'xsec',
+      ['研究 / 代工厂试产', 'Research / foundry trials'],
+      [R('G. Hills, C. Lau, A. Wright, et al., M. M. Shulaker', 'Modern microprocessor built from complementary carbon nanotube transistors', 'Nature 572, 595–602', 2019, '10.1038/s41586-019-1493-8')]),
+    F('remote_epitaxy', 2017, '石墨烯远程外延与层转移', 'Remote Epitaxy & Layer Transfer', 'xsec',
+      ['研究阶段', 'Research'],
+      [R('Y. Kim, S. S. Cruz, K. Lee, et al., J. Kim', 'Remote epitaxy through graphene enables two-dimensional material-based layer transfer', 'Nature 544, 340–343', 2017, '10.1038/nature22053')]),
+    F('epigraphene', 2024, 'SiC 上半导体外延石墨烯', 'Semiconducting Epigraphene on SiC', 'xsec',
+      ['研究阶段', 'Research'],
+      [R('J. Zhao, P. Ji, Y. Li, et al., W. A. de Heer, L. Ma', 'Ultrahigh-mobility semiconducting epitaxial graphene on silicon carbide', 'Nature 625, 60–65', 2024, '10.1038/s41586-023-06811-0')]),
+    F('tfln_photonics', 2018, '薄膜铌酸锂光子芯片', 'Thin-Film Lithium Niobate Photonics', 'xsec',
+      ['小批量 / 快速产业化', 'Low volume / scaling up'],
+      [R('C. Wang, M. Zhang, X. Chen, et al., M. Lončar', 'Integrated lithium niobate electro-optic modulators operating at CMOS-compatible voltages', 'Nature 562, 101–104', 2018, '10.1038/s41586-018-0551-y')]),
+    F('stm_hdl', 2012, 'STM 氢脱附原子级光刻', 'STM Hydrogen-Depassivation Lithography', 'scene',
+      ['研究（量子器件）', 'Research (quantum devices)'],
+      [R('M. Fuechsle, J. A. Miwa, S. Mahapatra, et al., M. Y. Simmons', 'A single-atom transistor', 'Nature Nanotechnology 7, 242–246', 2012, '10.1038/nnano.2012.21'),
+       R('M. Kiczynski, S. K. Gorman, H. Geng, et al., M. Y. Simmons', 'Engineering topological states in atom-based semiconductor quantum dots', 'Nature 606, 694–699', 2022, '10.1038/s41586-022-04706-0')]),
+    F('tpl_3d', 2022, '双光子 / 双色光片 3D 纳米打印', 'Two-Photon / Light-Sheet 3D Nanoprinting', 'scene',
+      ['小批量（微光学、超材料）', 'Low volume (micro-optics, metamaterials)'],
+      [R('V. Hahn, P. Rietz, F. Hermann, et al., M. Wegener', 'Light-sheet 3D microprinting via two-colour two-step absorption', 'Nature Photonics 16, 784–791', 2022, '10.1038/s41566-022-01081-0')]),
   ];
 
   const api = { CATEGORIES, MATERIALS, PROCESSES,

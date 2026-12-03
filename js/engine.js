@@ -8,7 +8,7 @@
   const CRYSTAL = new Set(['cz_growth', 'fz_growth']);
   const DIRECT_DEVICE = new Set(['point_contact', 'grown_junction', 'alloy_junction']);
   const CAR = new Set(['krf_scanner', 'arf_dry', 'arf_immersion', 'euv', 'high_na_euv']);
-  const FINE_PATTERN = new Set([...CAR, 'ebeam_litho']);
+  const FINE_PATTERN = new Set([...CAR, 'ebeam_litho', 'dsa']);
   const CLEAN = new Set(['rca_clean', 'piranha_clean', 'megasonic_clean']);
   const ANNEAL = new Set(['furnace_anneal', 'rta', 'laser_anneal']);
   const FURNACE = new Set(['dry_oxidation', 'wet_oxidation', 'thermal_diffusion', 'furnace_anneal',
@@ -16,7 +16,7 @@
   const PRE_CLEAN = new Set(['dry_oxidation', 'wet_oxidation', 'rto_issg', 'thermal_diffusion',
     'si_epitaxy', 'lpcvd', 'locos', 'poly_gate']);
   const DEPOSITED = { spin_on_glass: 'sog', cvd_tungsten: 'w', electroplating: 'cu' };
-  const METALS = new Set(['al', 'cu', 'cuseed', 'w', 'ti', 'tin', 'tan', 'ni', 'co', 'ru', 'au']);
+  const METALS = new Set(['al', 'cu', 'cuseed', 'w', 'ti', 'tin', 'tan', 'ni', 'co', 'ru', 'au', 'bi']);
   const PADS = new Set(['al', 'cu', 'au']);
   const DIELECTRICS = new Set(['sio2', 'si3n4', 'bpsg', 'lowk', 'hfo2', 'al2o3', 'sog']);
   const HARD_MASKS = new Set(['sio2', 'si3n4', 'hardmask']);
@@ -24,6 +24,9 @@
   const DEEP_MEMS_ETCH = new Set(['koh_etch', 'drie_bosch']);
   const DIE_STEPS = new Set(['die_attach', 'wire_bonding', 'flip_chip', 'molding', 'final_test']);
   const DICE = new Set(['blade_dicing', 'stealth_dicing']);
+  const METALENSES = new Set(['metalens_ald', 'metalens_nil']);
+  const FRONTIER_INTERNAL_PATTERN = new Set([...METALENSES, 'dsa', 'cfet', 'semimetal_contact',
+    'cnt_cmos', 'remote_epitaxy', 'tfln_photonics', 'stm_hdl', 'tpl_3d']);
   // Representative active-wafer temperatures in °C, not recipe limits or guarantees.
   const TEMPERATURE = {
     dry_oxidation: 1000, wet_oxidation: 1000, rto_issg: 1000, thermal_diffusion: 1050,
@@ -31,7 +34,10 @@
     apcvd: 430, lpcvd: 650, pecvd: 350, mbe: 580, mocvd: 900, hdp_cvd: 400, spin_on_glass: 400,
     ald: 250, cvd_tungsten: 380, bpsg_reflow: 850, salicide: 700, sintering: 400,
     locos: 1000, sti: 950, poly_gate: 650, ldd_spacer: 450, strained_sige: 650,
-    hkmg_rmg: 425, finfet: 450, gaa_nanosheet: 650, damascene: 350, backside_power: 350
+    hkmg_rmg: 425, finfet: 450, gaa_nanosheet: 650, damascene: 350, backside_power: 350,
+    metalens_ald: 90, metalens_nil: 120, dsa: 250, area_selective: 250, cfet: 1000,
+    tmd_growth: 400, semimetal_contact: 80, cnt_cmos: 300, remote_epitaxy: 650,
+    epigraphene: 1600, tfln_photonics: 300, stm_hdl: 350, tpl_3d: 25
   };
 
   function paramOptions(id) {
@@ -45,7 +51,8 @@
 
   function initialState() {
     return {
-      substrate: 'none', soi: false, deviceStarted: false, surface: 'native-oxide',
+      substrate: 'none', substrateMaterial: null, soi: false, deviceStarted: false,
+      surface: 'native-oxide', surfaceFlat: true, atomicDopants: false,
       needsClean: false, hfLast: false, films: [], primed: false, resist: null,
       fineExposure: false, coarseExposure: false, advancedChannels: false,
       gaaIndex: null, doped: false, pendingImplant: null, implantReported: false, silicide: null,
@@ -62,6 +69,7 @@
     state.depositedSinceCmp = true;
     state.hfLast = false;
     state.surface = 'film';
+    if (patterned) state.surfaceFlat = false;
     if (METALS.has(material)) {
       if (!state.metals.includes(material)) state.metals.push(material);
       state.passivated = false;
@@ -76,8 +84,12 @@
       exposed.push(film);
       if (!film.patterned) return exposed;
     }
-    if (state.substrate === 'wafer') exposed.push({ material: 'si', bulk: true });
+    if (state.substrate === 'wafer') exposed.push({ material: state.substrateMaterial, bulk: true });
     return exposed;
+  }
+
+  function isDielectric(material) {
+    return DIELECTRICS.has(material) || material === 'glass' || material === 'tio2';
   }
 
   function dirty(state) {
@@ -94,33 +106,40 @@
   function checkSubstrate(state, process, previousId, report) {
     const { id, cat } = process;
     if (state.substrate === 'historic-device' && cat !== 'backend') report('historic_finished');
-    if (state.diced && !DIE_STEPS.has(id)) report('after_dicing');
+    if (state.diced && !DIE_STEPS.has(id) && id !== 'tpl_3d') report('after_dicing');
     if (id === 'wafer_prep' && state.substrate !== 'ingot') report('need_ingot');
     if (id === 'grown_junction' && previousId !== 'cz_growth' && previousId !== undefined) report('grown_junction_order');
-    const needsWafer = !CRYSTAL.has(id) && !DIRECT_DEVICE.has(id) && id !== 'wafer_prep'
+    const suppliesWafer = previousId === undefined && (METALENSES.has(id) || id === 'epigraphene');
+    const needsWafer = !suppliesWafer && id !== 'epigraphene' && !CRYSTAL.has(id) && !DIRECT_DEVICE.has(id) && id !== 'wafer_prep'
       && !DIE_STEPS.has(id) && !(cat === 'backend' && state.substrate === 'historic-device');
     if (needsWafer && state.substrate !== 'wafer' && state.substrate !== 'historic-device') report('need_wafer');
     if (id === 'soi_smartcut' && (state.deviceStarted || state.soi)) report('soi_before_device');
   }
 
   function checkThermal(state, id, material, report) {
-    const temperature = id === 'salicide' && material === 'ni' ? 450 : TEMPERATURE[id] || 0;
+    // Remote epitaxy heats the donor; the host only receives the released membrane.
+    const temperature = id === 'remote_epitaxy' ? 0 : id === 'salicide' && material === 'ni' ? 450 : TEMPERATURE[id] || 0;
     const hasCopper = state.metals.includes('cu') || state.metals.includes('cuseed');
     const resistBlocked = temperature > 200 && Boolean(state.resist);
     const alBlocked = temperature > 450 && state.metals.includes('al');
     const cuBlocked = temperature > 400 && hasCopper;
     const furnaceBlocked = FURNACE.has(id) && Boolean(state.metals.length || state.silicide || state.metalGate);
+    const biBlocked = temperature > 250 && state.films.some(film => film.material === 'bi');
     if (resistBlocked) report('hot_with_resist');
     if (alBlocked) report('al_thermal_budget');
     if (cuBlocked) report('cu_thermal_budget');
+    if (biBlocked) report('bi_thermal_budget');
     if (state.silicide === 'ni' && temperature > 550) report('nisi_thermal_budget');
     if (furnaceBlocked) report('metal_in_furnace');
     if (PRE_CLEAN.has(id) && state.needsClean) report('pre_furnace_clean');
     if (id === 'si_epitaxy' && !state.hfLast) report('epi_hf_last');
     if (id === 'si_epitaxy' && !exposedLayers(state).some(film => film.material === 'si')) report('epi_silicon');
+    if (temperature > 200 && state.films.some(film => film.organicOptics)) report('polymer_optics_thermal');
+    if (temperature > 800 && state.films.some(film => film.material === 'linbo3')) report('tfln_thermal_budget');
+    if (temperature > 500 && state.atomicDopants) report('stm_dopant_diffusion');
     // A qualifying hot step can activate implants, unless the step itself is blocked.
     const validReflow = id !== 'bpsg_reflow' || state.films[0]?.material === 'bpsg';
-    if (!resistBlocked && !alBlocked && !cuBlocked && !furnaceBlocked &&
+    if (!resistBlocked && !alBlocked && !cuBlocked && !furnaceBlocked && !biBlocked &&
       (ANNEAL.has(id) || (temperature >= 800 && validReflow))) state.pendingImplant = null;
   }
 
@@ -183,6 +202,7 @@
       } else if (exposed.some(film => ['lowk', 'cu', 'cuseed'].includes(film.material))) {
         report('o2_ash_on_lowk_or_cu');
       }
+      if (!solventLiftOff && exposed.some(film => film.organicOptics)) report('polymer_optics_ash');
       state.resist = null;
       dirty(state);
     }
@@ -193,7 +213,7 @@
     const mask = exposed.find(film => film.patterned && HARD_MASKS.has(film.material) &&
       (id !== 'koh_etch' || film.material !== 'hardmask'));
     const tool = (developed && state.resist.exposed) || mask?.patternTool;
-    if (id === 'barrel_plasma' && (CAR.has(tool) || (!tool && state.fineExposure))) report('isotropic_fine_etch');
+    if (id === 'barrel_plasma' && (CAR.has(tool) || tool === 'dsa' || (!tool && state.fineExposure))) report('isotropic_fine_etch');
     if (id === 'koh_etch' && !mask) report('koh_hard_mask');
     const gateOxide = id === 'wet_etch' && !state.resist && exposed[0]?.material === 'poly' &&
       exposed[1]?.gateOxide && !exposed[1].patterned;
@@ -215,6 +235,7 @@
     else if (!target.bulk) {
       if (developed || mask || gateOxide) {
         target.patterned = true;
+        state.surfaceFlat = false;
         target.patternTool = tool;
         if (target.ild) state.contacts = true;
         if (target.passivation && state.resist?.mask === 'holes') target.padOpening = true;
@@ -224,6 +245,10 @@
         if (target.passivation) state.passivated = false;
         if (PADS.has(target.material)) state.padMetal = state.films.some(film => PADS.has(film.material));
       }
+    }
+    if (target && (developed || mask)) state.surfaceFlat = false;
+    if (state.resist?.exposed === 'dsa' && target && (id === 'wet_etch' || !['cu', 'cuseed'].includes(target.material))) {
+      state.resist.etched = true;
     }
     if (target && DEEP_MEMS_ETCH.has(id) && (mask || id === 'drie_bosch')) state.deepMems = true;
     if (developed) state.fineExposure = CAR.has(state.resist.exposed);
@@ -264,6 +289,7 @@
   function handlePlanarization(state, id, report) {
     if (id === 'cmp') {
       if (!state.depositedSinceCmp) report('cmp_without_film');
+      else state.surfaceFlat = true;
       state.freshCmp = true;
       state.depositedSinceCmp = false;
       if (state.gate && state.ild && !state.metalGate && state.films[0]?.ild) state.gateOpened = true;
@@ -272,6 +298,7 @@
         while (['cu', 'cuseed', 'tan'].includes(state.films[0]?.material)) state.films.shift();
         if (state.films[0]?.patterned && DIELECTRICS.has(state.films[0].material)) {
           deposit(state, 'cu', true);
+          state.surfaceFlat = true;
           state.frontInterconnect = true;
         } else state.padMetal = state.films.some(film => PADS.has(film.material));
         state.depositedSinceCmp = false;
@@ -296,7 +323,9 @@
   function handleModules(state, id, report) {
     if (id === 'locos' || id === 'sti') {
       if (state.gate) report('isolation_after_gate');
+      const flat = state.surfaceFlat;
       deposit(state, 'sio2', true);
+      if (id === 'sti') state.surfaceFlat = flat;
     } else if (id === 'poly_gate') {
       state.gate = true;
       deposit(state, 'sio2', false, { gateOxide: true });
@@ -322,12 +351,87 @@
       if (!DIELECTRICS.has(state.films[0]?.material)) report('damascene_dielectric');
       if (!state.gate && !state.doped && !state.contacts) report('damascene_front_end');
       else if (state.gate && !state.contacts && !state.frontInterconnect) report('damascene_contacts');
+      const flat = state.surfaceFlat;
       deposit(state, 'cu', true);
+      state.surfaceFlat = flat;
       state.frontInterconnect = true;
     } else if (id === 'backside_power') {
       if (!state.frontInterconnect) report('backside_front_interconnect');
       state.backsidePower = true;
       state.thinned = true;
+    }
+  }
+
+  function handleFrontier(state, id, first, exposed, report) {
+    const top = exposed[0]?.material;
+    const dielectricSurface = exposed.length > 0 && exposed.every(film => isDielectric(film.material));
+    const hasMetal = state.metals.length || state.silicide || state.metalGate;
+    const hasCopper = state.metals.includes('cu') || state.metals.includes('cuseed');
+    const flat = state.surfaceFlat && !state.deepMems && !state.resist;
+
+    if (state.resist && FRONTIER_INTERNAL_PATTERN.has(id)) report('frontier_existing_resist');
+    if (METALENSES.has(id)) {
+      if (!flat) report('metalens_flat_wafer');
+      if (first) {
+        state.substrate = 'wafer';
+        state.substrateMaterial = 'glass';
+      }
+      if (state.substrateMaterial === 'si') report('metalens_silicon_optics');
+      deposit(state, 'tio2', true, { organicOptics: id === 'metalens_nil' });
+    } else if (id === 'dsa') {
+      state.resist = { coated: true, exposed: 'dsa', mask: 'lines', developed: true, etched: false };
+      state.hfLast = false;
+    } else if (id === 'area_selective') {
+      const hasDielectric = exposed.some(film => isDielectric(film.material));
+      const hasExposedMetal = exposed.some(film => METALS.has(film.material));
+      if (!hasDielectric || !hasExposedMetal || state.resist) report('as_ald_surface');
+      if (hasDielectric && !state.resist) deposit(state, 'al2o3', hasExposedMetal);
+    } else if (id === 'cfet') {
+      if (hasMetal) report('cfet_before_metal');
+      else if (state.gate) report('cfet_existing_gate');
+      state.advancedChannels = true;
+      state.doped = true;
+      state.gate = true;
+      state.metalGate = true;
+      state.gateOpened = false;
+      deposit(state, 'sio2', true);
+      deposit(state, 'hfo2', true);
+    } else if (id === 'tmd_growth') {
+      if (!dielectricSurface || state.resist) report('tmd_dielectric');
+      if (hasCopper) report('tmd_copper_route');
+      deposit(state, 'mos2');
+    } else if (id === 'semimetal_contact') {
+      if (!exposed.some(film => film.material === 'mos2')) report('bi_needs_tmd');
+      deposit(state, 'bi', true);
+      deposit(state, 'au', true);
+    } else if (id === 'cnt_cmos') {
+      if (!dielectricSurface) report('cnt_dielectric');
+      deposit(state, 'cnt', true);
+      deposit(state, 'au', true);
+    } else if (id === 'remote_epitaxy') {
+      if (!flat) report('remote_epi_flat_host');
+      deposit(state, 'gaas');
+    } else if (id === 'epigraphene' && first) {
+      state.substrate = 'wafer';
+      state.substrateMaterial = 'sic';
+      deposit(state, 'graphene');
+    } else if (id === 'epigraphene') {
+      report('epigraphene_sic_start');
+    } else if (id === 'tfln_photonics') {
+      if (!exposed.length || exposed.some(film => !['sio2', 'glass'].includes(film.material)) || !flat) report('tfln_oxide');
+      deposit(state, 'linbo3', true);
+      deposit(state, 'sio2');
+      deposit(state, 'au', true);
+    } else if (id === 'stm_hdl') {
+      if (hasMetal) report('stm_metal');
+      if (top !== 'si' || !exposed[0].bulk || state.films.length || !flat) report('stm_bare_silicon');
+      else if (!state.hfLast && state.needsClean) report('stm_surface_clean');
+      state.atomicDopants = true;
+      state.doped = true;
+      deposit(state, 'si');
+    } else if (id === 'tpl_3d') {
+      report('tpl_last');
+      deposit(state, 'photoresin', true, { organicOptics: true });
     }
   }
 
@@ -405,8 +509,12 @@
       if (signature === previous) report('duplicate_step');
 
       checkSubstrate(state, process, index === 0 ? undefined : steps[index - 1]?.id ?? '', report);
+      if (state.resist?.exposed === 'dsa' && (state.resist.etched ? id !== 'resist_strip' : cat !== 'etch')) {
+        report(state.resist.etched ? 'dsa_needs_strip' : 'dsa_needs_etch');
+      }
       const startsMetal = (cat === 'depo' && METALS.has(material)) ||
-        ['salicide', 'sintering', 'hkmg_rmg', 'damascene', 'backside_power'].includes(id);
+        ['salicide', 'sintering', 'hkmg_rmg', 'damascene', 'backside_power', 'cfet',
+          'semimetal_contact', 'cnt_cmos', 'tfln_photonics'].includes(id);
       if (startsMetal && state.pendingImplant !== null && !state.implantReported) {
         report('implant_before_metal');
         state.implantReported = true;
@@ -424,7 +532,10 @@
         if (!state.diced && state.substrate !== 'historic-device') {
           state = initialState();
           state.substrate = id === 'wafer_prep' ? 'wafer' : 'ingot';
-          if (id === 'wafer_prep') dirty(state);
+          if (id === 'wafer_prep') {
+            state.substrateMaterial = 'si';
+            dirty(state);
+          }
         }
       } else if (cat === 'historic') {
         state.substrate = 'historic-device';
@@ -470,6 +581,7 @@
         handleModules(state, id, report);
         if (id === 'gaa_nanosheet') state.gaaIndex = index;
       } else if (cat === 'backend') handleBackend(state, id, exposed, report);
+      else if (cat === 'frontier') handleFrontier(state, id, index === 0, exposed, report);
 
       if (!['wafer', 'clean', 'backend'].includes(cat)) state.deviceStarted = true;
       if (!eraReported && state.coarseExposure && state.advancedChannels) {
@@ -481,7 +593,8 @@
     }
 
     if (!steps.length) emit(-1, 'empty_chain');
-    if (state.resist) emit(steps.length - 1, 'resist_at_end');
+    if (state.resist?.exposed === 'dsa') emit(steps.length - 1, state.resist.etched ? 'dsa_needs_strip' : 'dsa_needs_etch');
+    else if (state.resist) emit(steps.length - 1, 'resist_at_end');
     if (state.pendingImplant !== null && !state.implantReported) emit(state.pendingImplant, 'implant_at_end');
     if (state.copperOverburden !== null) emit(state.copperOverburden, 'copper_cmp_at_end');
     if (state.gaaIndex !== null && !state.metalGate) emit(state.gaaIndex, 'gaa_missing_gate');
@@ -489,6 +602,54 @@
   }
 
   const RULES = {
+    metalens_flat_wafer: ['error', '超透镜的模板或印模需要平坦的工作面，已有的台阶会造成纳米柱高度或复制深度不均。', '在器件图形形成前制作超透镜，或使用已平坦化的衬底。',
+      'The metalens template or stamp needs a flat surface. Existing relief can vary the nanopillar height or imprint depth.', 'Fabricate the metalens before patterning devices, or use a planarized substrate.'],
+    metalens_silicon_optics: ['info', '硅会吸收可见光。这种透射式可见光超透镜通常采用熔石英或透明光学玻璃，硅可用于适当的近红外波段。', '为透射式可见光设计选用透明衬底。以超透镜模块作为首步时，本模型使用预制熔石英晶圆。',
+      'Silicon absorbs visible light. Transmissive visible metalenses typically use fused silica or transparent optical glass. Silicon can work at suitable near-infrared wavelengths.', 'Use a transparent substrate for visible transmission. When a metalens module starts the chain, the model uses a prepared fused-silica wafer.'],
+    frontier_existing_resist: ['error', '该研究模块需要直接接触工作面，并自行完成所需的图形定义。已有光刻胶会遮挡界面。', '完成上一层的图形转移并去胶，再加入该模块。',
+      'This research module needs direct access to the work surface and handles any patterning it requires. Existing resist covers the interface.', 'Finish pattern transfer and strip the existing resist before this module.'],
+    polymer_optics_thermal: ['warning', '这一步超过 200 °C，可能使杂化压印树脂或打印聚合物变形、降解或放气。', '先做高温工艺，再制作聚合物光学结构。按材料数据核定后续热预算。',
+      'This step exceeds 200 °C and can deform, degrade, or outgas the hybrid imprint resin or printed polymer.', 'Complete hot steps before making the polymer optics. Check the cured material data for the allowable thermal budget.'],
+    polymer_optics_ash: ['warning', '氧等离子体灰化可能侵蚀暴露的有机光学结构，包括杂化压印树脂。', '在制作聚合物光学结构前完成灰化，或选用经验证兼容的去胶方法。',
+      'Oxygen plasma ashing can attack exposed organic optics, including the hybrid imprint resin.', 'Finish ashing before forming the polymer optics, or use a qualified compatible resist strip.'],
+    dsa_needs_etch: ['error', '选择性去除 PMMA 后，剩余的 PS 线条是临时刻蚀掩模，需要先把图形转移到下层。', '在 DSA 后紧接图形转移刻蚀，再去除 PS。',
+      'Selective PMMA removal leaves PS lines as a temporary etch mask. Transfer the pattern into the underlying layer while the mask is in place.', 'Follow DSA immediately with a pattern-transfer etch, then strip the PS.'],
+    dsa_needs_strip: ['error', '图形转移后仍留有 PS 掩模。后续加工会受残胶或热分解产物影响。', '刻蚀后立即加入去胶，再进行下一道工艺。',
+      'The PS mask remains after pattern transfer. Residue or thermal decomposition products can interfere with further processing.', 'Strip the PS immediately after etching, then continue fabrication.'],
+    as_ald_surface: ['warning', '该示例依赖同时露出的金属与介质。连续介质上等同于整面 ALD，连续金属上则缺少可供生长的介质区域。', '在铜大马士革抛光后等金属和介质共平面裸露的位置使用区域选择性 ALD。',
+      'This example needs exposed metal and dielectric. A continuous dielectric receives blanket ALD, while a continuous metal field has no exposed dielectric for growth.', 'Use area-selective ALD on a mixed surface, such as exposed Cu and dielectric after damascene CMP.'],
+    cfet_before_metal: ['error', '该 CFET 模块在制造堆叠纳米片时采用前道高温工艺，必须先于已有金属化或金属栅。', '把 CFET 放在隔离之后、接触和互连之前。',
+      'This CFET module uses high-temperature front-end steps to build stacked nanosheets. It must precede existing metallization or metal gates.', 'Place the CFET after isolation and before contacts and interconnects.'],
+    cfet_existing_gate: ['error', '该 CFET 模块自行形成上下晶体管的沟道和环绕金属栅。已有栅结构会妨碍堆叠。', '在隔离后的晶圆上直接使用 CFET 模块。',
+      'This CFET module builds both transistor channels and their wraparound metal gates. Existing gates obstruct the stack.', 'Apply the CFET module directly after isolation.'],
+    tmd_dielectric: ['warning', '该 MoS₂ 沟道集成流程需要连续的绝缘工作面。在裸硅、裸金属或光刻胶上直接沉积会偏离该器件结构。', '先制备干净的连续介质，再生长 MoS₂。',
+      'This MoS₂ channel integration flow needs a continuous insulating surface. Deposition directly on bare silicon, metal, or resist would change the device stack.', 'Prepare a clean, continuous dielectric before growing MoS₂.'],
+    tmd_copper_route: ['info', '铜互连后的 MoS₂ 生长在本模型中采用约 400 °C 的低温路线。部分晶圆级 MOCVD 工艺约需 700–1000 °C，会超出铜互连的热预算。', '核定低温生长的时间和衬层限制。高温路线应在铜金属化之前完成，或在供体上生长后转移。',
+      'This model uses a MoS₂ growth route of about 400 °C after copper wiring. Some wafer-scale MOCVD routes run at about 700–1,000 °C and exceed the copper interconnect thermal budget.', 'Qualify the low-temperature growth time and liner limits. Run a high-temperature recipe before copper metallization or grow on a donor and transfer.'],
+    bi_needs_tmd: ['error', '铋接触需要与二维半导体直接接触。此时表面没有露出的 MoS₂ 沟道。', '先完成 MoS₂ 生长。若有覆盖层，先开出接触窗口。',
+      'The bismuth contacts need direct access to the two-dimensional semiconductor. There is no exposed MoS₂ channel at the surface.', 'Grow MoS₂ first. If it is capped, open contact windows before depositing Bi.'],
+    bi_thermal_budget: ['error', '该步骤超过模型为铋接触预留的 250 °C 热预算，接近铋约 271 °C 的熔点。薄膜还可能在熔化前失稳。', '在沉积铋之前完成高温步骤，并为后续工艺选用低温路线。',
+      'This step exceeds the model’s 250 °C budget for Bi contacts, close to bismuth’s melting point of about 271 °C. The thin film can become unstable before melting.', 'Complete hotter processing before depositing Bi and keep later steps within the qualified low-temperature budget.'],
+    cnt_dielectric: ['warning', '该碳纳米管 CMOS 模块假定网络下方已有连续的背栅介质。', '先形成或沉积连续介质。如果在铜互连上堆叠，先覆盖并平坦化介质。',
+      'This carbon-nanotube CMOS module assumes a continuous back-gate dielectric under the network.', 'Form a continuous dielectric first. For stacking over Cu wiring, cap and planarize the interconnect dielectric.'],
+    remote_epi_flat_host: ['error', '剥离的 GaAs 薄膜需要与接收晶圆充分贴合，工作面起伏会引入空隙、褶皱或断裂。', '在器件起伏形成之前转移薄膜，或先平坦化接收面。',
+      'The released GaAs membrane needs uniform contact with the receiver wafer. Surface relief can cause voids, wrinkles, or tears.', 'Transfer the membrane before creating device relief, or planarize the receiver first.'],
+    epigraphene_sic_start: ['error', '约 1600 °C 的外延石墨烯生长直接消耗块体 SiC 表面，本模块自带 SiC 晶圆。', '将外延石墨烯模块放在流程首步，随后再制作其他薄膜或器件。',
+      'Epigraphene growth at about 1,600 °C consumes the surface of bulk SiC. This module supplies its own SiC wafer.', 'Start the chain with epigraphene growth, then fabricate additional films or devices.'],
+    tfln_oxide: ['warning', '薄膜铌酸锂键合需要平坦、连续的二氧化硅接收面。表面起伏或未覆盖的异质材料会妨碍键合。', '先制备洁净的氧化硅接收面，必要时进行 CMP。',
+      'Thin-film lithium niobate bonding needs a flat, continuous silica surface. Relief or exposed dissimilar materials can interfere with bonding.', 'Prepare a clean silica bonding surface and use CMP if needed.'],
+    tfln_thermal_budget: ['warning', '超过约 800 °C 的后续加工可能使铌酸锂中的锂向外扩散，改变薄膜组成与光学性能。', '先完成高温步骤，再键合铌酸锂并制作波导和电极。',
+      'Processing above about 800 °C can drive lithium out of the lithium niobate film, changing its composition and optical properties.', 'Complete hot processing before bonding lithium niobate and forming waveguides and electrodes.'],
+    stm_metal: ['error', '金属化后难以获得 STM 氢脱附所需的原子级洁净晶面。金属污染或现有器件结构会干扰表面制备。', '在沉积金属之前，以洁净的 Si(100) 晶圆开展 STM 光刻。',
+      'Metallization interferes with preparing the atomically clean surface needed for STM hydrogen depassivation. Existing device structures or metal contamination can disrupt surface preparation.', 'Perform STM lithography on clean Si(100) before metallization.'],
+    stm_bare_silicon: ['error', 'STM 氢脱附需要平坦、无遮盖的 Si(100) 晶面，才能制备氢钝化表面并识别晶格。', '选择裸 Si(100) 晶圆，在形成其他膜层或器件图形之前加工。',
+      'STM hydrogen depassivation requires a flat, uncovered Si(100) crystal surface for hydrogen termination and lattice imaging.', 'Use a bare Si(100) wafer before depositing films or patterning devices.'],
+    stm_surface_clean: ['warning', '晶圆制备后尚未安排清洗或 HF 去氧化层，残留物会影响原子级平整和氢钝化。', '安排清洗或 HF 去氧化层，并在 STM 光刻前完成超高真空表面制备和氢钝化。',
+      'The prepared wafer has no recorded clean or HF dip. Residue can interfere with atomic-scale flatness and hydrogen termination.', 'Add a clean or HF dip, then prepare and hydrogen-terminate the surface in ultrahigh vacuum before STM lithography.'],
+    stm_dopant_diffusion: ['warning', '超过约 500 °C 的热处理可能使已定位的磷原子扩散，降低原子级定位精度。', '在原子级掺杂前完成高温步骤，之后使用低温封帽和互连。',
+      'Hot processing above about 500 °C can redistribute the positioned phosphorus atoms and degrade atomic placement accuracy.', 'Complete hot processing before atomic doping, then use low-temperature caps and interconnects.'],
+    tpl_last: ['info', '双光子或光片打印的聚合物微光学结构通常在制程末端制作，例如直接打印在成品芯片或光纤端面上。', '在打印之前完成高温步骤和可能损坏聚合物的前道工艺。',
+      'Two-photon or light-sheet printed polymer micro-optics are usually made at the end of fabrication, for example on a finished chip or fiber facet.', 'Finish hot steps and any front-end processing that could damage the polymer before printing.'],
     need_wafer: ['error', '该工艺要在平整晶圆上形成可控的膜层或图形，晶锭和空载台都无法提供这样的工作面。', '先加入 CZ 或 FZ 单晶生长，再加入切片、研磨与抛光。',
       'This process needs a flat wafer for controlled films or patterns. An ingot or empty chuck cannot provide that surface.', 'Add CZ or FZ crystal growth, followed by wafer slicing, lapping and polishing.'],
     need_ingot: ['error', '切片需要整段单晶作为原料，已抛光的薄晶圆无法再按晶锭切片。', '在晶圆制备之前加入 CZ 或 FZ 单晶生长。',
@@ -758,6 +919,20 @@
         strip(), step('koh_etch'), ...litho('i_line_stepper', 'lines', false),
         material('ebeam_evaporation', 'ti'), material('ebeam_evaporation', 'au'), strip(),
         ...litho('i_line_stepper', 'trench'), step('drie_bosch'), strip(), step('wafer_probe'), step('stealth_dicing')]),
+    preset('research-mos2-bi', '二维 MoS₂ 晶体管与半金属接触（研究）', '2D MoS₂ Transistor with Semimetal Contacts (Research)',
+      '以掺杂硅衬底作背栅，在二氧化硅上低温生长单层 MoS₂，最后形成带金盖层的铋源漏接触。',
+      'Use doped silicon as the back gate, grow monolayer MoS₂ on silicon dioxide at low temperature, then form Bi source and drain contacts with an Au cap.',
+      [...wafer(), step('dry_oxidation'), step('tmd_growth'), step('semimetal_contact')]),
+    preset('research-visible-metalens', '晶圆级可见光超透镜（研究）', 'Wafer-Scale Visible Metalens (Research)',
+      '从预制熔石英晶圆开始，用纳米压印复制杂化树脂纳米柱，经紫外固化和脱模后沉积薄 TiO₂ 壳层。',
+      'Start with a prepared fused-silica wafer, imprint hybrid-resin nanopillars, UV cure and demold, and add a thin TiO₂ shell.',
+      [step('metalens_nil')]),
+    preset('research-cnt-beol', '铜互连上单片堆叠 CNT CMOS（研究）', 'Monolithic CNT CMOS over Copper Interconnects (Research)',
+      '在硅 CMOS 底层完成钨接触与铜互连，覆盖并平坦化层间介质，再沉积薄背栅介质，以约 300 °C 的研究工艺构建碳纳米管 CMOS 上层。',
+      'Finish the lower silicon CMOS tier with W contacts and Cu wiring. Cap and planarize the interconnect dielectric, add a thin back-gate dielectric, then build the CNT CMOS tier with a research process around 300 °C.',
+      [...wafer(), step('sti'), step('cfet'), material('pecvd', 'sio2'), ...tungstenContacts('euv'),
+        material('pecvd', 'sio2'), step('damascene'), material('pecvd', 'sio2'), step('cmp'),
+        material('ald', 'hfo2'), step('cnt_cmos')]),
     preset('broken-cu', '错误示范：铜缺阻挡层', 'Broken: Cu without a diffusion barrier',
       '已镀铜但没有 TaN/Ta。检查为什么 Cu 籽晶和镀铜都会触发阻挡层错误。',
       'The Cu seed and plating were added without TaN/Ta. Inspect why both copper steps flag the missing liner.',

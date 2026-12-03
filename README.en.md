@@ -8,12 +8,12 @@
 
 ## Features
 
-- **88 processes across 13 categories**: substrate, historic devices, cleaning, oxidation, doping, annealing, deposition, lithography, etching, planarization, metallization, device modules, and packaging & test. Each entry includes an animation plus structured text: summary, principle, key steps, pros, cons, history, applications, typical parameters, and a learning tip.
+- **101 processes across 14 categories**: substrate, historic devices, cleaning, oxidation, doping, annealing, deposition, lithography, etching, planarization, metallization, device modules, packaging & test, and **13 research-frontier processes not yet in volume production** (metalenses, CFET, 2D semiconductors, carbon-nanotube CMOS and more, each citing the original Science / Nature-family papers). Each entry includes an animation plus structured text: summary, principle, key steps, pros, cons, history, applications, typical parameters, and a learning tip.
 - **Dual animation engines**:
   - **Cellular cross-section simulator**: powers most wafer processes, modeling deposition with step coverage, isotropic and anisotropic etching, Deal–Grove-like thermal oxidation with bird's beak, ion implantation range, diffusion, CMP, and lithography exposure/development.
-  - **16 stand-alone vector scenes**: dedicated scenes for crystal growth, wafer preparation, historic discrete devices, and back-end packaging & test.
+  - **18 stand-alone vector scenes**: dedicated scenes for crystal growth, wafer preparation, historic discrete devices, back-end packaging & test, STM atomic-scale lithography and two-photon 3D printing.
 - **Interactive process-chain builder & rule engine**: assemble processes into a custom pipeline, reorder steps by drag-and-drop, and configure parameters (material, dopant, mask pattern). A live rule engine reports errors, warnings, and info diagnostics with the underlying physical reason and a concrete fix. The entire pipeline animates on a single cumulative wafer cross-section with per-step thumbnails.
-- **11 built-in teaching presets**: 8 historical flows (1959 planar bipolar, 1971 silicon-gate MOS, 1985 1.2 µm CMOS, 1995 0.35 µm CMOS, 2001 130 nm Cu dual damascene, 2011 22 nm FinFET + HKMG, 2025 2 nm GAA + backside power, and MEMS) plus 3 deliberately broken troubleshooting presets.
+- **14 built-in teaching presets**: 8 historical flows (1959 planar bipolar, 1971 silicon-gate MOS, 1985 1.2 µm CMOS, 1995 0.35 µm CMOS, 2001 130 nm Cu dual damascene, 2011 22 nm FinFET + HKMG, 2025 2 nm GAA + backside power, MEMS), 3 deliberately broken troubleshooting presets, and 3 research flows (2D MoS₂ transistor with Bi semimetal contacts, wafer-scale visible metalens, monolithic CNT CMOS stacked on Cu interconnect).
 - **Bilingual & zero-dependency**: toggle between 中文 and English in the UI (or open directly with `?lang=en`). Pure static HTML/JS with no build step and no dependencies—double-click `index.html` to run offline.
 
 ## Quick Start
@@ -41,7 +41,7 @@ node tests/anim.smoke.js
 
 ## How to Use the Chain Builder
 
-1. **Pick a preset or build from scratch**: load one of the 8 historical flows or 3 deliberately broken teaching presets, or add steps from the process catalog into your pipeline.
+1. **Pick a preset or build from scratch**: load one of the 8 historical flows, 3 deliberately broken teaching presets or 3 research flows, or add steps from the process catalog into your pipeline.
 2. **Drag and drop on the flow diagram**: the flow diagram at the top shows the chain as connected blocks. Drag processes from the library straight onto it (between any two steps), drag blocks to reorder, drag a block back to the library to remove it, or use the ← → ＋ ✕ buttons and the keyboard. Adjust per-step parameters such as deposited material, dopant polarity (`p`/`n`) or exposure mask on each block. Steps with problems get red / amber / blue outlines and badges right on the diagram.
 3. **Inspect live diagnostics and cumulative playback**: review rule-engine messages as you edit, and play the cumulative cross-section animation or jump between per-step thumbnails.
 
@@ -57,9 +57,29 @@ Example diagnostics students encounter (among checks for copper without a TaN/Ta
   - Why: Above roughly 450 °C after Al metallization, silicon dissolves rapidly into aluminum, and Al fills the resulting pits as spikes that can short shallow junctions. The Al–Si eutectic melts at 577 °C (pure Al at 660 °C).
   - Fix: Move the hot step before aluminum deposition or choose a qualified low-temperature process.
 
+## Research Frontier (not yet in volume production)
+
+The *Research Frontier* category covers processes published in top journals that are **not yet in high-volume manufacturing**. Each has an animation, the nine study fields, a maturity tag and clickable DOI references. The chain rule engine has dedicated physical constraints for them (e.g. bismuth melts at 271 °C, visible metalenses need a transparent substrate, epigraphene must start from a SiC wafer) and there are research presets. Numbers are as reported by the cited papers.
+
+| Process | Year | Maturity | References |
+|---|---|---|---|
+| Metalens: ALD-Filled TiO₂ Nanopillars | 2016 | Lab / low volume | M. Khorasaninejad, W. T. Chen, R. C. Devlin, J. Oh, A. Y. Zhu, F. Capasso *Metalenses at visible wavelengths: Diffraction-limited focusing and subwavelength resolution imaging*. Science 352, 1190–1194 (2016). [doi:10.1126/science.aaf6644](https://doi.org/10.1126/science.aaf6644) |
+| Wafer-Scale Nanoimprinted Metalens | 2023 | Pilot production | J. Kim, J. Seong, W. Kim, et al., J. Rho *Scalable manufacturing of high-index atomic layer–polymer hybrid metasurfaces for metaphotonics in the visible*. Nature Materials 22, 474–481 (2023). [doi:10.1038/s41563-023-01485-5](https://doi.org/10.1038/s41563-023-01485-5) |
+| Directed Self-Assembly of Block Copolymers | 2012 | R&D / pilot-line evaluation | C. M. Bates, T. Seshimo, M. J. Maher, et al., C. G. Willson *Polarity-switching top coats enable orientation of sub-10-nm block copolymer domains*. Science 338, 775–779 (2012). [doi:10.1126/science.1226046](https://doi.org/10.1126/science.1226046) |
+| Area-Selective ALD | 2019 | R&D / early adoption | A. J. M. Mackus, M. J. M. Merkx, W. M. M. Kessels *From the bottom-up: toward area-selective atomic layer deposition with high selectivity*. Chemistry of Materials 31, 2–12 (2019). [doi:10.1021/acs.chemmater.8b03454](https://doi.org/10.1021/acs.chemmater.8b03454) |
+| Complementary FET (Stacked n/p) | 2022 | R&D (beyond ~A5 node) | L. Tong, J. Wan, et al., W. Bao, P. Zhou *Heterogeneous complementary field-effect transistors based on silicon and molybdenum disulfide*. Nature Electronics (2022). [doi:10.1038/s41928-022-00881-0](https://doi.org/10.1038/s41928-022-00881-0) |
+| Wafer-Scale Single-Crystal 2D MoS₂ Growth | 2025 | Research | D. Moon, W. Lee, C. Lim, et al., G.-H. Lee *Hypotaxy of wafer-scale single-crystal transition metal dichalcogenides*. Nature 638, 957–964 (2025). [doi:10.1038/s41586-024-08492-9](https://doi.org/10.1038/s41586-024-08492-9)<br>M. Ao, X. Zhou, et al., P. Zhou, W. Bao *A RISC-V 32-bit microprocessor based on two-dimensional semiconductors*. Nature 640, 654–661 (2025). [doi:10.1038/s41586-025-08759-9](https://doi.org/10.1038/s41586-025-08759-9) |
+| Semimetal (Bi) Contacts to 2D Channels | 2021 | Research | P.-C. Shen, C. Su, Y. Lin, et al., J. Kong *Ultralow contact resistance between semimetal and monolayer semiconductors*. Nature 593, 211–217 (2021). [doi:10.1038/s41586-021-03472-9](https://doi.org/10.1038/s41586-021-03472-9) |
+| Carbon-Nanotube CMOS | 2019 | Research / foundry trials | G. Hills, C. Lau, A. Wright, et al., M. M. Shulaker *Modern microprocessor built from complementary carbon nanotube transistors*. Nature 572, 595–602 (2019). [doi:10.1038/s41586-019-1493-8](https://doi.org/10.1038/s41586-019-1493-8) |
+| Remote Epitaxy & Layer Transfer | 2017 | Research | Y. Kim, S. S. Cruz, K. Lee, et al., J. Kim *Remote epitaxy through graphene enables two-dimensional material-based layer transfer*. Nature 544, 340–343 (2017). [doi:10.1038/nature22053](https://doi.org/10.1038/nature22053) |
+| Semiconducting Epigraphene on SiC | 2024 | Research | J. Zhao, P. Ji, Y. Li, et al., W. A. de Heer, L. Ma *Ultrahigh-mobility semiconducting epitaxial graphene on silicon carbide*. Nature 625, 60–65 (2024). [doi:10.1038/s41586-023-06811-0](https://doi.org/10.1038/s41586-023-06811-0) |
+| Thin-Film Lithium Niobate Photonics | 2018 | Low volume / scaling up | C. Wang, M. Zhang, X. Chen, et al., M. Lončar *Integrated lithium niobate electro-optic modulators operating at CMOS-compatible voltages*. Nature 562, 101–104 (2018). [doi:10.1038/s41586-018-0551-y](https://doi.org/10.1038/s41586-018-0551-y) |
+| STM Hydrogen-Depassivation Lithography | 2012 | Research (quantum devices) | M. Fuechsle, J. A. Miwa, S. Mahapatra, et al., M. Y. Simmons *A single-atom transistor*. Nature Nanotechnology 7, 242–246 (2012). [doi:10.1038/nnano.2012.21](https://doi.org/10.1038/nnano.2012.21)<br>M. Kiczynski, S. K. Gorman, H. Geng, et al., M. Y. Simmons *Engineering topological states in atom-based semiconductor quantum dots*. Nature 606, 694–699 (2022). [doi:10.1038/s41586-022-04706-0](https://doi.org/10.1038/s41586-022-04706-0) |
+| Two-Photon / Light-Sheet 3D Nanoprinting | 2022 | Low volume (micro-optics, metamaterials) | V. Hahn, P. Rietz, F. Hermann, et al., M. Wegener *Light-sheet 3D microprinting via two-colour two-step absorption*. Nature Photonics 16, 784–791 (2022). [doi:10.1038/s41566-022-01081-0](https://doi.org/10.1038/s41566-022-01081-0) |
+
 ## Process List by Category
 
-88 processes in 13 categories (category IDs defined in [`data/catalog.js`](data/catalog.js)):
+101 processes in 14 categories (category IDs defined in [`data/catalog.js`](data/catalog.js)):
 
 - **Substrate (`wafer`, 4)**: Czochralski Crystal Growth · Float-Zone Crystal Growth · Wafer Slicing, Lapping & Polishing · SOI by Smart Cut
 - **Historic Devices (`historic`, 5)**: Point-Contact Transistor · Grown-Junction Process · Alloy-Junction Process · Mesa Transistor Process · Planar Process (Hoerni)
@@ -73,6 +93,7 @@ Example diagnostics students encounter (among checks for copper without a TaN/Ta
 - **Planarization (`planar`, 3)**: BPSG Reflow · SOG Etch-back · Chemical-Mechanical Polishing
 - **Metallization (`metal`, 2)**: Self-Aligned Silicide · Contact Sintering (Forming Gas)
 - **Device Modules (`module`, 10)**: LOCOS Isolation · Shallow Trench Isolation · Self-Aligned Poly-Si Gate · LDD & Sidewall Spacer · Strained Si: Embedded SiGe S/D · High-k / Metal Gate (Gate-Last) · FinFET Fin Formation · GAA Nanosheet · Copper Dual Damascene · Backside Power Delivery
+- **Research Frontier (`frontier`, 13)**: Metalens: ALD-Filled TiO₂ Nanopillars · Wafer-Scale Nanoimprinted Metalens · Directed Self-Assembly of Block Copolymers · Area-Selective ALD · Complementary FET (Stacked n/p) · Wafer-Scale Single-Crystal 2D MoS₂ Growth · Semimetal (Bi) Contacts to 2D Channels · Carbon-Nanotube CMOS · Remote Epitaxy & Layer Transfer · Semiconducting Epigraphene on SiC · Thin-Film Lithium Niobate Photonics · STM Hydrogen-Depassivation Lithography · Two-Photon / Light-Sheet 3D Nanoprinting
 - **Packaging & Test (`backend`, 11)**: Wafer Probe Test · Backgrinding · Blade Dicing · Stealth Laser Dicing · Die Attach · Wire Bonding · Flip-Chip (C4 Bumps) · Through-Silicon Via · Hybrid Bonding · Molding / Encapsulation · Final Test
 
 ## Project Structure
@@ -93,7 +114,7 @@ Example diagnostics students encounter (among checks for copper without a TaN/Ta
 │       ├── scenes.js           # 16 stand-alone vector animation scenes
 │       └── player.js           # Animation player and timeline controller
 ├── data/
-│   ├── catalog.js              # 88 processes, 13 categories, and material definitions
+│   ├── catalog.js              # 101 processes, 14 categories, and material definitions
 │   ├── text.zh.js              # Simplified Chinese process text
 │   └── text.en.js              # English process text
 ├── tests/
