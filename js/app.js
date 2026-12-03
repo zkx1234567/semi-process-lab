@@ -36,8 +36,9 @@
   let targeted = null;
   let current = null;
   let notice = null;
-  let dragIndex = null;
-  let dropCard = null;
+  let drag = null;
+  let suppressDragClick = false;
+  let tooltipBadge = null;
   let processPlayer = null;
   let chainPlayer = null;
   let chainSnapshots = [];
@@ -73,6 +74,13 @@
     return item;
   }
 
+  function dragGrip() {
+    const grip = element('span', 'drag-grip', '⠿');
+    grip.setAttribute('aria-hidden', 'true');
+    grip.title = t('dragHandle');
+    return grip;
+  }
+
   function animate(run) {
     try {
       return run(window.FabAnim);
@@ -97,7 +105,6 @@
   function showNotice(key, index, isError = false) {
     notice = key ? { key, index, isError } : null;
     const node = ui['chain-notice'];
-    node.hidden = !notice;
     node.dataset.error = String(isError);
     node.textContent = notice ? t(notice.key, notice.index) : '';
   }
@@ -143,15 +150,12 @@
         if (process.id === selected) button.setAttribute('aria-current', 'true');
         const year = element('time', '', process.year);
         year.dateTime = String(process.year);
-        button.append(element('span', '', process.name[lang]), year);
+        button.append(dragGrip(), element('span', '', process.name[lang]), year);
         button.addEventListener('click', () => {
-          if (selected === process.id) return;
-          selected = process.id;
-          detailParams = engine.defaultParams(selected);
-          panel.querySelector('[aria-current="true"]')?.removeAttribute('aria-current');
-          button.setAttribute('aria-current', 'true');
-          renderDetail();
+          setTargeted(null);
+          if (selected !== process.id) showProcess(process.id);
         });
+        button.addEventListener('pointerdown', event => startDrag(event, button, { id: process.id }));
         item.append(button);
         list.append(item);
       }
@@ -159,6 +163,15 @@
       panel.append(group);
     }
     panel.scrollTop = scrollTop;
+  }
+
+  function showProcess(id, params) {
+    selected = id;
+    detailParams = { ...engine.defaultParams(id), ...params };
+    const panel = ui['library-list'];
+    panel.querySelector('[aria-current="true"]')?.removeAttribute('aria-current');
+    panel.querySelector(`[data-process="${id}"]`)?.setAttribute('aria-current', 'true');
+    renderDetail();
   }
 
   function parameterFields(id, params, change) {
@@ -286,7 +299,7 @@
       if (issue.index >= 0) {
         card.type = 'button';
         card.addEventListener('click', () => {
-          jumpToCrossStep(issue.index);
+          selectStep(issue.index);
           focusStep(issue.index, true);
         });
       }
@@ -301,52 +314,192 @@
     }
   }
 
-  function focusStep(index, bringIntoView = false, control) {
+  function setTargeted(index) {
     const list = ui['chain-steps'];
-    const card = list.children[index];
-    if (!card) return;
-    list.querySelector('.is-targeted')?.classList.remove('is-targeted');
+    const previous = list.querySelector('.is-targeted');
+    previous?.classList.remove('is-targeted');
+    previous?.querySelector('.step-picker').setAttribute('aria-pressed', 'false');
     targeted = index;
-    card.classList.add('is-targeted');
+    const card = list.children[index];
+    card?.classList.add('is-targeted');
+    card?.querySelector('.step-picker').setAttribute('aria-pressed', 'true');
+  }
+
+  function selectStep(index) {
+    const step = steps[index];
+    setTargeted(index);
+    showProcess(step.id, step.params);
+    jumpToCrossStep(index);
+  }
+
+  function focusStep(index, bringIntoView = false, control = '.step-picker') {
+    const card = ui['chain-steps'].children[index];
     if (bringIntoView) card.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    const intended = control ? card.querySelector(control) : null;
-    (intended && !intended.disabled ? intended : card).focus({ preventScroll: true });
+    const intended = card.querySelector(control);
+    (intended && !intended.disabled ? intended : card.querySelector('.step-picker')).focus({ preventScroll: true });
+  }
+
+  function layoutFlow() {
+    const list = ui['chain-steps'];
+    if (list.hidden) return;
+    const columns = getComputedStyle(list).gridTemplateColumns.split(' ').length;
+    list.toggleAttribute('data-vertical', columns === 1);
+    for (const [index, card] of Array.from(list.children).entries()) {
+      card.classList.toggle('wraps-flow', columns > 1 && (index + 1) % columns === 0);
+    }
+  }
+
+  function startDrag(event, source, data) {
+    if (drag || !event.isPrimary || event.button !== 0) return;
+    if (event.pointerType === 'touch' && !event.target.closest('.drag-grip')) return;
+    drag = {
+      ...data, source, pointerId: event.pointerId, x: event.clientX, y: event.clientY,
+      startX: event.clientX, startY: event.clientY, frame: 0, slot: null, remove: false
+    };
   }
 
   function resetDrag() {
-    ui['chain-steps'].querySelector('.is-dragged')?.classList.remove('is-dragged');
-    dropCard?.removeAttribute('data-drop');
-    dropCard = null;
-    dragIndex = null;
+    if (!drag) return;
+    const { source, pointerId, frame, ghost, slot } = drag;
+    drag = null;
+    cancelAnimationFrame(frame);
+    source.classList.remove('is-dragged');
+    if (source.hasPointerCapture(pointerId)) source.releasePointerCapture(pointerId);
+    ghost?.remove();
+    slot?.card?.removeAttribute('data-drop');
+    ui['flow-board'].removeAttribute('data-drop-active');
+    ui['library-panel'].removeAttribute('data-drop-remove');
+    document.body.classList.remove('is-flow-dragging');
   }
 
-  function configureDrag(card, index) {
-    card.draggable = true;
-    card.addEventListener('dragstart', event => {
-      if (event.target !== card) return;
-      dragIndex = index;
-      event.dataTransfer.setData('text/plain', String(index + 1));
-      event.dataTransfer.effectAllowed = 'move';
-      card.classList.add('is-dragged');
-    });
-    card.addEventListener('dragover', event => {
-      if (dragIndex === null) return;
-      event.preventDefault();
-      event.dataTransfer.dropEffect = 'move';
-      if (dropCard !== card) dropCard?.removeAttribute('data-drop');
-      dropCard = card;
-      const bounds = card.getBoundingClientRect();
-      card.dataset.drop = event.clientY < bounds.top + bounds.height / 2 ? 'before' : 'after';
-    });
-    card.addEventListener('drop', event => {
-      if (dragIndex === null) return;
-      event.preventDefault();
-      const from = dragIndex;
-      const boundary = index + (card.dataset.drop === 'after' ? 1 : 0);
-      resetDrag();
-      moveStep(from, boundary > from ? boundary - 1 : boundary);
-    });
-    card.addEventListener('dragend', resetDrag);
+  function flowSlot(x, y) {
+    const list = ui['chain-steps'];
+    const cards = list.children;
+    if (!cards.length) return { index: 0 };
+    const area = ui['flow-scroll'].getBoundingClientRect();
+    if (y >= area.top && y <= area.bottom) {
+      const vertical = list.hasAttribute('data-vertical');
+      for (const [index, card] of Array.from(cards).entries()) {
+        const bounds = card.getBoundingClientRect();
+        if (y > bounds.bottom) continue;
+        if (y < bounds.top || (vertical ? y < bounds.top + bounds.height / 2 : x < bounds.left + bounds.width / 2)) {
+          return { index, card, side: 'before' };
+        }
+        if (vertical || card.classList.contains('wraps-flow')) return { index: index + 1, card, side: 'after' };
+      }
+    }
+    return { index: cards.length, card: list.lastElementChild, side: 'after' };
+  }
+
+  function updateDropTarget() {
+    const { x, y, from, slot: previous } = drag;
+    const hit = document.elementFromPoint(x, y);
+    const slot = ui['flow-board'].contains(hit) ? flowSlot(x, y) : null;
+    if (previous?.card !== slot?.card || previous?.side !== slot?.side) {
+      previous?.card?.removeAttribute('data-drop');
+      if (slot?.card) slot.card.dataset.drop = slot.side;
+    }
+    drag.slot = slot;
+    drag.remove = from !== undefined && ui['library-panel'].contains(hit);
+    ui['flow-board'].toggleAttribute('data-drop-active', Boolean(slot));
+    ui['library-panel'].toggleAttribute('data-drop-remove', drag.remove);
+  }
+
+  function edgeScroll(y, top, bottom) {
+    if (y < top || y > bottom) return 0;
+    const edge = Math.min(48, (bottom - top) / 3);
+    if (y < top + edge) return -Math.ceil((top + edge - y) / 3);
+    if (y > bottom - edge) return Math.ceil((y - bottom + edge) / 3);
+    return 0;
+  }
+
+  function dragFrame() {
+    const { x, y } = drag;
+    const viewport = ui['flow-scroll'];
+    const area = viewport.getBoundingClientRect();
+    const before = viewport.scrollTop;
+    const pageBefore = window.scrollY;
+    if (x >= area.left && x <= area.right && y >= 0 && y <= window.innerHeight) {
+      viewport.scrollTop += edgeScroll(y, area.top, area.bottom);
+    }
+    const pageDelta = edgeScroll(y, 0, window.innerHeight);
+    if (pageDelta) window.scrollBy(0, pageDelta);
+    if (drag.needsTarget || viewport.scrollTop !== before || window.scrollY !== pageBefore) {
+      updateDropTarget();
+      drag.needsTarget = false;
+    }
+    drag.frame = requestAnimationFrame(dragFrame);
+  }
+
+  document.addEventListener('pointerdown', () => { suppressDragClick = false; }, true);
+  document.addEventListener('pointermove', event => {
+    if (drag?.pointerId !== event.pointerId) return;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    if (!drag.ghost) {
+      if (Math.hypot(drag.x - drag.startX, drag.y - drag.startY) < 6) return;
+      drag.source.setPointerCapture(event.pointerId);
+      drag.source.classList.add('is-dragged');
+      document.body.classList.add('is-flow-dragging');
+      drag.ghost = element('div', 'flow-ghost', processName(drag.id));
+      drag.ghost.style.setProperty('--category-color', categories.get(catalog.byId[drag.id].cat).color);
+      drag.ghost.setAttribute('aria-hidden', 'true');
+      document.body.append(drag.ghost);
+      suppressDragClick = true;
+      hideDiagnosticTooltip();
+      drag.frame = requestAnimationFrame(dragFrame);
+    }
+    drag.needsTarget = true;
+    drag.ghost.style.left = `${Math.max(0, Math.min(drag.x + 14, document.documentElement.clientWidth - drag.ghost.offsetWidth - 4))}px`;
+    drag.ghost.style.top = `${Math.max(0, Math.min(drag.y + 14, window.innerHeight - drag.ghost.offsetHeight - 4))}px`;
+    event.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener('pointerup', event => {
+    if (drag?.pointerId !== event.pointerId) return;
+    if (drag.ghost) {
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      updateDropTarget();
+    }
+    const { id, from, slot, remove } = drag;
+    resetDrag();
+    if (remove) removeStep(from);
+    else if (slot && from === undefined) insertStep(slot.index, { id });
+    else if (slot) moveStep(from, slot.index > from ? slot.index - 1 : slot.index);
+  });
+
+  document.addEventListener('pointercancel', event => {
+    if (drag?.pointerId === event.pointerId) resetDrag();
+  });
+  document.addEventListener('lostpointercapture', event => {
+    if (drag?.pointerId === event.pointerId && event.target === drag.source) resetDrag();
+  });
+  document.addEventListener('click', event => {
+    if (!suppressDragClick || !event.detail) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    suppressDragClick = false;
+  }, true);
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || (!drag && !tooltipBadge)) return;
+    event.preventDefault();
+    resetDrag();
+    hideDiagnosticTooltip();
+  });
+  document.addEventListener('scroll', () => {
+    if (drag?.ghost) drag.needsTarget = true;
+    positionDiagnosticTooltip();
+  }, true);
+  window.addEventListener('resize', positionDiagnosticTooltip);
+  window.addEventListener('blur', resetDrag);
+
+  function insertStep(index, step) {
+    steps.splice(index, 0, compactStep(step));
+    insertIndex = null;
+    editChain('added', index + 1);
+    selectStep(index);
+    scrollWithin(ui['flow-scroll'], ui['chain-steps'].children[index], false);
   }
 
   function moveStep(from, to, control) {
@@ -358,8 +511,8 @@
       else if (from < insertIndex && to >= insertIndex) insertIndex -= 1;
       else if (from > insertIndex && to <= insertIndex) insertIndex += 1;
     }
-    targeted = to;
     editChain('moved', to + 1);
+    selectStep(to);
     focusStep(to, true, control);
   }
 
@@ -367,36 +520,88 @@
     steps.splice(index, 1);
     if (insertIndex === index) insertIndex = null;
     else if (insertIndex !== null && insertIndex > index) insertIndex -= 1;
-    targeted = steps.length ? Math.min(index, steps.length - 1) : null;
+    targeted = null;
     editChain('removed', index + 1);
-    if (targeted !== null) focusStep(targeted, true, '[data-remove]');
-    else ui['add-step'].focus({ preventScroll: true });
+    if (steps.length) {
+      const next = Math.min(index, steps.length - 1);
+      selectStep(next);
+      focusStep(next, true, '[data-remove]');
+    } else ui['flow-scroll'].focus({ preventScroll: true });
   }
 
-  function renderStep(step, index, severity) {
+  function hideDiagnosticTooltip() {
+    tooltipBadge = null;
+    ui['flow-tooltip'].hidden = true;
+  }
+
+  function positionDiagnosticTooltip() {
+    if (!tooltipBadge) return;
+    const tooltip = ui['flow-tooltip'];
+    const bounds = tooltipBadge.getBoundingClientRect();
+    const area = ui['flow-scroll'].getBoundingClientRect();
+    tooltip.hidden = bounds.bottom <= Math.max(area.top, 0) || bounds.top >= Math.min(area.bottom, window.innerHeight);
+    if (tooltip.hidden) return;
+    tooltip.style.left = `${Math.max(8, Math.min(bounds.left, document.documentElement.clientWidth - tooltip.offsetWidth - 8))}px`;
+    const above = bounds.top - tooltip.offsetHeight - 6;
+    const top = above >= 8 ? above : Math.max(8, Math.min(bounds.bottom + 6, window.innerHeight - tooltip.offsetHeight - 8));
+    tooltip.style.top = `${top}px`;
+  }
+
+  function diagnosticBadge(issues, severity) {
+    const messages = issues.map(issue => `${t(issue.severity)} · ${issue.message}`).join('\n');
+    const badge = action({ error: '✖', warning: '!', info: 'i' }[severity], messages, show);
+    badge.removeAttribute('title');
+    badge.className = 'step-diagnostic';
+    function show() {
+      if (drag?.ghost) return;
+      tooltipBadge = badge;
+      ui['flow-tooltip'].textContent = messages;
+      positionDiagnosticTooltip();
+    }
+    badge.addEventListener('pointerenter', show);
+    badge.addEventListener('focus', show);
+    badge.addEventListener('pointerleave', () => {
+      if (tooltipBadge === badge && document.activeElement !== badge) hideDiagnosticTooltip();
+    });
+    badge.addEventListener('blur', () => {
+      if (tooltipBadge === badge) hideDiagnosticTooltip();
+    });
+    return badge;
+  }
+
+  function renderStep(step, index, diagnostics) {
     const card = element('li', 'chain-step');
-    card.tabIndex = -1;
-    if (severity) card.dataset.severity = severity;
+    const process = catalog.byId[step.id];
+    const category = categories.get(process.cat);
+    card.dataset.process = step.id;
+    card.style.setProperty('--category-color', category.color);
+    if (diagnostics) card.dataset.severity = diagnostics.severity;
     card.classList.toggle('is-targeted', targeted === index);
     card.classList.toggle('is-playing', current === index);
     const order = element('span', 'step-order', String(index + 1).padStart(2, '0'));
-    const category = categories.get(catalog.byId[step.id].cat);
     const title = element('span', 'step-title', processName(step.id));
-    title.title = title.textContent;
+    const year = element('time', '', process.year);
+    year.dateTime = String(process.year);
+    const picker = action('', t('selectStep', index + 1, title.textContent), () => selectStep(index));
+    picker.className = 'step-picker';
+    picker.setAttribute('aria-pressed', String(targeted === index));
+    picker.setAttribute('aria-keyshortcuts', 'Alt+ArrowLeft Alt+ArrowRight Delete');
+    picker.append(dragGrip(), order, year, title);
     const fields = parameterFields(step.id, step.params, (key, value) => {
       step.params = { ...step.params, [key]: value };
       editChain();
+      selectStep(index);
       focusStep(index, false, `[data-param="${key}"]`);
     });
     const parameters = element('div', 'step-parameters');
     parameters.append(...fields);
     const actions = element('div', 'step-actions');
-    const up = action('↑', t('moveUp'), () => moveStep(index, index - 1, '[data-up]'));
-    const down = action('↓', t('moveDown'), () => moveStep(index, index + 1, '[data-down]'));
-    up.dataset.up = '';
-    down.dataset.down = '';
-    up.disabled = index === 0;
-    down.disabled = index === steps.length - 1;
+    const earlier = action('←', t('moveEarlier'), () => moveStep(index, index - 1, '[data-earlier]'));
+    const later = action('→', t('moveLater'), () => moveStep(index, index + 1, '[data-later]'));
+    earlier.dataset.earlier = '';
+    later.dataset.later = '';
+    earlier.disabled = index === 0;
+    later.disabled = index === steps.length - 1;
     const insert = action('＋', t('insertAfter'), () => {
       insertIndex = insertIndex === index ? null : index;
       renderInsertion();
@@ -404,23 +609,53 @@
     insert.dataset.insert = '';
     const remove = action('✕', t('remove'), () => removeStep(index));
     remove.dataset.remove = '';
-    actions.append(up, down, insert, remove);
-    card.append(order, categoryDot(category), title, parameters, actions);
-    configureDrag(card, index);
+    actions.append(earlier, later, insert, remove);
+    if (diagnostics) actions.append(diagnosticBadge(diagnostics.issues, diagnostics.severity));
+    const connector = element('span', 'flow-connector');
+    connector.setAttribute('aria-hidden', 'true');
+    card.append(picker);
+    if (fields.length) card.append(parameters);
+    card.append(actions, connector);
+    card.addEventListener('click', event => {
+      if (!event.target.closest('button, label, select')) selectStep(index);
+    });
+    card.addEventListener('keydown', event => {
+      if (event.target.closest('select') || event.repeat || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === 'Delete' && !event.altKey) {
+        event.preventDefault();
+        removeStep(index);
+      } else if (event.altKey && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+        event.preventDefault();
+        moveStep(index, index + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    card.addEventListener('pointerdown', event => {
+      if (!event.target.closest('.step-actions, .step-parameters')) {
+        startDrag(event, card, { id: step.id, from: index });
+      }
+    });
     return card;
   }
 
   function renderChain() {
+    resetDrag();
+    hideDiagnosticTooltip();
     const { issues } = engine.validate(steps, lang);
-    const severities = new Map();
-    for (const { index, severity } of issues) {
-      const rank = severityRank[severities.get(index)] ?? 0;
-      if (severityRank[severity] > rank) severities.set(index, severity);
+    const diagnostics = new Map();
+    for (const issue of issues) {
+      if (issue.index < 0) continue;
+      if (!diagnostics.has(issue.index)) diagnostics.set(issue.index, { issues: [], severity: issue.severity });
+      const entry = diagnostics.get(issue.index);
+      entry.issues.push(issue);
+      if (severityRank[issue.severity] > severityRank[entry.severity]) entry.severity = issue.severity;
     }
     const list = ui['chain-steps'];
-    const scrollTop = list.scrollTop;
-    list.replaceChildren(...steps.map((step, index) => renderStep(step, index, severities.get(index))));
-    list.scrollTop = scrollTop;
+    const viewport = ui['flow-scroll'];
+    const scrollTop = viewport.scrollTop;
+    list.hidden = !steps.length;
+    list.replaceChildren(...steps.map((step, index) => renderStep(step, index, diagnostics.get(index))));
+    layoutFlow();
+    viewport.scrollTop = scrollTop;
     ui['step-count'].textContent = t('chainStepCount', steps.length);
     ui['empty-steps'].hidden = Boolean(steps.length);
     ui['clear-chain'].disabled = !steps.length;
@@ -459,7 +694,7 @@
     card?.classList.add('is-playing');
     thumbnail?.setAttribute('aria-current', 'step');
     if (follow) {
-      scrollWithin(list, card, false);
+      if (!drag?.ghost) scrollWithin(ui['flow-scroll'], card, false);
       scrollWithin(snapshots, thumbnail, true);
     }
   }
@@ -535,7 +770,7 @@
     if (chainPlayer) {
       const player = chainPlayer;
       player.onStep = index => {
-        if (chainPlayer === player) showCrossStep(index, true);
+        if (chainPlayer === player && current !== index) showCrossStep(index, true);
       };
     }
   }
@@ -616,7 +851,7 @@
     targeted = null;
     current = null;
     resetDrag();
-    ui['chain-steps'].scrollTop = 0;
+    ui['flow-scroll'].scrollTop = 0;
     renderChain();
     showNotice();
     if (updateLink && hashValues().has('chain')) writeUrl(shareUrl());
@@ -624,6 +859,7 @@
 
   function changeLanguage(value) {
     if (value === lang) return;
+    const playingStep = current;
     lang = value;
     try {
       localStorage.setItem(languageKey, lang);
@@ -642,6 +878,7 @@
     renderLibrary();
     renderDetail();
     renderChain();
+    if (playingStep > 0) jumpToCrossStep(playingStep);
     if (notice) showNotice(notice.key, notice.index, notice.isError);
   }
 
@@ -659,10 +896,12 @@
     button.addEventListener('click', () => changeLanguage(button.dataset.language));
   }
   ui.search.addEventListener('input', () => {
+    resetDrag();
     ui['library-list'].scrollTop = 0;
     renderLibrary();
   });
   for (const key of ['category', 'year']) get(`sort-${key}`).addEventListener('click', () => {
+    resetDrag();
     sort = key;
     ui['library-list'].scrollTop = 0;
     renderLibrary();
@@ -688,11 +927,7 @@
   });
   ui['add-step'].addEventListener('click', () => {
     const index = insertIndex === null ? steps.length : insertIndex + 1;
-    steps.splice(index, 0, compactStep({ id: selected, params: detailParams }));
-    insertIndex = null;
-    targeted = index;
-    editChain('added', index + 1);
-    scrollWithin(ui['chain-steps'], ui['chain-steps'].children[index], false);
+    insertStep(index, { id: selected, params: detailParams });
   });
   ui['cancel-insert'].addEventListener('click', () => {
     const index = insertIndex;
@@ -748,6 +983,7 @@
   });
 
   applyLanguage();
+  new ResizeObserver(layoutFlow).observe(ui['chain-steps']);
   renderLibrary();
   renderDetail();
   renderChain();

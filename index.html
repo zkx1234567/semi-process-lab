@@ -31,8 +31,19 @@
       <p data-i18n="subtitle">从 1947 年的点接触晶体管到纳米片环栅。探索单道工艺，搭建流程并检查每一步的材料与顺序。</p>
     </div>
 
+    <section id="flow-board" class="panel flow-board" aria-labelledby="flow-title">
+      <div class="panel-heading">
+        <h2 id="flow-title" data-i18n="flowTitle">工艺流程框图</h2>
+        <span id="step-count" class="quiet-count"></span>
+      </div>
+      <div id="flow-scroll" class="flow-scroll" role="region" aria-labelledby="flow-title" tabindex="0">
+        <p id="empty-steps" class="empty-steps" data-i18n="listEmpty">把左侧工艺拖到这里</p>
+        <ol id="chain-steps" class="chain-steps" role="list" data-label="chainList" hidden></ol>
+      </div>
+    </section>
+
     <div class="lab-grid">
-      <nav class="panel library-panel" data-label="libraryNav">
+      <nav id="library-panel" class="panel library-panel" data-label="libraryNav">
         <div class="panel-heading">
           <h2 data-i18n="library">工艺库</h2>
           <span id="result-count" class="quiet-count"></span>
@@ -81,10 +92,7 @@
       <section class="panel chain-panel" aria-labelledby="chain-title">
         <div class="panel-heading">
           <h2 id="chain-title" data-i18n="chain">工艺链搭建</h2>
-          <div class="chain-status">
-            <span id="step-count" class="quiet-count"></span>
-            <span id="chain-badge" class="validation-badge" role="status"></span>
-          </div>
+          <span id="chain-badge" class="validation-badge" role="status"></span>
         </div>
         <div class="chain-tools">
           <select id="presets" data-label="choosePreset"></select>
@@ -100,10 +108,8 @@
             <span id="insert-status"></span>
             <button id="cancel-insert" type="button" data-i18n="cancelInsert">取消插入</button>
           </div>
-          <p id="chain-notice" class="notice" role="status" hidden></p>
+          <p id="chain-notice" class="notice" role="status" aria-atomic="true"></p>
         </div>
-        <p id="empty-steps" class="empty-steps" data-i18n="listEmpty">从左侧工艺库选一道工艺加入此处，或载入一条预设。</p>
-        <ol id="chain-steps" class="chain-steps" data-label="chainList"></ol>
         <div class="diagnostics">
           <h3 data-i18n="validation">流程诊断</h3>
           <ul id="issues" class="issue-list"></ul>
@@ -130,6 +136,7 @@
     </div>
   </main>
 
+  <div id="flow-tooltip" class="flow-tooltip" aria-hidden="true" hidden></div>
   <footer class="footer">
     <span data-i18n="footer">动画 Claude · 代码 Codex · 文字 Antigravity</span>
     <span data-i18n="license">MIT 许可</span>

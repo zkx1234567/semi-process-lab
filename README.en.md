@@ -42,7 +42,7 @@ node tests/anim.smoke.js
 ## How to Use the Chain Builder
 
 1. **Pick a preset or build from scratch**: load one of the 8 historical flows or 3 deliberately broken teaching presets, or add steps from the process catalog into your pipeline.
-2. **Reorder and configure**: drag and drop steps to change execution order, and adjust per-step parameters such as deposited material, dopant polarity (`p`/`n`), or exposure mask pattern.
+2. **Drag and drop on the flow diagram**: the flow diagram at the top shows the chain as connected blocks. Drag processes from the library straight onto it (between any two steps), drag blocks to reorder, drag a block back to the library to remove it, or use the ← → ＋ ✕ buttons and the keyboard. Adjust per-step parameters such as deposited material, dopant polarity (`p`/`n`) or exposure mask on each block. Steps with problems get red / amber / blue outlines and badges right on the diagram.
 3. **Inspect live diagnostics and cumulative playback**: review rule-engine messages as you edit, and play the cumulative cross-section animation or jump between per-step thumbnails.
 
 Example diagnostics students encounter (among checks for copper without a TaN/Ta barrier, implantation without an activation anneal, furnace steps with photoresist on the wafer, high-temperature steps after aluminum, missing PEB for chemically amplified resist, KOH etching with only a resist mask, dicing before backgrinding, and more):
