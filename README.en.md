@@ -1,6 +1,6 @@
 # FabPath — Semiconductor Process Lab
 
-[简体中文](README.md)
+[简体中文](README.md) · **Live demo: <https://zkx1234567.github.io/semi-process-lab/?lang=en>**
 
 **FabPath** (`FabPath 芯路`) is a pure-static, offline-ready interactive teaching lab covering semiconductor manufacturing processes from the 1947 point-contact transistor to modern GAA nanosheets, backside power delivery, and High-NA EUV. Every process pairs an animation with structured study notes, and an interactive process-chain builder checks custom flows live against physical constraints so students can learn how materials, thermal budgets, and step order fit together.
 
